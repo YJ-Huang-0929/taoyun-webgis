@@ -1,0 +1,27 @@
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Colab 輸出資料夾與打包檔（整理後放進 data/raw/）
+taoyun_data/
+taoyun_inputs/
+taoyun_for_claude*/
+taoyun_biodiversity*/
+taoyun_extended*/
+taoyun_photos*/
+*.zip
+
+# 路網檔很大（數百 MB），不進 repo；需要時用 notebooks/03 重抓
+*.graphml
+*.gpkg
+*.osm.pbf
+
+# 金鑰
+.env
+*.secret
+
+# Flickr 原始資料含攝影者帳號與足跡，不公開（見 README）
+data/raw/flickr/*.csv

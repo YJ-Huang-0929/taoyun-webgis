@@ -1,0 +1,16 @@
+infoid
+tywebsite
+name
+toldescribe
+add
+zipcode
+opentime
+px
+py
+website
+parkinginfo
+remarks
+tel
+fax
+charge
+changetime

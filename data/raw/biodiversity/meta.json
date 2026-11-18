@@ -1,0 +1,15 @@
+{
+  "area": "airport15",
+  "bounds": [
+    121.1356,
+    24.9693,
+    121.3263,
+    25.1222
+  ],
+  "start_date": "2022-01-01",
+  "collected_at_utc": "2026-11-17T07:12:46+00:00",
+  "sources": [
+    "iNaturalist API v1 (research grade)",
+    "TBIA occurrence API"
+  ]
+}

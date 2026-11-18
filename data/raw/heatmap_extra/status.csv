@@ -1,0 +1,4 @@
+﻿step,status,rows,note,time_utc
+tdx_login,skipped,,沒有 TDX 金鑰，停車場與旅館只用市府資料,2026-11-17T07:01:39+00:00
+parking_city,ok,0.0,,2026-11-17T07:01:48+00:00
+hotels_city,ok,10.0,,2026-11-17T07:01:56+00:00

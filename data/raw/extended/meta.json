@@ -1,0 +1,19 @@
+{
+  "area": "airport30",
+  "bounds": [
+    121.0052,
+    24.8189,
+    121.5293,
+    25.1892
+  ],
+  "run": {
+    "A_realtime": true,
+    "B_history": false,
+    "C_routing": true,
+    "D_itinerary": true,
+    "E_timemachine": true,
+    "F_oldphotos": true,
+    "G_walk": true
+  },
+  "collected_at_utc": "2026-11-17T08:41:41+00:00"
+}

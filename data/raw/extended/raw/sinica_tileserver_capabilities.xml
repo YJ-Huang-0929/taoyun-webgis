@@ -1,0 +1,1853 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Capabilities xmlns="http://www.opengis.net/wmts/1.0" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:gml="http://www.opengis.net/gml" xsi:schemaLocation="http://www.opengis.net/wmts/1.0 http://schemas.opengis.net/wmts/1.0/wmtsGetCapabilities_response.xsd" version="1.0.0">
+  <!-- Service Identification -->
+  <ows:ServiceIdentification>
+    <ows:Title>中央研究院臺灣百年歷史地圖 WMTS 服務</ows:Title>
+    <ows:ServiceType>OGC WMTS</ows:ServiceType>
+    <ows:ServiceTypeVersion>1.0.0</ows:ServiceTypeVersion>
+  </ows:ServiceIdentification>
+  <!-- Operations Metadata -->
+  <ows:OperationsMetadata>
+    <ows:Operation name="GetCapabilities">
+      <ows:DCP>
+        <ows:HTTP>
+          <ows:Get xlink:href="https://gis.sinica.edu.tw/tileserver/wmts/1.0.0/WMTSCapabilities.xml">
+            <ows:Constraint name="GetEncoding">
+              <ows:AllowedValues>
+                <ows:Value>RESTful</ows:Value>
+              </ows:AllowedValues>
+            </ows:Constraint>
+          </ows:Get>
+          <!-- add KVP binding in 10.1 -->
+          <ows:Get xlink:href="https://gis.sinica.edu.tw/tileserver/wmts?">
+            <ows:Constraint name="GetEncoding">
+              <ows:AllowedValues>
+                <ows:Value>KVP</ows:Value>
+              </ows:AllowedValues>
+            </ows:Constraint>
+          </ows:Get>
+        </ows:HTTP>
+      </ows:DCP>
+    </ows:Operation>
+    <ows:Operation name="GetTile">
+      <ows:DCP>
+        <ows:HTTP>
+          <ows:Get xlink:href="https://gis.sinica.edu.tw/tileserver/wmts/">
+            <ows:Constraint name="GetEncoding">
+              <ows:AllowedValues>
+                <ows:Value>RESTful</ows:Value>
+              </ows:AllowedValues>
+            </ows:Constraint>
+          </ows:Get>
+          <ows:Get xlink:href="https://gis.sinica.edu.tw/tileserver/wmts?">
+            <ows:Constraint name="GetEncoding">
+              <ows:AllowedValues>
+                <ows:Value>KVP</ows:Value>
+              </ows:AllowedValues>
+            </ows:Constraint>
+          </ows:Get>
+        </ows:HTTP>
+      </ows:DCP>
+    </ows:Operation>
+  </ows:OperationsMetadata>
+  <Contents>
+
+    <!--Layer-->
+    <Layer>
+      <ows:Title>1956-臺灣土地利用及林型圖</ows:Title>
+      <ows:Identifier>1956_Landuse</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1956_Landuse-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1956-臺灣省土地利用及林型分類圖</ows:Title>
+      <ows:Identifier>1956_Landuse_250K_1</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>118.8549905 20.9829132</ows:LowerCorner>
+        <ows:UpperCorner>122.793139 26.0289983</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1956_Landuse_250K_1-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1956-臺灣省材積級與及保育問題等級圖</ows:Title>
+      <ows:Identifier>1956_Landuse_250K_2</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>118.8549905 20.9829132</ows:LowerCorner>
+        <ows:UpperCorner>122.793139 26.0289983</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1956_Landuse_250K_2-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1959-臺灣海岸及耕地防風林狀況圖</ows:Title>
+      <ows:Identifier>1959_Landuse_windbreak_25K</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.92607786 21.81402485</ows:LowerCorner>
+        <ows:UpperCorner>122.02866549 25.35205167</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1959_Landuse_windbreak_25K-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1974-臺灣山坡地土地利用現況圖</ows:Title>
+      <ows:Identifier>1974_Landuse_250K</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.3283612 21.7983225</ows:LowerCorner>
+        <ows:UpperCorner>122.1306051 25.7001634</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1974_Landuse_250K-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1979-土地灌溉利用圖_彰化縣</ows:Title>
+      <ows:Identifier>1979_Landuse_25K_Changhua</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.24750575 23.75080046</ows:LowerCorner>
+        <ows:UpperCorner>120.75817603 24.24576621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1979_Landuse_25K_Changhua-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1979-土地灌溉利用圖_新竹縣</ows:Title>
+      <ows:Identifier>1979_Landuse_25K_Hsinchu</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.88167281 24.42108591</ows:LowerCorner>
+        <ows:UpperCorner>121.50201241 24.99746833</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1979_Landuse_25K_Hsinchu-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1979-土地灌溉利用圖_花蓮縣</ows:Title>
+      <ows:Identifier>1979_Landuse_25K_Hualien</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.90334164 23.09323763</ows:LowerCorner>
+        <ows:UpperCorner>121.85489573 24.40942276</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1979_Landuse_25K_Hualien-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1979-土地灌溉利用圖_苗栗縣</ows:Title>
+      <ows:Identifier>1979_Landuse_25K_Miaoli</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.62057062 24.25031554</ows:LowerCorner>
+        <ows:UpperCorner>121.26030514 24.74392263</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1979_Landuse_25K_Miaoli-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1979-土地灌溉利用圖_南投縣</ows:Title>
+      <ows:Identifier>1979_Landuse_25K_Nantou</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.50851962 23.4198829</ows:LowerCorner>
+        <ows:UpperCorner>121.3861047 24.2524198</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1979_Landuse_25K_Nantou-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1979-土地灌溉利用圖_屏東縣</ows:Title>
+      <ows:Identifier>1979_Landuse_25K_Pingtung</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.38284921 21.83305421</ows:LowerCorner>
+        <ows:UpperCorner>121.00615092 22.91174345</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1979_Landuse_25K_Pingtung-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1979-土地灌溉利用圖_臺中縣市</ows:Title>
+      <ows:Identifier>1979_Landuse_25K_Taichung</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.37934021 24.00026224</ows:LowerCorner>
+        <ows:UpperCorner>121.49687019 24.49760272</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1979_Landuse_25K_Taichung-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1979-土地灌溉利用圖_臺北縣市</ows:Title>
+      <ows:Identifier>1979_Landuse_25K_Taipei</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.25358392 24.66588456</ows:LowerCorner>
+        <ows:UpperCorner>122.01627544 25.3294446</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1979_Landuse_25K_Taipei-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1979-土地灌溉利用圖_臺東縣</ows:Title>
+      <ows:Identifier>1979_Landuse_25K_Taitung</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.60603034 22.18273116</ows:LowerCorner>
+        <ows:UpperCorner>121.51917782 23.50248058</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1979_Landuse_25K_Taitung-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1979-土地灌溉利用圖_桃園縣</ows:Title>
+      <ows:Identifier>1979_Landuse_25K_Taoyuan</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.87475434 24.58076281</ows:LowerCorner>
+        <ows:UpperCorner>121.63220228 25.16892831</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1979_Landuse_25K_Taoyuan-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1979-土地灌溉利用圖_宜蘭縣</ows:Title>
+      <ows:Identifier>1979_Landuse_25K_Yilan</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.25018538 24.25200274</ows:LowerCorner>
+        <ows:UpperCorner>122.00180883 24.99650574</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1979_Landuse_25K_Yilan-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1944-美軍地形圖-1:25,000</ows:Title>
+      <ows:Identifier>AM25K_1944A</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.2580245 21.8315325</ows:LowerCorner>
+        <ows:UpperCorner>122.1332848 25.6648823</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=AM25K_1944A-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1944-美軍航照圖-1:25,000</ows:Title>
+      <ows:Identifier>AM25K_1944B</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.3828649 21.8314946</ows:LowerCorner>
+        <ows:UpperCorner>122.0082911 25.3317016</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=AM25K_1944B-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1944-美軍地形圖-1:50,000</ows:Title>
+      <ows:Identifier>AM50K_1944</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=AM50K_1944-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1945-美軍繪製臺灣城市地圖</ows:Title>
+      <ows:Identifier>AMCityPlan_1945</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=AMCityPlan_1945-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1944-美軍二十五萬分一地形圖-1:250,000</ows:Title>
+      <ows:Identifier>AMS250K_1944</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>118.90262767 19.88167794</ows:LowerCorner>
+        <ows:UpperCorner>123.21454613 26.04199673</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=AMS250K_1944-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1901-日治行政區-廳(1900年代)</ows:Title>
+      <ows:Identifier>Admin_1901a</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Admin_1901a-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1901-日治行政區-堡里(1900年代)</ows:Title>
+      <ows:Identifier>Admin_1901b</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Admin_1901b-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1901-日治行政區-街庄(1900年代)</ows:Title>
+      <ows:Identifier>Admin_1901c</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Admin_1901c-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1930-日治行政區-州廳(1930年代)</ows:Title>
+      <ows:Identifier>Admin_1930a</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Admin_1930a-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1930-日治行政區-郡市(1930年代)</ows:Title>
+      <ows:Identifier>Admin_1930b</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Admin_1930b-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1930-日治行政區-街庄(1930年代)</ows:Title>
+      <ows:Identifier>Admin_1930c</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Admin_1930c-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1905-日治十萬分一臺灣圖-1:100,000</ows:Title>
+      <ows:Identifier>JM100K_1905</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM100K_1905-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1931-臺灣公共埤圳組合及水利組合灌溉排水區域圖</ows:Title>
+      <ows:Identifier>JM1M_1931</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>118.97722596639 21.491114844721</ows:LowerCorner>
+        <ows:UpperCorner>122.41309285433 25.985766478853</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM1M_1931-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1897-日治臺灣假製二十萬分一圖-1:200,000</ows:Title>
+      <ows:Identifier>JM200K_1897</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM200K_1897-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1897-日治臺灣假製二十萬分一圖-1:200,000</ows:Title>
+      <ows:Identifier>JM200K_1897_new</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>118.99405956 21.32295872</ows:LowerCorner>
+        <ows:UpperCorner>122.0398151 25.31253696</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM200K_1897_new-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1932-日治二十萬分一帝國圖(臺灣部分)</ows:Title>
+      <ows:Identifier>JM200K_1932</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM200K_1932-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1944-日治二十萬分一帝國圖(聯勤翻印版)</ows:Title>
+      <ows:Identifier>JM200K_1944</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.0078937 21.331299</ows:LowerCorner>
+        <ows:UpperCorner>123.0081935 25.9985212</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM200K_1944-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1904-日治臺灣堡圖(明治版)-1:20,000</ows:Title>
+      <ows:Identifier>JM20K_1904</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/jpeg</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/jpeg" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM20K_1904-jpg-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1904-日治初期臺灣三角測量點及水準點配置圖</ows:Title>
+      <ows:Identifier>JM20K_1904_triangulation</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.7310447 21.8633966</ows:LowerCorner>
+        <ows:UpperCorner>122.4125793 25.5821163</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM20K_1904_triangulation-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1921-日治臺灣堡圖(大正版)-1:20,000</ows:Title>
+      <ows:Identifier>JM20K_1921</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/jpeg</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/jpeg" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM20K_1921-jpg-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1921-日治二萬五千分之一地形圖-1:25,000</ows:Title>
+      <ows:Identifier>JM25K_1921</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM25K_1921-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1942-日治二萬五千分之一地形圖(昭和修正版)</ows:Title>
+      <ows:Identifier>JM25K_1942</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.02013144 22.27231389</ows:LowerCorner>
+        <ows:UpperCorner>120.75321262 22.95000985</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM25K_1942-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1944-日治地形圖(航照修正版)-1:25,000</ows:Title>
+      <ows:Identifier>JM25K_1944</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM25K_1944-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1924-日治臺灣全圖(第一版)-1:300,000</ows:Title>
+      <ows:Identifier>JM300K_1924</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.1325821 21.7151907</ows:LowerCorner>
+        <ows:UpperCorner>122.1868776 25.5403769</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM300K_1924-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1934-日治臺灣全圖(第三版)-1:300,000</ows:Title>
+      <ows:Identifier>JM300K_1934</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/jpeg</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/jpeg" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM300K_1934-jpg-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1939-日治臺灣全圖(第五版)-1:300,000</ows:Title>
+      <ows:Identifier>JM300K_1939</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM300K_1939-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1899-日治臺灣全圖-1:400,000</ows:Title>
+      <ows:Identifier>JM400K_1899</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM400K_1899-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1936-日治五十萬分一輿地圖(臺灣部分)-1:500,000</ows:Title>
+      <ows:Identifier>JM500K_1936</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM500K_1936-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1916-日治蕃地地形圖-1:50,000</ows:Title>
+      <ows:Identifier>JM50K_1916</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/jpeg</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/jpeg" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM50K_1916-jpg-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1920-日治五萬分一地形圖(總督府土木局)-1:50,000</ows:Title>
+      <ows:Identifier>JM50K_1920</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM50K_1920-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1924-日治五萬分一地形圖(陸地測量部)-1:50,000</ows:Title>
+      <ows:Identifier>JM50K_1924</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/jpeg</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/jpeg" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM50K_1924-jpg-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1924-日治五萬分一地形圖(陸地測量部)-1:50,000</ows:Title>
+      <ows:Identifier>JM50K_1924_new</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM50K_1924_new-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1930-日治時期地質圖</ows:Title>
+      <ows:Identifier>JMGeo_1930s</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.5078058 22.3316458</ows:LowerCorner>
+        <ows:UpperCorner>122.2583625 25.6650665</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JMGeo_1930s-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1895-日軍攻台戰鬥地圖</ows:Title>
+      <ows:Identifier>JMWar_1895</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>118.79899651 21.21543381</ows:LowerCorner>
+        <ows:UpperCorner>122.94979345 26.08890834</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JMWar_1895-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>日治官有林野圖(花蓮港廳花蓮及鳳林郡)</ows:Title>
+      <ows:Identifier>Map_LSB1_Hualien</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.02485092 23.40445158</ows:LowerCorner>
+        <ows:UpperCorner>121.94933436 24.16549592</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Map_LSB1_Hualien-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1914-日治官有林野圖(臺東廳) </ows:Title>
+      <ows:Identifier>Map_LSB1_Taitung</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.46839944 22.19114896</ows:LowerCorner>
+        <ows:UpperCorner>121.7776719 23.58993418</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Map_LSB1_Taitung-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>台灣地理人文全覽圖北島</ows:Title>
+      <ows:Identifier>Sunriver_50K_N_2017</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.11840653 23.36956994</ows:LowerCorner>
+        <ows:UpperCorner>122.13719076 25.32982836</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Sunriver_50K_N_2017-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1953-臺灣省交通圖-1:100,000</ows:Title>
+      <ows:Identifier>TM100K_1953</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.1678814 21.8826745</ows:LowerCorner>
+        <ows:UpperCorner>122.0851541 25.3075065</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM100K_1953-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1984-臺灣省交通圖-1:100,000</ows:Title>
+      <ows:Identifier>TM100K_1984</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.2538476 21.8256457</ows:LowerCorner>
+        <ows:UpperCorner>122.1152616 25.3044774</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM100K_1984-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1987-臺灣地形圖-1:100,000</ows:Title>
+      <ows:Identifier>TM100K_1987</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM100K_1987-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1970-臺灣地形圖(航測隊版)-1:10,000</ows:Title>
+      <ows:Identifier>TM10K_1970</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.106649 24.0960691</ows:LowerCorner>
+        <ows:UpperCorner>121.9123905 25.1987445</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM10K_1970-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1974-臺灣地形圖(聯勤版)-1:10,000</ows:Title>
+      <ows:Identifier>TM10K_1974</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.0590422 24.7941643</ows:LowerCorner>
+        <ows:UpperCorner>121.5076214 25.1503655</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM10K_1974-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1953-臺糖鐵道網圖-1:150,000</ows:Title>
+      <ows:Identifier>TM150K_1953</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.85060301 22.33224526</ows:LowerCorner>
+        <ows:UpperCorner>121.15032016 25.0798876</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM150K_1953-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1980-臺灣省林務局各林區轄區圖</ows:Title>
+      <ows:Identifier>TM1M_1980</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.07025337 21.83978771</ows:LowerCorner>
+        <ows:UpperCorner>122.36408393 25.47430429</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM1M_1980-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1963-二十五萬分一地形圖-1:250,000</ows:Title>
+      <ows:Identifier>TM250K_1963</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>118.91549766 21.85982524</ows:LowerCorner>
+        <ows:UpperCorner>122.55531142 25.98629048</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM250K_1963-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1973-二十五萬分一地形圖-1:250,000</ows:Title>
+      <ows:Identifier>TM250K_1973</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>118.91549766 21.85982524</ows:LowerCorner>
+        <ows:UpperCorner>122.55531142 25.98629048</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM250K_1973-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1988-臺灣地區地形圖-1:250,000</ows:Title>
+      <ows:Identifier>TM250K_1988</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.3722152 21.8384253</ows:LowerCorner>
+        <ows:UpperCorner>122.0618345 25.335036</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM250K_1988-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1950-臺灣地形圖-1:25,000</ows:Title>
+      <ows:Identifier>TM25K_1950</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.2499087 21.8333067</ows:LowerCorner>
+        <ows:UpperCorner>122.1250768 25.666769</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM25K_1950-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1955-二萬五千分一臺灣省圖</ows:Title>
+      <ows:Identifier>TM25K_1955</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.2630987 21.8184722</ows:LowerCorner>
+        <ows:UpperCorner>122.1582605 25.6655868</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM25K_1955-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1957~1969-臺灣二萬五千分一地形圖</ows:Title>
+      <ows:Identifier>TM25K_1966</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.16211784009 21.8184526</ows:LowerCorner>
+        <ows:UpperCorner>122.1333275 25.6656749</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM25K_1966-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1989-臺灣經建1版地形圖-1:25,000</ows:Title>
+      <ows:Identifier>TM25K_1989</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/jpeg</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/jpeg" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM25K_1989-jpg-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1993-臺灣經建2版地形圖-1:25,000</ows:Title>
+      <ows:Identifier>TM25K_1993</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/jpeg</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/jpeg" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM25K_1993-jpg-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>2001-臺灣經建3版地形圖-1:25,000</ows:Title>
+      <ows:Identifier>TM25K_2001</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/jpeg</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/jpeg" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM25K_2001-jpg-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>2003-臺灣經建4版地形圖-1:25,000</ows:Title>
+      <ows:Identifier>TM25K_2003</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/jpeg</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/jpeg" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM25K_2003-jpg-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1959-三十萬分之一臺灣省地圖</ows:Title>
+      <ows:Identifier>TM300K_1959</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.2144695 21.6765002</ows:LowerCorner>
+        <ows:UpperCorner>122.1772158 25.6905558</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM300K_1959-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1966-五十萬分一臺灣地圖-1:500,000</ows:Title>
+      <ows:Identifier>TM500K_1966</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.9939108 21.88002</ows:LowerCorner>
+        <ows:UpperCorner>123.021175 26.0019467</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM500K_1966-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1978-臺灣地區主要公路編號路線圖-1:500,000</ows:Title>
+      <ows:Identifier>TM500K_1978</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.259226122 21.7654808322</ows:LowerCorner>
+        <ows:UpperCorner>122.089344603 25.3881445076</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM500K_1978-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1954-臺灣地形圖-1:50,000</ows:Title>
+      <ows:Identifier>TM50K_1954</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.2998126 21.8335493</ows:LowerCorner>
+        <ows:UpperCorner>122.1668521 25.5833777</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM50K_1954-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1956-臺灣地形圖-1:50,000</ows:Title>
+      <ows:Identifier>TM50K_1956</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/jpeg</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/jpeg" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM50K_1956-jpg-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1966-臺灣省水利工程、水文站及基準點位置圖</ows:Title>
+      <ows:Identifier>TM50K_1966</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM50K_1966-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1990-臺灣經建1版地形圖-1:50,000</ows:Title>
+      <ows:Identifier>TM50K_1990</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM50K_1990-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1996-臺灣經建2版地形圖-1:50,000</ows:Title>
+      <ows:Identifier>TM50K_1996</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM50K_1996-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>2000-臺灣五萬分之一衛星影像地圖(921災區) </ows:Title>
+      <ows:Identifier>TM50K_2000A</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.5081628 23.4974278</ows:LowerCorner>
+        <ows:UpperCorner>121.2600578 24.4987522</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM50K_2000A-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>2000-臺灣五萬分之一衛星影像地形圖(921災區) </ows:Title>
+      <ows:Identifier>TM50K_2000B</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.508064 23.4974816</ows:LowerCorner>
+        <ows:UpperCorner>121.2601332 24.4988446</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM50K_2000B-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>2003-臺灣經建3版地形圖-1:50,000</ows:Title>
+      <ows:Identifier>TM50K_2003</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM50K_2003-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1962-臺灣西海岸海埔地地形圖</ows:Title>
+      <ows:Identifier>TM5K_1962</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.981952 23.0997438</ows:LowerCorner>
+        <ows:UpperCorner>120.1900142 23.645126</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM5K_1962-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1966-Corona衛星影像</ows:Title>
+      <ows:Identifier>Taiwan_Corona_1966</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>119.2531638 23.2255413</ows:LowerCorner>
+        <ows:UpperCorner>122.3217775 25.4716521</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Taiwan_Corona_1966-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1969-Corona衛星影像</ows:Title>
+      <ows:Identifier>Taiwan_Corona_1969</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.2556117 23.595197</ows:LowerCorner>
+        <ows:UpperCorner>122.2372394 25.4723892</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Taiwan_Corona_1969-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>1933-新高登山地圖-1:50,000</ows:Title>
+      <ows:Identifier>Yushan_50K_1933</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.71229 23.38214</ows:LowerCorner>
+        <ows:UpperCorner>121.10499 23.65096</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Yushan_50K_1933-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>乾隆臺灣番界（柯志明、陳兆勇考證繪製）</ows:Title>
+      <ows:Identifier>abm</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>117.84953432 21.65607265</ows:LowerCorner>
+        <ows:UpperCorner>123.85924109 25.64233621</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/tileserver/file-exists.php?img=abm-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+
+    <!--TileMatrixSet-->
+
+    <TileMatrixSet>
+      <ows:Title>GoogleMapsCompatible</ows:Title>
+      <ows:Abstract>the wellknown 'GoogleMapsCompatible' tile matrix set defined by OGC WMTS specification</ows:Abstract>
+      <ows:Identifier>GoogleMapsCompatible</ows:Identifier>
+      <ows:SupportedCRS>urn:ogc:def:crs:EPSG::3857</ows:SupportedCRS>
+      <WellKnownScaleSet>urn:ogc:def:wkss:OGC:1.0:GoogleMapsCompatible</WellKnownScaleSet>
+      <TileMatrix>
+        <ows:Identifier>0</ows:Identifier>
+        <ScaleDenominator>559082264.0287178</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>1</MatrixWidth>
+        <MatrixHeight>1</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>1</ows:Identifier>
+        <ScaleDenominator>279541132.0143589</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>2</MatrixWidth>
+        <MatrixHeight>2</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>2</ows:Identifier>
+        <ScaleDenominator>139770566.0071794</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>4</MatrixWidth>
+        <MatrixHeight>4</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>3</ows:Identifier>
+        <ScaleDenominator>69885283.00358972</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>8</MatrixWidth>
+        <MatrixHeight>8</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>4</ows:Identifier>
+        <ScaleDenominator>34942641.50179486</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>16</MatrixWidth>
+        <MatrixHeight>16</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>5</ows:Identifier>
+        <ScaleDenominator>17471320.75089743</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>32</MatrixWidth>
+        <MatrixHeight>32</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>6</ows:Identifier>
+        <ScaleDenominator>8735660.375448715</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>64</MatrixWidth>
+        <MatrixHeight>64</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>7</ows:Identifier>
+        <ScaleDenominator>4367830.187724357</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>128</MatrixWidth>
+        <MatrixHeight>128</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>8</ows:Identifier>
+        <ScaleDenominator>2183915.093862179</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>256</MatrixWidth>
+        <MatrixHeight>256</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>9</ows:Identifier>
+        <ScaleDenominator>1091957.546931089</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>512</MatrixWidth>
+        <MatrixHeight>512</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>10</ows:Identifier>
+        <ScaleDenominator>545978.7734655447</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>1024</MatrixWidth>
+        <MatrixHeight>1024</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>11</ows:Identifier>
+        <ScaleDenominator>272989.3867327723</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>2048</MatrixWidth>
+        <MatrixHeight>2048</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>12</ows:Identifier>
+        <ScaleDenominator>136494.6933663862</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>4096</MatrixWidth>
+        <MatrixHeight>4096</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>13</ows:Identifier>
+        <ScaleDenominator>68247.34668319309</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>8192</MatrixWidth>
+        <MatrixHeight>8192</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>14</ows:Identifier>
+        <ScaleDenominator>34123.67334159654</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>16384</MatrixWidth>
+        <MatrixHeight>16384</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>15</ows:Identifier>
+        <ScaleDenominator>17061.83667079827</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>32768</MatrixWidth>
+        <MatrixHeight>32768</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>16</ows:Identifier>
+        <ScaleDenominator>8530.918335399136</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>65536</MatrixWidth>
+        <MatrixHeight>65536</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>17</ows:Identifier>
+        <ScaleDenominator>4265.459167699568</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>131072</MatrixWidth>
+        <MatrixHeight>131072</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>18</ows:Identifier>
+        <ScaleDenominator>2132.729583849784</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>262144</MatrixWidth>
+        <MatrixHeight>262144</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>19</ows:Identifier>
+        <ScaleDenominator>1066.364791924892</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>524288</MatrixWidth>
+        <MatrixHeight>524288</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>20</ows:Identifier>
+        <ScaleDenominator>533.182395962446</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>1048576</MatrixWidth>
+        <MatrixHeight>1048576</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>21</ows:Identifier>
+        <ScaleDenominator>266.591197981223</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>2097152</MatrixWidth>
+        <MatrixHeight>2097152</MatrixHeight>
+      </TileMatrix>
+    </TileMatrixSet>
+
+    <TileMatrixSet>
+      <ows:Identifier>WGS84</ows:Identifier>
+      <ows:Title>GoogleCRS84Quad</ows:Title>
+      <ows:SupportedCRS>urn:ogc:def:crs:EPSG:6.3:4326</ows:SupportedCRS>
+      <ows:BoundingBox crs="urn:ogc:def:crs:EPSG:6.3:4326">
+        <LowerCorner>-180.000000 -90.000000</LowerCorner>
+        <UpperCorner>180.000000 90.000000</UpperCorner>
+      </ows:BoundingBox>
+      <WellKnownScaleSet>urn:ogc:def:wkss:OGC:1.0:GoogleCRS84Quad</WellKnownScaleSet>
+      <TileMatrix>
+        <ows:Identifier>0</ows:Identifier>
+        <ScaleDenominator>279541132.01435887813568115234</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>2</MatrixWidth>
+        <MatrixHeight>1</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>1</ows:Identifier>
+        <ScaleDenominator>139770566.00717943906784057617</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>4</MatrixWidth>
+        <MatrixHeight>2</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>2</ows:Identifier>
+        <ScaleDenominator>69885283.00358971953392028809</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>8</MatrixWidth>
+        <MatrixHeight>4</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>3</ows:Identifier>
+        <ScaleDenominator>34942641.50179485976696014404</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>16</MatrixWidth>
+        <MatrixHeight>8</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>4</ows:Identifier>
+        <ScaleDenominator>17471320.75089742988348007202</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>32</MatrixWidth>
+        <MatrixHeight>16</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>5</ows:Identifier>
+        <ScaleDenominator>8735660.37544871494174003601</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>64</MatrixWidth>
+        <MatrixHeight>32</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>6</ows:Identifier>
+        <ScaleDenominator>4367830.18772435747087001801</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>128</MatrixWidth>
+        <MatrixHeight>64</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>7</ows:Identifier>
+        <ScaleDenominator>2183915.09386217873543500900</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>256</MatrixWidth>
+        <MatrixHeight>128</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>8</ows:Identifier>
+        <ScaleDenominator>1091957.54693108936771750450</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>512</MatrixWidth>
+        <MatrixHeight>256</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>9</ows:Identifier>
+        <ScaleDenominator>545978.77346554468385875225</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>1024</MatrixWidth>
+        <MatrixHeight>512</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>10</ows:Identifier>
+        <ScaleDenominator>272989.38673277234192937613</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>2048</MatrixWidth>
+        <MatrixHeight>1024</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>11</ows:Identifier>
+        <ScaleDenominator>136494.69336638617096468806</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>4096</MatrixWidth>
+        <MatrixHeight>2048</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>12</ows:Identifier>
+        <ScaleDenominator>68247.34668319308548234403</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>8192</MatrixWidth>
+        <MatrixHeight>4096</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>13</ows:Identifier>
+        <ScaleDenominator>34123.67334159654274117202</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>16384</MatrixWidth>
+        <MatrixHeight>8192</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>14</ows:Identifier>
+        <ScaleDenominator>17061.83667079825318069197</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>32768</MatrixWidth>
+        <MatrixHeight>16384</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>15</ows:Identifier>
+        <ScaleDenominator>8530.91833539912659034599</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>65536</MatrixWidth>
+        <MatrixHeight>32768</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>16</ows:Identifier>
+        <ScaleDenominator>4265.45916769956329517299</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>131072</MatrixWidth>
+        <MatrixHeight>65536</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>17</ows:Identifier>
+        <ScaleDenominator>2132.72958384978574031265</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>262144</MatrixWidth>
+        <MatrixHeight>131072</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>18</ows:Identifier>
+        <ScaleDenominator>1066.364791924893</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>524288</MatrixWidth>
+        <MatrixHeight>262144</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>19</ows:Identifier>
+        <ScaleDenominator>533.1823959624463</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>1048576</MatrixWidth>
+        <MatrixHeight>524288</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>20</ows:Identifier>
+        <ScaleDenominator>266.5911979812231</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>2097152</MatrixWidth>
+        <MatrixHeight>1048576</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>21</ows:Identifier>
+        <ScaleDenominator>133.2955989906116</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>4194304</MatrixWidth>
+        <MatrixHeight>2097152</MatrixHeight>
+      </TileMatrix>
+    </TileMatrixSet>
+
+  </Contents>
+  <ServiceMetadataURL xlink:href="https://gis.sinica.edu.tw/tileserver/wmts/1.0.0/WMTSCapabilities.xml"/>
+</Capabilities>
+

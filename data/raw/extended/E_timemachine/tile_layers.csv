@@ -1,0 +1,331 @@
+﻿source,id,title,year_guess,xyz_url,min_zoom,max_zoom,bbox
+nlsc,EMAP,臺灣通用電子地圖,,https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,EMAP2,臺灣通用電子地圖透明,,https://wmts.nlsc.gov.tw/wmts/EMAP2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,EMAP5_OPENDATA,"臺灣通用電子地圖(套疊等高線)OpenData, 最大比例尺一萬八千分之一",,https://wmts.nlsc.gov.tw/wmts/EMAP5_OPENDATA/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,EMAP5,臺灣通用電子地圖(等高線+門牌),,https://wmts.nlsc.gov.tw/wmts/EMAP5/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,EMAP6_OPENDATA,"臺灣通用電子地圖(不含等高線)OpenData, 最大比例尺一萬八千分之一",,https://wmts.nlsc.gov.tw/wmts/EMAP6_OPENDATA/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,EMAP6,臺灣通用電子地圖(無等高線),,https://wmts.nlsc.gov.tw/wmts/EMAP6/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,EMAP7,TaiwanE-Map(Transparent),,https://wmts.nlsc.gov.tw/wmts/EMAP7/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,EMAP8,TaiwanE-Map(EN),,https://wmts.nlsc.gov.tw/wmts/EMAP8/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,EMAP16,臺灣通用電子地圖(無等高線及門牌),,https://wmts.nlsc.gov.tw/wmts/EMAP16/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,EMAP15,臺灣通用電子地圖(等高線無門牌),,https://wmts.nlsc.gov.tw/wmts/EMAP15/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,EMAP12,臺灣通用電子地圖透明(無門牌),,https://wmts.nlsc.gov.tw/wmts/EMAP12/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,PHOTO2,正射影像圖(通用),,https://wmts.nlsc.gov.tw/wmts/PHOTO2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,B100000,1/100000 地形圖,,https://wmts.nlsc.gov.tw/wmts/B100000/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,B25000,1/25000 地形圖,,https://wmts.nlsc.gov.tw/wmts/B25000/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,B50000,1/50000 地形圖,,https://wmts.nlsc.gov.tw/wmts/B50000/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,B5000,1/5000基本地形圖,,https://wmts.nlsc.gov.tw/wmts/B5000/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,CITY,縣市界,,https://wmts.nlsc.gov.tw/wmts/CITY/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,GeoSensitive2,地質敏感區(山崩與地滑),,https://wmts.nlsc.gov.tw/wmts/GeoSensitive2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,GeoSensitive,地質敏感區,,https://wmts.nlsc.gov.tw/wmts/GeoSensitive/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LANDSECT,地段外圍圖(段籍圖),,https://wmts.nlsc.gov.tw/wmts/LANDSECT/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP,國土利用現況調查成果圖,,https://wmts.nlsc.gov.tw/wmts/LUIMAP/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,MB5000,1/5000圖幅框,,https://wmts.nlsc.gov.tw/wmts/MB5000/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,ROAD,道路路網,,https://wmts.nlsc.gov.tw/wmts/ROAD/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,SCHOOL,各級學校範圍圖,,https://wmts.nlsc.gov.tw/wmts/SCHOOL/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,SHELTERS,避難收容所,,https://wmts.nlsc.gov.tw/wmts/SHELTERS/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,SoilLiquefaction,土壤液化潛勢_初級,,https://wmts.nlsc.gov.tw/wmts/SoilLiquefaction/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOWN,鄉鎮區界,,https://wmts.nlsc.gov.tw/wmts/TOWN/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Village,村里界,,https://wmts.nlsc.gov.tw/wmts/Village/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,nURBAN1,非都市土地使用分區圖,,https://wmts.nlsc.gov.tw/wmts/nURBAN1/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,nURBAN2,非都市土地使用地類別圖,,https://wmts.nlsc.gov.tw/wmts/nURBAN2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,PHOTO1,正射影像圖(92-94),,https://wmts.nlsc.gov.tw/wmts/PHOTO1/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LAND_OPENDATA,公有土地地籍圖,,https://wmts.nlsc.gov.tw/wmts/LAND_OPENDATA/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP104,國土利用現況調查104年更新區,,https://wmts.nlsc.gov.tw/wmts/LUIMAP104/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP105,國土利用現況調查105年更新區,,https://wmts.nlsc.gov.tw/wmts/LUIMAP105/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LandOffice,地政事務所轄區圖,,https://wmts.nlsc.gov.tw/wmts/LandOffice/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,EMAP9,臺灣通用電子地圖(無鐵公路),,https://wmts.nlsc.gov.tw/wmts/EMAP9/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,fireplug,消防栓,,https://wmts.nlsc.gov.tw/wmts/fireplug/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,EMAPX99,臺灣通用電子地圖(無文字),,https://wmts.nlsc.gov.tw/wmts/EMAPX99/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,PHOTO_MIX,正射影像(混合),,https://wmts.nlsc.gov.tw/wmts/PHOTO_MIX/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,EMAP97,Taiwan e-Map(new),,https://wmts.nlsc.gov.tw/wmts/EMAP97/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,EMAP96,臺灣通用電子地圖(高DPI字),,https://wmts.nlsc.gov.tw/wmts/EMAP96/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,EMAP98,臺灣通用電子地圖(新),,https://wmts.nlsc.gov.tw/wmts/EMAP98/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP106,國土利用現況調查106年更新區,,https://wmts.nlsc.gov.tw/wmts/LUIMAP106/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP01,國土利用現況調查-1類農業,,https://wmts.nlsc.gov.tw/wmts/LUIMAP01/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP02,國土利用現況調查-2類森林,,https://wmts.nlsc.gov.tw/wmts/LUIMAP02/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP03,國土利用現況調查-3類交通,,https://wmts.nlsc.gov.tw/wmts/LUIMAP03/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP04,國土利用現況調查-4類水利,,https://wmts.nlsc.gov.tw/wmts/LUIMAP04/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP05,國土利用現況調查-5類建築,,https://wmts.nlsc.gov.tw/wmts/LUIMAP05/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP06,國土利用現況調查-6類公共,,https://wmts.nlsc.gov.tw/wmts/LUIMAP06/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP07,國土利用現況調查-7類遊憩,,https://wmts.nlsc.gov.tw/wmts/LUIMAP07/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP08,國土利用現況調查-8類礦鹽,,https://wmts.nlsc.gov.tw/wmts/LUIMAP08/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP09,國土利用現況調查-9類其他,,https://wmts.nlsc.gov.tw/wmts/LUIMAP09/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,AED,AED位置,,https://wmts.nlsc.gov.tw/wmts/AED/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP82,國土利用調查成果圖82年,,https://wmts.nlsc.gov.tw/wmts/LUIMAP82/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP95,國土利用調查成果圖95-97年,,https://wmts.nlsc.gov.tw/wmts/LUIMAP95/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP98,國土利用現況調查098年更新區,,https://wmts.nlsc.gov.tw/wmts/LUIMAP98/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP99,國土利用現況調查099年更新區,,https://wmts.nlsc.gov.tw/wmts/LUIMAP99/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP100,國土利用現況調查100年更新區,,https://wmts.nlsc.gov.tw/wmts/LUIMAP100/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP101,國土利用現況調查101年更新區,,https://wmts.nlsc.gov.tw/wmts/LUIMAP101/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP102,國土利用現況調查102年更新區,,https://wmts.nlsc.gov.tw/wmts/LUIMAP102/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP103,國土利用現況調查103年更新區,,https://wmts.nlsc.gov.tw/wmts/LUIMAP103/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP107,國土利用現況調查107年更新區,,https://wmts.nlsc.gov.tw/wmts/LUIMAP107/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,EMAP01,臺灣通用電子地圖(灰階),,https://wmts.nlsc.gov.tw/wmts/EMAP01/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,MOI_ASPECT,坡向圖,,https://wmts.nlsc.gov.tw/wmts/MOI_ASPECT/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,MOI_HILLSHADE,陰影圖,,https://wmts.nlsc.gov.tw/wmts/MOI_HILLSHADE/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,MOI_SHADERMAP,渲染圖,,https://wmts.nlsc.gov.tw/wmts/MOI_SHADERMAP/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP108,國土利用現況調查108年更新區,,https://wmts.nlsc.gov.tw/wmts/LUIMAP108/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,ConvenienceStore,便利商店(超商),,https://wmts.nlsc.gov.tw/wmts/ConvenienceStore/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO25K_107,1/25000地形圖107,,https://wmts.nlsc.gov.tw/wmts/TOPO25K_107/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO50K_107,1/50000地形圖107,,https://wmts.nlsc.gov.tw/wmts/TOPO50K_107/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO10M_107,1/100000地形圖107,,https://wmts.nlsc.gov.tw/wmts/TOPO10M_107/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP109,國土利用現況調查109年更新區,,https://wmts.nlsc.gov.tw/wmts/LUIMAP109/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO50K_109,1/50000地形圖109,,https://wmts.nlsc.gov.tw/wmts/TOPO50K_109/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO10M_109,1/100000地形圖109,,https://wmts.nlsc.gov.tw/wmts/TOPO10M_109/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LANDSECT2,地段外圍圖(段籍圖)(類別),,https://wmts.nlsc.gov.tw/wmts/LANDSECT2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,SoilLiquefaction2,土壤液化潛勢_中級,,https://wmts.nlsc.gov.tw/wmts/SoilLiquefaction2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO25K_109,1/25000地形圖109,,https://wmts.nlsc.gov.tw/wmts/TOPO25K_109/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_109,1/5000像片基本圖109,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_109/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,PHOTO_VA,蘭嶼鄉正射影像109年,,https://wmts.nlsc.gov.tw/wmts/PHOTO_VA/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO25K_108,1/25000地形圖108,,https://wmts.nlsc.gov.tw/wmts/TOPO25K_108/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_106,1/5000像片基本圖106,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_106/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_105,1/5000像片基本圖105,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_105/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_108,1/5000像片基本圖108,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_108/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_107,1/5000像片基本圖107,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_107/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_104,1/5000像片基本圖104,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_104/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP110,國土利用現況調查110年更新區,,https://wmts.nlsc.gov.tw/wmts/LUIMAP110/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO10M_110,1/100000地形圖110,,https://wmts.nlsc.gov.tw/wmts/TOPO10M_110/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO50K_110,1/50000地形圖110,,https://wmts.nlsc.gov.tw/wmts/TOPO50K_110/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_103,1/5000像片基本圖103,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_103/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_102,1/5000像片基本圖102,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_102/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_101,1/5000像片基本圖101,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_101/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_097,1/5000像片基本圖97,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_097/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_098,1/5000像片基本圖98,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_098/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_100,1/5000像片基本圖100,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_100/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_099,1/5000像片基本圖99,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_099/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_096,1/5000像片基本圖96,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_096/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_095,1/5000像片基本圖95,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_095/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_094,1/5000像片基本圖94,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_094/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_081,1/5000像片基本圖81,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_081/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_083,1/5000像片基本圖83,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_083/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_084,1/5000像片基本圖84,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_084/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_086,1/5000像片基本圖86,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_086/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_087,1/5000像片基本圖87,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_087/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_088,1/5000像片基本圖88,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_088/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_089,1/5000像片基本圖89,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_089/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_093,1/5000像片基本圖93,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_093/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_092,1/5000像片基本圖92,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_092/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_091,1/5000像片基本圖91,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_091/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_090,1/5000像片基本圖90,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_090/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO25K_110,1/25000地形圖110,,https://wmts.nlsc.gov.tw/wmts/TOPO25K_110/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO10KPHOTO,1/10000像片基本圖,,https://wmts.nlsc.gov.tw/wmts/TOPO10KPHOTO/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_065,1/5000像片基本圖65,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_065/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_066,1/5000像片基本圖66,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_066/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_067,1/5000像片基本圖67,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_067/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_068,1/5000像片基本圖68,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_068/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_069,1/5000像片基本圖69,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_069/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_070,1/5000像片基本圖70,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_070/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_071,1/5000像片基本圖71,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_071/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_072,1/5000像片基本圖72,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_072/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_073,1/5000像片基本圖73,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_073/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_074,1/5000像片基本圖74,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_074/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_075,1/5000像片基本圖75,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_075/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_076,1/5000像片基本圖76,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_076/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_078,1/5000像片基本圖78,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_078/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_079,1/5000像片基本圖79,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_079/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_080,1/5000像片基本圖80,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_080/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_110,1/5000像片基本圖110,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_110/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,BUILDX,臺灣通用電子地圖加值分棟建物框,,https://wmts.nlsc.gov.tw/wmts/BUILDX/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO50K_111,1/50000地形圖111,,https://wmts.nlsc.gov.tw/wmts/TOPO50K_111/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO10M_111,1/100000地形圖111,,https://wmts.nlsc.gov.tw/wmts/TOPO10M_111/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP111,國土利用現況調查111年更新區,,https://wmts.nlsc.gov.tw/wmts/LUIMAP111/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_111,1/5000像片基本圖111,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_111/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO25K_111,1/25000地形圖111,,https://wmts.nlsc.gov.tw/wmts/TOPO25K_111/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,DDEM05,空載光達數值地形變異分析圖(0.5M門檻)_第2期減第1期,,https://wmts.nlsc.gov.tw/wmts/DDEM05/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_112,1/5000像片基本圖112年,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_112/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP112,國土利用現況調查112年更新區,,https://wmts.nlsc.gov.tw/wmts/LUIMAP112/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO50K_112,1/50000地形圖112,,https://wmts.nlsc.gov.tw/wmts/TOPO50K_112/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO50K_113,1/50000地形圖113,,https://wmts.nlsc.gov.tw/wmts/TOPO50K_113/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO10M_112,1/100000地形圖112,,https://wmts.nlsc.gov.tw/wmts/TOPO10M_112/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO10M_113,1/100000地形圖113,,https://wmts.nlsc.gov.tw/wmts/TOPO10M_113/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO25K_112,1/25000地形圖112,,https://wmts.nlsc.gov.tw/wmts/TOPO25K_112/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP113,國土利用現況調查113年更新區,,https://wmts.nlsc.gov.tw/wmts/LUIMAP113/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_113,1/5000像片基本圖113年,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_113/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO25K_113,1/25000地形圖113,,https://wmts.nlsc.gov.tw/wmts/TOPO25K_113/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,LUIMAP114,國土利用現況調查114年更新區,,https://wmts.nlsc.gov.tw/wmts/LUIMAP114/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO25K_114,1/25000地形圖114,,https://wmts.nlsc.gov.tw/wmts/TOPO25K_114/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO10M_114,1/100000地形圖114,,https://wmts.nlsc.gov.tw/wmts/TOPO10M_114/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,TOPO05KPHOTO_114,1/5000像片基本圖114年,,https://wmts.nlsc.gov.tw/wmts/TOPO05KPHOTO_114/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,DDEM052,空載光達數值地形變異分析圖(0.5M門檻)_第3期減第2期,,https://wmts.nlsc.gov.tw/wmts/DDEM052/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,MOI_CONTOUR,等高線圖(2003-2005),2003,https://wmts.nlsc.gov.tw/wmts/MOI_CONTOUR/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,MOI_SLOPEP_GT30,坡度圖-30%坡(2003-2005),2003,https://wmts.nlsc.gov.tw/wmts/MOI_SLOPEP_GT30/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,MOI_SLOPEP_LV7,坡度圖-7級(2003-2005),2003,https://wmts.nlsc.gov.tw/wmts/MOI_SLOPEP_LV7/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,MOI_SLOPEP_GT30_2,坡度圖-30%坡(2010-2015),2010,https://wmts.nlsc.gov.tw/wmts/MOI_SLOPEP_GT30_2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,MOI_SLOPEP_LV7_2,坡度圖-7級(2010-2015),2010,https://wmts.nlsc.gov.tw/wmts/MOI_SLOPEP_LV7_2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,MOI_CONTOUR_2,等高線圖(2010-2015),2010,https://wmts.nlsc.gov.tw/wmts/MOI_CONTOUR_2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,PHOTO2014,103年正射影像圖,2014,https://wmts.nlsc.gov.tw/wmts/PHOTO2014/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,PHOTO2015,104年正射影像圖,2015,https://wmts.nlsc.gov.tw/wmts/PHOTO2015/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,PHOTO2016,105年正射影像圖,2016,https://wmts.nlsc.gov.tw/wmts/PHOTO2016/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,PHOTO2017,106年正射影像圖,2017,https://wmts.nlsc.gov.tw/wmts/PHOTO2017/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,PHOTO2018,107年正射影像圖,2018,https://wmts.nlsc.gov.tw/wmts/PHOTO2018/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Village201910,村里界(108年10月),2019,https://wmts.nlsc.gov.tw/wmts/Village201910/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,PHOTO2019,108年正射影像圖,2019,https://wmts.nlsc.gov.tw/wmts/PHOTO2019/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,PHOTO2020,109年正射影像圖,2020,https://wmts.nlsc.gov.tw/wmts/PHOTO2020/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,PHOTO2021,110年正射影像圖,2021,https://wmts.nlsc.gov.tw/wmts/PHOTO2021/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,PHOTO2022,111年正射影像圖,2022,https://wmts.nlsc.gov.tw/wmts/PHOTO2022/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,PHOTO2023,112年正射影像圖,2023,https://wmts.nlsc.gov.tw/wmts/PHOTO2023/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,PHOTO2024,113年正射影像圖,2024,https://wmts.nlsc.gov.tw/wmts/PHOTO2024/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_2025_ortho,馬太鞍溪事件_2024_2025_災前航照圖,2024,https://wmts.nlsc.gov.tw/wmts/Asrs_2025_ortho/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20250925_1,馬太鞍溪事件_20250925_航照圖1,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20250925_1/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20250925_2,馬太鞍溪事件_20250925_航照圖2,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20250925_2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20250925_3,馬太鞍溪事件_20250925_航照圖3,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20250925_3/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20250927_1,馬太鞍溪事件_20250927_航照圖1,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20250927_1/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20250927_2,馬太鞍溪事件_20250927_航照圖2,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20250927_2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20250927_3,馬太鞍溪事件_20250927_航照圖3,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20250927_3/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20250928_1,馬太鞍溪事件_20250928_航照圖1,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20250928_1/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20250928_2,馬太鞍溪事件_20250928_航照圖2,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20250928_2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20250929_1,馬太鞍溪事件_20250929_航照圖1,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20250929_1/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20250929_2,馬太鞍溪事件_20250929_航照圖2,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20250929_2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20250930_1,馬太鞍溪事件_20250930_航照圖1,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20250930_1/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20250930_2,馬太鞍溪事件_20250930_航照圖2,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20250930_2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251001_1,馬太鞍溪事件_20251001_航照圖1,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251001_1/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251002_1,馬太鞍溪事件_20251002_航照圖1,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251002_1/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251002_2,馬太鞍溪事件_20251002_航照圖2,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251002_2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251002_3,馬太鞍溪事件_20251002_航照圖3,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251002_3/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251004_1,馬太鞍溪事件_20251004_航照圖1,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251004_1/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251004_2,馬太鞍溪事件_20251004_航照圖2,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251004_2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251004_3,馬太鞍溪事件_20251004_航照圖3,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251004_3/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251003_1,馬太鞍溪事件_20251003_航照圖1,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251003_1/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251003_2,馬太鞍溪事件_20251003_航照圖2,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251003_2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251003_3,馬太鞍溪事件_20251003_航照圖3,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251003_3/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251003_4,馬太鞍溪事件_20251003_航照圖4,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251003_4/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251003_5,馬太鞍溪事件_20251003_航照圖5,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251003_5/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251003_6,馬太鞍溪事件_20251003_航照圖6,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251003_6/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251003_7,馬太鞍溪事件_20251003_航照圖7,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251003_7/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251005_1,馬太鞍溪事件_20251005_航照圖1,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251005_1/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251005_2,馬太鞍溪事件_20251005_航照圖2,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251005_2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251005_3,馬太鞍溪事件_20251005_航照圖3,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251005_3/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251006_1,馬太鞍溪事件_20251006_航照圖1,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251006_1/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251006_2,馬太鞍溪事件_20251006_航照圖2,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251006_2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251006_3,馬太鞍溪事件_20251006_航照圖3,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251006_3/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251007_1,馬太鞍溪事件_20251007_航照圖1,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251007_1/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251007_2,馬太鞍溪事件_20251007_航照圖2,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251007_2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251007_3,馬太鞍溪事件_20251007_航照圖3,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251007_3/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251013_1,馬太鞍溪事件_20251013_航照圖1,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251013_1/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251013_2,馬太鞍溪事件_20251013_航照圖2,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251013_2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251013_3,馬太鞍溪事件_20251013_航照圖3,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251013_3/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251013_4,馬太鞍溪事件_20251013_航照圖4,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251013_4/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251013_5,馬太鞍溪事件_20251013_航照圖5,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251013_5/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251013_6,馬太鞍溪事件_20251013_航照圖6,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251013_6/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251013_7,馬太鞍溪事件_20251013_航照圖7,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251013_7/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251013_8,馬太鞍溪事件_20251013_航照圖8,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251013_8/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251013_9,馬太鞍溪事件_20251013_航照圖9,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251013_9/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251116_1,馬太鞍溪事件_20251116_航照圖1,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251116_1/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251116_2,馬太鞍溪事件_20251116_航照圖2,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251116_2/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251116_3,馬太鞍溪事件_20251116_航照圖3,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251116_3/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251116_4,馬太鞍溪事件_20251116_航照圖4,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251116_4/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251116_5,馬太鞍溪事件_20251116_航照圖5,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251116_5/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251116_6,馬太鞍溪事件_20251116_航照圖6,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251116_6/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251116_7,馬太鞍溪事件_20251116_航照圖7,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251116_7/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,Asrs_20251116_8,馬太鞍溪事件_20251116_航照圖8,2025,https://wmts.nlsc.gov.tw/wmts/Asrs_20251116_8/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+nlsc,PHOTO2025,114年正射影像圖,2025,https://wmts.nlsc.gov.tw/wmts/PHOTO2025/default/GoogleMapsCompatible/{z}/{y}/{x},0,19,
+sinica_taoyuan,IRA_shimen_IR1,石門水庫灌區1/100000,,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=IRA_shimen_IR1-png-{z}-{x}-{y},0,18,120.8723732349 24.438317300912 121.58318665664 25.149130722646
+sinica_taoyuan,Taoyuan_2W8G,桃園地區舊航照,,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_2W8G-png-{z}-{x}-{y},0,18,120.95878063628 24.554117624654 121.63694031298 25.232277301349
+sinica_taoyuan,Taoyuan_daxi_2.5K_1913,大嵙崁溪河川地形圖（大溪附近）,1913,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_daxi_2.5K_1913-png-{z}-{x}-{y},0,18,121.2772443 24.8792916 121.2953091 24.8924256
+sinica_taoyuan,Taoyuan_topomap_2.5K_1920,桃園水利組合區域地形圖,1920,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_topomap_2.5K_1920-png-{z}-{x}-{y},0,18,121.09129698316 24.788226164544 121.46029485322 25.157224034603
+sinica_taoyuan,Taoyuan_6K_1938,桃園都市計畫圖,1938,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_6K_1938-png-{z}-{x}-{y},0,18,121.2920843 24.9770818 121.3364726 25.0115054
+sinica_taoyuan,Taoyuan_aerialphoto_1945,桃園市桃園區(原桃園市)舊航照(1945),1945,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1945-png-{z}-{x}-{y},0,18,121.2698883 24.9546105 121.3333052 25.0160912
+sinica_taoyuan,Taoyuan_aerialphoto_1948,桃園海岸舊航照(1948),1948,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1948-png-{z}-{x}-{y},0,18,120.9051875 24.8404134 121.24479 25.1527066
+sinica_taoyuan,Taoyuan_1.2K_1951,桃園街舊地籍圖(1951),1951,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_1.2K_1951-png-{z}-{x}-{y},0,18,121.3048571 24.98417172 121.32285223 24.99746437
+sinica_taoyuan,Taoyuan_aerialphoto_1956,桃園國際機場舊航照(1956),1956,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1956-png-{z}-{x}-{y},0,18,121.2194972 25.0373955 121.2686179 25.0826789
+sinica_taoyuan,Taoyuan_aerialphoto_1956B,桃園海岸舊航照(1956),1956,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1956B-png-{z}-{x}-{y},0,18,120.9357277 24.8657738 121.174668 25.0866972
+sinica_taoyuan,Taoyuan_aerialphoto_1956C,桃園市桃園區(原桃園市)舊航照(1956),1956,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1956C-png-{z}-{x}-{y},0,18,121.29413111 24.97375196 121.34053665 25.01634375
+sinica_taoyuan,Taoyuan_shimen_50K_1956,石門水庫集水區森林覆蓋與土地類型圖,1956,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_shimen_50K_1956-png-{z}-{x}-{y},0,18,121.1062255 24.3997878 121.5203254 24.9060602
+sinica_taoyuan,Taoyuan_shimen_10K_1959,石門上游集水區航測地形圖,1959,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_shimen_10K_1959-png-{z}-{x}-{y},0,18,121.1748647 24.7475242 121.4749326 24.8815763
+sinica_taoyuan,Taoyuan_shimen_12K_1960,石門水庫淹沒區地籍概況圖,1960,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_shimen_12K_1960-png-{z}-{x}-{y},0,18,121.2276122 24.7838088 121.3798032 24.8361562
+sinica_taoyuan,IRA_taoyuan_IR6,桃園水利會1965年灌溉區域圖,1965,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=IRA_taoyuan_IR6-png-{z}-{x}-{y},0,18,120.8723732349 24.438317300912 121.58318665664 25.149130722646
+sinica_taoyuan,Taoyuan_aerialphoto_1965,桃園國際機場舊航照(1965),1965,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1965-png-{z}-{x}-{y},0,18,121.1912794 25.024955 121.2759929 25.1021518
+sinica_taoyuan,Taoyuan_aerialphoto_1965B,桃園海岸舊航照(1965),1965,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1965B-png-{z}-{x}-{y},0,18,120.9995206 24.9718595 121.1836233 25.1206817
+sinica_taoyuan,Taoyuan_shimen_50K_1965A,石門水庫集水區坍方位置圖,1965,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_shimen_50K_1965A-png-{z}-{x}-{y},0,18,121.1076378 24.3975692 121.523942 24.909742
+sinica_taoyuan,Taoyuan_shimen_50K_1965B,石門水庫集水區土地利用及森林資源圖,1965,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_shimen_50K_1965B-png-{z}-{x}-{y},0,18,121.1696123 24.4224943 121.5150675 24.8985292
+sinica_taoyuan,shimen_IR4,石門水利會1965年灌溉區域圖,1965,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=shimen_IR4-png-{z}-{x}-{y},0,18,120.88060148 24.74392383 121.40711442 25.21306454
+sinica_taoyuan,Taoyuan_3K_1970s_A,桃園都市計畫測量地形原圖,1970,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_3K_1970s_A-png-{z}-{x}-{y},0,18,121.2876343 24.9771605 121.317522 25.013243
+sinica_taoyuan,Taoyuan_3K_1970s_B,桃園都市計劃地形圖,1970,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_3K_1970s_B-png-{z}-{x}-{y},0,18,121.2945177 24.9762273 121.3344441 25.0134773
+sinica_taoyuan,Taoyuan_aerialphoto_1970,桃園國際機場舊航照,1970,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1970-png-{z}-{x}-{y},0,18,121.16206350244 24.996556938938 121.2707532695 25.105246706005
+sinica_taoyuan,Taoyuan_topomap_1970,桃園國際機場航測地形圖,1970,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_topomap_1970-png-{z}-{x}-{y},0,18,121.16206350244 24.996556938938 121.2707532695 25.105246706005
+sinica_taoyuan,Taoyuan_aerialphoto_1972,桃園國際機場舊航照(1972),1972,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1972-png-{z}-{x}-{y},0,18,121.1897015 25.0309713 121.3104549 25.1280803
+sinica_taoyuan,Taoyuan_Luzhu_1973,桃園市蘆竹區(原蘆竹鄉)地形圖 ,1973,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_Luzhu_1973-png-{z}-{x}-{y},0,18,121.08812506 24.87881088 121.46975574 25.16594663
+sinica_taoyuan,Taoyuan_Taoyuan_1973,桃園市桃園區(原桃園市)地形圖,1973,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_Taoyuan_1973-png-{z}-{x}-{y},0,18,121.08812506 24.87881088 121.46975574 25.16594663
+sinica_taoyuan,Taoyuan_aerialphoto_1974,桃園海岸舊航照(1974),1974,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1974-png-{z}-{x}-{y},0,18,120.9228474 24.8293733 121.2304737 25.1117379
+sinica_taoyuan,Taoyuan_aerialphoto_1978,桃園國際機場舊航照(1978),1978,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1978-png-{z}-{x}-{y},0,18,121.17754 25.1263 121.261841 25.02188
+sinica_taoyuan,Taoyuan_5K_1979,桃園市桃園區(原桃園市)像片基本圖（第一版）,1979,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_5K_1979-png-{z}-{x}-{y},0,18,121.2748763 24.9750156 121.3251256 25.0250013
+sinica_taoyuan,Taoyuan_5K_1987,桃園市桃園區(原桃園市)像片基本圖（第二版）,1987,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_5K_1987-png-{z}-{x}-{y},0,18,121.2748865 24.9750201 121.3251607 25.025008
+sinica_taoyuan,Taoyuan_5K_1995,桃園市桃園區(原桃園市)像片基本圖（第三版）,1995,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_5K_1995-png-{z}-{x}-{y},0,18,121.2748862 24.9749988 121.3251399 25.0249832
+sinica_taoyuan,Taoyaun_Irrigation_1999,桃園水利會灌溉區域圖(1999),1999,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyaun_Irrigation_1999-png-{z}-{x}-{y},0,18,120.8723732349 24.438317300912 121.58318665664 25.149130722646
+sinica_taoyuan,Taoyuan_5K_2004,桃園市桃園區(原桃園市)像片基本圖（第四版）,2004,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_5K_2004-png-{z}-{x}-{y},0,18,121.2829431 24.9733415 121.3331897 25.0233342
+sinica_taoyuan,Taoyuan_Qingpu_2009,青埔特定區(2009),2009,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_Qingpu_2009-png-{z}-{x}-{y},0,18,121.18840416562 24.962458508192 121.26271085936 25.03676520194
+sinica_taoyuan,Taoyuan_Qingpu_2013,青埔特定區(2013),2013,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_Qingpu_2013-png-{z}-{x}-{y},0,18,121.18840416562 24.962458508192 121.26271085936 25.03676520194
+sinica_taoyuan,Taoyuan_aerialphoto_2017,桃園水利會正射影像,2017,https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_2017-png-{z}-{x}-{y},0,18,120.95878063628 24.554117624654 121.63694031298 25.232277301349
+sinica_tileserver,abm,乾隆臺灣番界（柯志明、陳兆勇考證繪製）,,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=abm-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,JMWar_1895,1895-日軍攻台戰鬥地圖,1895,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JMWar_1895-png-{z}-{x}-{y},0,21,118.79899651 21.21543381 122.94979345 26.08890834
+sinica_tileserver,JM200K_1897,"1897-日治臺灣假製二十萬分一圖-1:200,000",1897,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM200K_1897-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,JM200K_1897_new,"1897-日治臺灣假製二十萬分一圖-1:200,000",1897,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM200K_1897_new-png-{z}-{x}-{y},0,21,118.99405956 21.32295872 122.0398151 25.31253696
+sinica_tileserver,JM400K_1899,"1899-日治臺灣全圖-1:400,000",1899,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM400K_1899-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,Admin_1901a,1901-日治行政區-廳(1900年代),1901,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Admin_1901a-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,Admin_1901b,1901-日治行政區-堡里(1900年代),1901,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Admin_1901b-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,Admin_1901c,1901-日治行政區-街庄(1900年代),1901,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Admin_1901c-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,JM20K_1904,"1904-日治臺灣堡圖(明治版)-1:20,000",1904,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM20K_1904-jpg-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,JM20K_1904_triangulation,1904-日治初期臺灣三角測量點及水準點配置圖,1904,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM20K_1904_triangulation-png-{z}-{x}-{y},0,21,119.7310447 21.8633966 122.4125793 25.5821163
+sinica_tileserver,JM100K_1905,"1905-日治十萬分一臺灣圖-1:100,000",1905,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM100K_1905-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,JM50K_1916,"1916-日治蕃地地形圖-1:50,000",1916,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM50K_1916-jpg-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,JM50K_1920,"1920-日治五萬分一地形圖(總督府土木局)-1:50,000",1920,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM50K_1920-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,JM20K_1921,"1921-日治臺灣堡圖(大正版)-1:20,000",1921,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM20K_1921-jpg-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,JM25K_1921,"1921-日治二萬五千分之一地形圖-1:25,000",1921,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM25K_1921-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,JM300K_1924,"1924-日治臺灣全圖(第一版)-1:300,000",1924,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM300K_1924-png-{z}-{x}-{y},0,21,119.1325821 21.7151907 122.1868776 25.5403769
+sinica_tileserver,JM50K_1924,"1924-日治五萬分一地形圖(陸地測量部)-1:50,000",1924,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM50K_1924-jpg-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,JM50K_1924_new,"1924-日治五萬分一地形圖(陸地測量部)-1:50,000",1924,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM50K_1924_new-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,Admin_1930a,1930-日治行政區-州廳(1930年代),1930,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Admin_1930a-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,Admin_1930b,1930-日治行政區-郡市(1930年代),1930,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Admin_1930b-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,Admin_1930c,1930-日治行政區-街庄(1930年代),1930,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Admin_1930c-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,JMGeo_1930s,1930-日治時期地質圖,1930,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JMGeo_1930s-png-{z}-{x}-{y},0,21,120.5078058 22.3316458 122.2583625 25.6650665
+sinica_tileserver,JM1M_1931,1931-臺灣公共埤圳組合及水利組合灌溉排水區域圖,1931,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM1M_1931-png-{z}-{x}-{y},0,21,118.97722596639 21.491114844721 122.41309285433 25.985766478853
+sinica_tileserver,JM200K_1932,1932-日治二十萬分一帝國圖(臺灣部分),1932,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM200K_1932-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,JM300K_1934,"1934-日治臺灣全圖(第三版)-1:300,000",1934,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM300K_1934-jpg-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,JM500K_1936,"1936-日治五十萬分一輿地圖(臺灣部分)-1:500,000",1936,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM500K_1936-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,JM300K_1939,"1939-日治臺灣全圖(第五版)-1:300,000",1939,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM300K_1939-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,AM25K_1944A,"1944-美軍地形圖-1:25,000",1944,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=AM25K_1944A-png-{z}-{x}-{y},0,21,119.2580245 21.8315325 122.1332848 25.6648823
+sinica_tileserver,AM25K_1944B,"1944-美軍航照圖-1:25,000",1944,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=AM25K_1944B-png-{z}-{x}-{y},0,21,119.3828649 21.8314946 122.0082911 25.3317016
+sinica_tileserver,AM50K_1944,"1944-美軍地形圖-1:50,000",1944,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=AM50K_1944-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,AMS250K_1944,"1944-美軍二十五萬分一地形圖-1:250,000",1944,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=AMS250K_1944-png-{z}-{x}-{y},0,21,118.90262767 19.88167794 123.21454613 26.04199673
+sinica_tileserver,JM200K_1944,1944-日治二十萬分一帝國圖(聯勤翻印版),1944,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM200K_1944-png-{z}-{x}-{y},0,21,119.0078937 21.331299 123.0081935 25.9985212
+sinica_tileserver,JM25K_1944,"1944-日治地形圖(航照修正版)-1:25,000",1944,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=JM25K_1944-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,AMCityPlan_1945,1945-美軍繪製臺灣城市地圖,1945,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=AMCityPlan_1945-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,TM25K_1950,"1950-臺灣地形圖-1:25,000",1950,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM25K_1950-png-{z}-{x}-{y},0,21,119.2499087 21.8333067 122.1250768 25.666769
+sinica_tileserver,TM100K_1953,"1953-臺灣省交通圖-1:100,000",1953,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM100K_1953-png-{z}-{x}-{y},0,21,119.1678814 21.8826745 122.0851541 25.3075065
+sinica_tileserver,TM150K_1953,"1953-臺糖鐵道網圖-1:150,000",1953,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM150K_1953-png-{z}-{x}-{y},0,21,119.85060301 22.33224526 121.15032016 25.0798876
+sinica_tileserver,TM50K_1954,"1954-臺灣地形圖-1:50,000",1954,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM50K_1954-png-{z}-{x}-{y},0,21,119.2998126 21.8335493 122.1668521 25.5833777
+sinica_tileserver,TM25K_1955,1955-二萬五千分一臺灣省圖,1955,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM25K_1955-png-{z}-{x}-{y},0,21,119.2630987 21.8184722 122.1582605 25.6655868
+sinica_tileserver,1956_Landuse,1956-臺灣土地利用及林型圖,1956,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1956_Landuse-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,1956_Landuse_250K_1,1956-臺灣省土地利用及林型分類圖,1956,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1956_Landuse_250K_1-png-{z}-{x}-{y},0,21,118.8549905 20.9829132 122.793139 26.0289983
+sinica_tileserver,1956_Landuse_250K_2,1956-臺灣省材積級與及保育問題等級圖,1956,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1956_Landuse_250K_2-png-{z}-{x}-{y},0,21,118.8549905 20.9829132 122.793139 26.0289983
+sinica_tileserver,TM50K_1956,"1956-臺灣地形圖-1:50,000",1956,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM50K_1956-jpg-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,TM25K_1966,1957~1969-臺灣二萬五千分一地形圖,1957,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM25K_1966-png-{z}-{x}-{y},0,21,119.16211784009 21.8184526 122.1333275 25.6656749
+sinica_tileserver,1959_Landuse_windbreak_25K,1959-臺灣海岸及耕地防風林狀況圖,1959,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1959_Landuse_windbreak_25K-png-{z}-{x}-{y},0,21,119.92607786 21.81402485 122.02866549 25.35205167
+sinica_tileserver,TM300K_1959,1959-三十萬分之一臺灣省地圖,1959,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM300K_1959-png-{z}-{x}-{y},0,21,119.2144695 21.6765002 122.1772158 25.6905558
+sinica_tileserver,TM250K_1963,"1963-二十五萬分一地形圖-1:250,000",1963,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM250K_1963-png-{z}-{x}-{y},0,21,118.91549766 21.85982524 122.55531142 25.98629048
+sinica_tileserver,TM500K_1966,"1966-五十萬分一臺灣地圖-1:500,000",1966,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM500K_1966-png-{z}-{x}-{y},0,21,119.9939108 21.88002 123.021175 26.0019467
+sinica_tileserver,TM50K_1966,1966-臺灣省水利工程、水文站及基準點位置圖,1966,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM50K_1966-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,Taiwan_Corona_1966,1966-Corona衛星影像,1966,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Taiwan_Corona_1966-png-{z}-{x}-{y},0,21,119.2531638 23.2255413 122.3217775 25.4716521
+sinica_tileserver,Taiwan_Corona_1969,1969-Corona衛星影像,1969,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Taiwan_Corona_1969-png-{z}-{x}-{y},0,21,120.2556117 23.595197 122.2372394 25.4723892
+sinica_tileserver,TM10K_1970,"1970-臺灣地形圖(航測隊版)-1:10,000",1970,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM10K_1970-png-{z}-{x}-{y},0,21,121.106649 24.0960691 121.9123905 25.1987445
+sinica_tileserver,TM250K_1973,"1973-二十五萬分一地形圖-1:250,000",1973,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM250K_1973-png-{z}-{x}-{y},0,21,118.91549766 21.85982524 122.55531142 25.98629048
+sinica_tileserver,1974_Landuse_250K,1974-臺灣山坡地土地利用現況圖,1974,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1974_Landuse_250K-png-{z}-{x}-{y},0,21,119.3283612 21.7983225 122.1306051 25.7001634
+sinica_tileserver,TM10K_1974,"1974-臺灣地形圖(聯勤版)-1:10,000",1974,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM10K_1974-png-{z}-{x}-{y},0,21,121.0590422 24.7941643 121.5076214 25.1503655
+sinica_tileserver,TM500K_1978,"1978-臺灣地區主要公路編號路線圖-1:500,000",1978,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM500K_1978-png-{z}-{x}-{y},0,21,119.259226122 21.7654808322 122.089344603 25.3881445076
+sinica_tileserver,1979_Landuse_25K_Hsinchu,1979-土地灌溉利用圖_新竹縣,1979,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1979_Landuse_25K_Hsinchu-png-{z}-{x}-{y},0,21,120.88167281 24.42108591 121.50201241 24.99746833
+sinica_tileserver,1979_Landuse_25K_Taipei,1979-土地灌溉利用圖_臺北縣市,1979,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1979_Landuse_25K_Taipei-png-{z}-{x}-{y},0,21,121.25358392 24.66588456 122.01627544 25.3294446
+sinica_tileserver,1979_Landuse_25K_Taoyuan,1979-土地灌溉利用圖_桃園縣,1979,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1979_Landuse_25K_Taoyuan-png-{z}-{x}-{y},0,21,120.87475434 24.58076281 121.63220228 25.16892831
+sinica_tileserver,1979_Landuse_25K_Yilan,1979-土地灌溉利用圖_宜蘭縣,1979,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=1979_Landuse_25K_Yilan-png-{z}-{x}-{y},0,21,121.25018538 24.25200274 122.00180883 24.99650574
+sinica_tileserver,TM1M_1980,1980-臺灣省林務局各林區轄區圖,1980,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM1M_1980-png-{z}-{x}-{y},0,21,119.07025337 21.83978771 122.36408393 25.47430429
+sinica_tileserver,TM100K_1984,"1984-臺灣省交通圖-1:100,000",1984,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM100K_1984-png-{z}-{x}-{y},0,21,119.2538476 21.8256457 122.1152616 25.3044774
+sinica_tileserver,TM100K_1987,"1987-臺灣地形圖-1:100,000",1987,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM100K_1987-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,TM250K_1988,"1988-臺灣地區地形圖-1:250,000",1988,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM250K_1988-png-{z}-{x}-{y},0,21,119.3722152 21.8384253 122.0618345 25.335036
+sinica_tileserver,TM25K_1989,"1989-臺灣經建1版地形圖-1:25,000",1989,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM25K_1989-jpg-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,TM50K_1990,"1990-臺灣經建1版地形圖-1:50,000",1990,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM50K_1990-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,TM25K_1993,"1993-臺灣經建2版地形圖-1:25,000",1993,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM25K_1993-jpg-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,TM50K_1996,"1996-臺灣經建2版地形圖-1:50,000",1996,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM50K_1996-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,TM25K_2001,"2001-臺灣經建3版地形圖-1:25,000",2001,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM25K_2001-jpg-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,TM25K_2003,"2003-臺灣經建4版地形圖-1:25,000",2003,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM25K_2003-jpg-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,TM50K_2003,"2003-臺灣經建3版地形圖-1:50,000",2003,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=TM50K_2003-png-{z}-{x}-{y},0,21,117.84953432 21.65607265 123.85924109 25.64233621
+sinica_tileserver,Sunriver_50K_N_2017,台灣地理人文全覽圖北島,2017,https://gis.sinica.edu.tw/tileserver/file-exists.php?img=Sunriver_50K_N_2017-png-{z}-{x}-{y},0,21,120.11840653 23.36956994 122.13719076 25.32982836

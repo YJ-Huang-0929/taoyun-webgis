@@ -1,0 +1,33 @@
+﻿step,status,rows,note,time_utc
+tdx_login,ok,1.0,,2026-11-17T07:49:52+00:00
+A_realtime,ok,114.0,,2026-11-17T07:50:04+00:00
+B_github_actions_template,ok,2.0,,2026-11-17T07:50:08+00:00
+C_transit_tdx,ok,3361.0,,2026-11-17T07:50:29+00:00
+C_osm_networks,ok,415585.0,,2026-11-17T07:57:12+00:00
+D_tdx_tourism,error,,"HTTP 404 {""message"":""Resouce Not Found""}",2026-11-17T07:57:27+00:00
+D_osm_pois,error,,"ConnectionError: HTTPSConnectionPool(host='overpass-api.de', port=443): Max retries exceeded with url: /api/interpreter (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7d1a675ac2d0>: Failed to establish a new connection: [Errno 111] Connection refused'))",2026-11-17T07:58:28+00:00
+D_tdx_ScenicSpot,error,,都失敗：/v2/Tourism/ScenicSpot/Taoyuan=404；/v2/Tourism/ScenicSpot/TaoyuanCity=404；/v2/Tourism/ScenicSpot=404,2026-11-17T07:59:57+00:00
+D_tdx_Restaurant,error,,都失敗：/v2/Tourism/Restaurant/Taoyuan=404；/v2/Tourism/Restaurant/TaoyuanCity=404；/v2/Tourism/Restaurant=404,2026-11-17T07:59:59+00:00
+D_tdx_Activity,error,,都失敗：/v2/Tourism/Activity/Taoyuan=404；/v2/Tourism/Activity/TaoyuanCity=404；/v2/Tourism/Activity=404,2026-11-17T08:00:00+00:00
+D_tdx_tourism,ok,0.0,,2026-11-17T08:00:00+00:00
+D_city_opendata,ok,427.0,,2026-11-17T08:00:02+00:00
+D_osm_pois,error,,NameError: name 'with_overpass' is not defined,2026-11-17T08:00:02+00:00
+D_osm_pois,error,,NameError: name 'with_overpass' is not defined,2026-11-17T08:00:55+00:00
+E_wmts_layers,ok,330.0,,2026-11-17T08:01:02+00:00
+F_commons,error,,"HTTP 429 You are making too many requests to the API.
+Please follow the best practices at https://www.mediawiki.org/wiki/Wikimedi",2026-11-17T08:01:51+00:00
+F_manual,error,,FileNotFoundError: 已產生範本 taoyun_inputs/old_photos_manual.csv，填好後重跑這格,2026-11-17T08:01:51+00:00
+G_walk_route,ok,6.0,,2026-11-17T08:02:26+00:00
+H_commons,error,,"HTTP 429 You are making too many requests to the API.
+Please follow the best practices at https://www.mediawiki.org/wiki/Wikimedi",2026-11-17T08:30:05+00:00
+H_tcmb,error,,RuntimeError: 國家文化記憶庫的開放資料網址都連不上；到 https://tcmbdata.culture.tw/swagger-ui/ 查目前的路徑，改 TCMB_URLS,2026-11-17T08:30:06+00:00
+I_flickr_gallery,ok,40.0,,2026-11-17T08:30:51+00:00
+H_commons,error,,"HTTP 429 You are making too many requests to the API.
+Please follow the best practices at https://www.mediawiki.org/wiki/Wikimedi",2026-11-17T08:33:05+00:00
+H_tcmb,error,,RuntimeError: 國家文化記憶庫的開放資料網址都連不上；到 https://tcmbdata.culture.tw/swagger-ui/ 查目前的路徑，改 TCMB_URLS,2026-11-17T08:33:06+00:00
+I_flickr_gallery,ok,40.0,,2026-11-17T08:33:41+00:00
+H_commons,ok,166.0,,2026-11-17T08:35:29+00:00
+H_tcmb,ok,0.0,,2026-11-17T08:35:50+00:00
+H_tcmb_dataset,ok,3.0,,2026-11-17T08:37:10+00:00
+H_tcmb_all,ok,62.0,,2026-11-17T08:39:04+00:00
+I_flickr_gallery,ok,40.0,,2026-11-17T08:41:41+00:00

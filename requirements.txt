@@ -1,0 +1,8 @@
+# scripts/build_data.py 與 collector/collect.py
+pandas>=2.0
+shapely>=2.0
+requests>=2.31
+# notebooks/（在 Colab 執行時大多已內建；osmnx 由 notebook 自動安裝）
+# osmnx>=1.9
+# geopandas>=0.14
+# folium>=0.15

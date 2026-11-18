@@ -1,0 +1,1021 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Capabilities xmlns="http://www.opengis.net/wmts/1.0" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:gml="http://www.opengis.net/gml" xsi:schemaLocation="http://www.opengis.net/wmts/1.0 http://schemas.opengis.net/wmts/1.0/wmtsGetCapabilities_response.xsd" version="1.0.0">
+  <!-- Service Identification -->
+  <ows:ServiceIdentification>
+    <ows:Title>中央研究院桃園百年歷史地圖 WMTS 服務</ows:Title>
+    <ows:ServiceType>OGC WMTS</ows:ServiceType>
+    <ows:ServiceTypeVersion>1.0.0</ows:ServiceTypeVersion>
+  </ows:ServiceIdentification>
+  <!-- Operations Metadata -->
+  <ows:OperationsMetadata>
+    <ows:Operation name="GetCapabilities">
+      <ows:DCP>
+        <ows:HTTP>
+          <ows:Get xlink:href="https://gis.sinica.edu.tw/taoyuan/wmts/1.0.0/WMTSCapabilities.xml">
+            <ows:Constraint name="GetEncoding">
+              <ows:AllowedValues>
+                <ows:Value>RESTful</ows:Value>
+              </ows:AllowedValues>
+            </ows:Constraint>
+          </ows:Get>
+          <!-- add KVP binding in 10.1 -->
+          <ows:Get xlink:href="https://gis.sinica.edu.tw/taoyuan/wmts?">
+            <ows:Constraint name="GetEncoding">
+              <ows:AllowedValues>
+                <ows:Value>KVP</ows:Value>
+              </ows:AllowedValues>
+            </ows:Constraint>
+          </ows:Get>
+        </ows:HTTP>
+      </ows:DCP>
+    </ows:Operation>
+    <ows:Operation name="GetTile">
+      <ows:DCP>
+        <ows:HTTP>
+          <ows:Get xlink:href="https://gis.sinica.edu.tw/taoyuan/wmts/">
+            <ows:Constraint name="GetEncoding">
+              <ows:AllowedValues>
+                <ows:Value>RESTful</ows:Value>
+              </ows:AllowedValues>
+            </ows:Constraint>
+          </ows:Get>
+          <ows:Get xlink:href="https://gis.sinica.edu.tw/taoyuan/wmts?">
+            <ows:Constraint name="GetEncoding">
+              <ows:AllowedValues>
+                <ows:Value>KVP</ows:Value>
+              </ows:AllowedValues>
+            </ows:Constraint>
+          </ows:Get>
+        </ows:HTTP>
+      </ows:DCP>
+    </ows:Operation>
+  </ows:OperationsMetadata>
+  <Contents>
+
+    <!--Layer-->
+    <Layer>
+      <ows:Title>石門水庫灌區1/100000</ows:Title>
+      <ows:Identifier>IRA_shimen_IR1</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.8723732349 24.438317300912</ows:LowerCorner>
+        <ows:UpperCorner>121.58318665664 25.149130722646</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=IRA_shimen_IR1-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園水利會1965年灌溉區域圖</ows:Title>
+      <ows:Identifier>IRA_taoyuan_IR6</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.8723732349 24.438317300912</ows:LowerCorner>
+        <ows:UpperCorner>121.58318665664 25.149130722646</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=IRA_taoyuan_IR6-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園水利會灌溉區域圖(1999)</ows:Title>
+      <ows:Identifier>Taoyaun_Irrigation_1999</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.8723732349 24.438317300912</ows:LowerCorner>
+        <ows:UpperCorner>121.58318665664 25.149130722646</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyaun_Irrigation_1999-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園街舊地籍圖(1951)</ows:Title>
+      <ows:Identifier>Taoyuan_1.2K_1951</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.3048571 24.98417172</ows:LowerCorner>
+        <ows:UpperCorner>121.32285223 24.99746437</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_1.2K_1951-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園地區舊航照</ows:Title>
+      <ows:Identifier>Taoyuan_2W8G</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.95878063628 24.554117624654</ows:LowerCorner>
+        <ows:UpperCorner>121.63694031298 25.232277301349</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_2W8G-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園都市計畫測量地形原圖</ows:Title>
+      <ows:Identifier>Taoyuan_3K_1970s_A</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.2876343 24.9771605</ows:LowerCorner>
+        <ows:UpperCorner>121.317522 25.013243</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_3K_1970s_A-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園都市計劃地形圖</ows:Title>
+      <ows:Identifier>Taoyuan_3K_1970s_B</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.2945177 24.9762273</ows:LowerCorner>
+        <ows:UpperCorner>121.3344441 25.0134773</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_3K_1970s_B-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園市桃園區(原桃園市)像片基本圖（第一版）</ows:Title>
+      <ows:Identifier>Taoyuan_5K_1979</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.2748763 24.9750156</ows:LowerCorner>
+        <ows:UpperCorner>121.3251256 25.0250013</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_5K_1979-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園市桃園區(原桃園市)像片基本圖（第二版）</ows:Title>
+      <ows:Identifier>Taoyuan_5K_1987</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.2748865 24.9750201</ows:LowerCorner>
+        <ows:UpperCorner>121.3251607 25.025008</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_5K_1987-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園市桃園區(原桃園市)像片基本圖（第三版）</ows:Title>
+      <ows:Identifier>Taoyuan_5K_1995</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.2748862 24.9749988</ows:LowerCorner>
+        <ows:UpperCorner>121.3251399 25.0249832</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_5K_1995-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園市桃園區(原桃園市)像片基本圖（第四版）</ows:Title>
+      <ows:Identifier>Taoyuan_5K_2004</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.2829431 24.9733415</ows:LowerCorner>
+        <ows:UpperCorner>121.3331897 25.0233342</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_5K_2004-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園都市計畫圖</ows:Title>
+      <ows:Identifier>Taoyuan_6K_1938</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.2920843 24.9770818</ows:LowerCorner>
+        <ows:UpperCorner>121.3364726 25.0115054</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_6K_1938-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園市蘆竹區(原蘆竹鄉)地形圖 </ows:Title>
+      <ows:Identifier>Taoyuan_Luzhu_1973</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.08812506 24.87881088</ows:LowerCorner>
+        <ows:UpperCorner>121.46975574 25.16594663</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_Luzhu_1973-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>青埔特定區(2009)</ows:Title>
+      <ows:Identifier>Taoyuan_Qingpu_2009</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.18840416562 24.962458508192</ows:LowerCorner>
+        <ows:UpperCorner>121.26271085936 25.03676520194</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_Qingpu_2009-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>青埔特定區(2013)</ows:Title>
+      <ows:Identifier>Taoyuan_Qingpu_2013</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.18840416562 24.962458508192</ows:LowerCorner>
+        <ows:UpperCorner>121.26271085936 25.03676520194</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_Qingpu_2013-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園市桃園區(原桃園市)地形圖</ows:Title>
+      <ows:Identifier>Taoyuan_Taoyuan_1973</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.08812506 24.87881088</ows:LowerCorner>
+        <ows:UpperCorner>121.46975574 25.16594663</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_Taoyuan_1973-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園市桃園區(原桃園市)舊航照(1945)</ows:Title>
+      <ows:Identifier>Taoyuan_aerialphoto_1945</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.2698883 24.9546105</ows:LowerCorner>
+        <ows:UpperCorner>121.3333052 25.0160912</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1945-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園海岸舊航照(1948)</ows:Title>
+      <ows:Identifier>Taoyuan_aerialphoto_1948</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.9051875 24.8404134</ows:LowerCorner>
+        <ows:UpperCorner>121.24479 25.1527066</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1948-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園國際機場舊航照(1956)</ows:Title>
+      <ows:Identifier>Taoyuan_aerialphoto_1956</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.2194972 25.0373955</ows:LowerCorner>
+        <ows:UpperCorner>121.2686179 25.0826789</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1956-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園海岸舊航照(1956)</ows:Title>
+      <ows:Identifier>Taoyuan_aerialphoto_1956B</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.9357277 24.8657738</ows:LowerCorner>
+        <ows:UpperCorner>121.174668 25.0866972</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1956B-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園市桃園區(原桃園市)舊航照(1956)</ows:Title>
+      <ows:Identifier>Taoyuan_aerialphoto_1956C</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.29413111 24.97375196</ows:LowerCorner>
+        <ows:UpperCorner>121.34053665 25.01634375</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1956C-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園國際機場舊航照(1965)</ows:Title>
+      <ows:Identifier>Taoyuan_aerialphoto_1965</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.1912794 25.024955</ows:LowerCorner>
+        <ows:UpperCorner>121.2759929 25.1021518</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1965-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園海岸舊航照(1965)</ows:Title>
+      <ows:Identifier>Taoyuan_aerialphoto_1965B</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.9995206 24.9718595</ows:LowerCorner>
+        <ows:UpperCorner>121.1836233 25.1206817</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1965B-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園國際機場舊航照</ows:Title>
+      <ows:Identifier>Taoyuan_aerialphoto_1970</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.16206350244 24.996556938938</ows:LowerCorner>
+        <ows:UpperCorner>121.2707532695 25.105246706005</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1970-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園國際機場舊航照(1972)</ows:Title>
+      <ows:Identifier>Taoyuan_aerialphoto_1972</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.1897015 25.0309713</ows:LowerCorner>
+        <ows:UpperCorner>121.3104549 25.1280803</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1972-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園海岸舊航照(1974)</ows:Title>
+      <ows:Identifier>Taoyuan_aerialphoto_1974</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.9228474 24.8293733</ows:LowerCorner>
+        <ows:UpperCorner>121.2304737 25.1117379</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1974-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園國際機場舊航照(1978)</ows:Title>
+      <ows:Identifier>Taoyuan_aerialphoto_1978</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.17754 25.1263</ows:LowerCorner>
+        <ows:UpperCorner>121.261841 25.02188</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_1978-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園水利會正射影像</ows:Title>
+      <ows:Identifier>Taoyuan_aerialphoto_2017</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.95878063628 24.554117624654</ows:LowerCorner>
+        <ows:UpperCorner>121.63694031298 25.232277301349</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_aerialphoto_2017-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>大嵙崁溪河川地形圖（大溪附近）</ows:Title>
+      <ows:Identifier>Taoyuan_daxi_2.5K_1913</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.2772443 24.8792916</ows:LowerCorner>
+        <ows:UpperCorner>121.2953091 24.8924256</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_daxi_2.5K_1913-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>石門上游集水區航測地形圖</ows:Title>
+      <ows:Identifier>Taoyuan_shimen_10K_1959</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.1748647 24.7475242</ows:LowerCorner>
+        <ows:UpperCorner>121.4749326 24.8815763</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_shimen_10K_1959-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>石門水庫淹沒區地籍概況圖</ows:Title>
+      <ows:Identifier>Taoyuan_shimen_12K_1960</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.2276122 24.7838088</ows:LowerCorner>
+        <ows:UpperCorner>121.3798032 24.8361562</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_shimen_12K_1960-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>石門上流河川地形圖</ows:Title>
+      <ows:Identifier>Taoyuan_shimen_2.5K_1930</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.237324 24.8012616</ows:LowerCorner>
+        <ows:UpperCorner>121.2571714 24.8157242</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_shimen_2.5K_1930-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>石門水庫集水區森林覆蓋與土地類型圖</ows:Title>
+      <ows:Identifier>Taoyuan_shimen_50K_1956</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.1062255 24.3997878</ows:LowerCorner>
+        <ows:UpperCorner>121.5203254 24.9060602</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_shimen_50K_1956-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>石門水庫集水區坍方位置圖</ows:Title>
+      <ows:Identifier>Taoyuan_shimen_50K_1965A</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.1076378 24.3975692</ows:LowerCorner>
+        <ows:UpperCorner>121.523942 24.909742</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_shimen_50K_1965A-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>石門水庫集水區土地利用及森林資源圖</ows:Title>
+      <ows:Identifier>Taoyuan_shimen_50K_1965B</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.1696123 24.4224943</ows:LowerCorner>
+        <ows:UpperCorner>121.5150675 24.8985292</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_shimen_50K_1965B-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園國際機場航測地形圖</ows:Title>
+      <ows:Identifier>Taoyuan_topomap_1970</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.16206350244 24.996556938938</ows:LowerCorner>
+        <ows:UpperCorner>121.2707532695 25.105246706005</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_topomap_1970-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>桃園水利組合區域地形圖</ows:Title>
+      <ows:Identifier>Taoyuan_topomap_2.5K_1920</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>121.09129698316 24.788226164544</ows:LowerCorner>
+        <ows:UpperCorner>121.46029485322 25.157224034603</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=Taoyuan_topomap_2.5K_1920-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+    <Layer>
+      <ows:Title>石門水利會1965年灌溉區域圖</ows:Title>
+      <ows:Identifier>shimen_IR4</ows:Identifier>
+            <ows:WGS84BoundingBox crs="urn:ogc:def:crs:OGC:2:84">
+        <ows:LowerCorner>120.88060148 24.74392383</ows:LowerCorner>
+        <ows:UpperCorner>121.40711442 25.21306454</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+      <Style isDefault="true">
+        <ows:Identifier>default</ows:Identifier>
+      </Style>
+      <Format>image/png</Format>
+      <TileMatrixSetLink>
+        <TileMatrixSet>GoogleMapsCompatible</TileMatrixSet>
+      </TileMatrixSetLink>
+      <ResourceURL format="image/png" resourceType="tile" template="https://gis.sinica.edu.tw/taoyuan/file-exists.php?img=shimen_IR4-png-{TileMatrix}-{TileCol}-{TileRow}"/>
+    </Layer>
+
+    <!--TileMatrixSet-->
+
+    <TileMatrixSet>
+      <ows:Title>GoogleMapsCompatible</ows:Title>
+      <ows:Abstract>the wellknown 'GoogleMapsCompatible' tile matrix set defined by OGC WMTS specification</ows:Abstract>
+      <ows:Identifier>GoogleMapsCompatible</ows:Identifier>
+      <ows:SupportedCRS>urn:ogc:def:crs:EPSG::3857</ows:SupportedCRS>
+      <WellKnownScaleSet>urn:ogc:def:wkss:OGC:1.0:GoogleMapsCompatible</WellKnownScaleSet>
+      <TileMatrix>
+        <ows:Identifier>0</ows:Identifier>
+        <ScaleDenominator>559082264.0287178</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>1</MatrixWidth>
+        <MatrixHeight>1</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>1</ows:Identifier>
+        <ScaleDenominator>279541132.0143589</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>2</MatrixWidth>
+        <MatrixHeight>2</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>2</ows:Identifier>
+        <ScaleDenominator>139770566.0071794</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>4</MatrixWidth>
+        <MatrixHeight>4</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>3</ows:Identifier>
+        <ScaleDenominator>69885283.00358972</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>8</MatrixWidth>
+        <MatrixHeight>8</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>4</ows:Identifier>
+        <ScaleDenominator>34942641.50179486</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>16</MatrixWidth>
+        <MatrixHeight>16</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>5</ows:Identifier>
+        <ScaleDenominator>17471320.75089743</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>32</MatrixWidth>
+        <MatrixHeight>32</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>6</ows:Identifier>
+        <ScaleDenominator>8735660.375448715</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>64</MatrixWidth>
+        <MatrixHeight>64</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>7</ows:Identifier>
+        <ScaleDenominator>4367830.187724357</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>128</MatrixWidth>
+        <MatrixHeight>128</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>8</ows:Identifier>
+        <ScaleDenominator>2183915.093862179</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>256</MatrixWidth>
+        <MatrixHeight>256</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>9</ows:Identifier>
+        <ScaleDenominator>1091957.546931089</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>512</MatrixWidth>
+        <MatrixHeight>512</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>10</ows:Identifier>
+        <ScaleDenominator>545978.7734655447</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>1024</MatrixWidth>
+        <MatrixHeight>1024</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>11</ows:Identifier>
+        <ScaleDenominator>272989.3867327723</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>2048</MatrixWidth>
+        <MatrixHeight>2048</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>12</ows:Identifier>
+        <ScaleDenominator>136494.6933663862</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>4096</MatrixWidth>
+        <MatrixHeight>4096</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>13</ows:Identifier>
+        <ScaleDenominator>68247.34668319309</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>8192</MatrixWidth>
+        <MatrixHeight>8192</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>14</ows:Identifier>
+        <ScaleDenominator>34123.67334159654</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>16384</MatrixWidth>
+        <MatrixHeight>16384</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>15</ows:Identifier>
+        <ScaleDenominator>17061.83667079827</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>32768</MatrixWidth>
+        <MatrixHeight>32768</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>16</ows:Identifier>
+        <ScaleDenominator>8530.918335399136</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>65536</MatrixWidth>
+        <MatrixHeight>65536</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>17</ows:Identifier>
+        <ScaleDenominator>4265.459167699568</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>131072</MatrixWidth>
+        <MatrixHeight>131072</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>18</ows:Identifier>
+        <ScaleDenominator>2132.729583849784</ScaleDenominator>
+        <TopLeftCorner>-20037508.34278925 20037508.34278925</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>262144</MatrixWidth>
+        <MatrixHeight>262144</MatrixHeight>
+      </TileMatrix>
+    </TileMatrixSet>
+
+    <TileMatrixSet>
+      <ows:Identifier>WGS84</ows:Identifier>
+      <ows:Title>GoogleCRS84Quad</ows:Title>
+      <ows:SupportedCRS>urn:ogc:def:crs:EPSG:6.3:4326</ows:SupportedCRS>
+      <ows:BoundingBox crs="urn:ogc:def:crs:EPSG:6.3:4326">
+        <LowerCorner>-180.000000 -90.000000</LowerCorner>
+        <UpperCorner>180.000000 90.000000</UpperCorner>
+      </ows:BoundingBox>
+      <WellKnownScaleSet>urn:ogc:def:wkss:OGC:1.0:GoogleCRS84Quad</WellKnownScaleSet>
+      <TileMatrix>
+        <ows:Identifier>0</ows:Identifier>
+        <ScaleDenominator>279541132.01435887813568115234</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>2</MatrixWidth>
+        <MatrixHeight>1</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>1</ows:Identifier>
+        <ScaleDenominator>139770566.00717943906784057617</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>4</MatrixWidth>
+        <MatrixHeight>2</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>2</ows:Identifier>
+        <ScaleDenominator>69885283.00358971953392028809</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>8</MatrixWidth>
+        <MatrixHeight>4</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>3</ows:Identifier>
+        <ScaleDenominator>34942641.50179485976696014404</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>16</MatrixWidth>
+        <MatrixHeight>8</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>4</ows:Identifier>
+        <ScaleDenominator>17471320.75089742988348007202</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>32</MatrixWidth>
+        <MatrixHeight>16</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>5</ows:Identifier>
+        <ScaleDenominator>8735660.37544871494174003601</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>64</MatrixWidth>
+        <MatrixHeight>32</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>6</ows:Identifier>
+        <ScaleDenominator>4367830.18772435747087001801</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>128</MatrixWidth>
+        <MatrixHeight>64</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>7</ows:Identifier>
+        <ScaleDenominator>2183915.09386217873543500900</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>256</MatrixWidth>
+        <MatrixHeight>128</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>8</ows:Identifier>
+        <ScaleDenominator>1091957.54693108936771750450</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>512</MatrixWidth>
+        <MatrixHeight>256</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>9</ows:Identifier>
+        <ScaleDenominator>545978.77346554468385875225</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>1024</MatrixWidth>
+        <MatrixHeight>512</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>10</ows:Identifier>
+        <ScaleDenominator>272989.38673277234192937613</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>2048</MatrixWidth>
+        <MatrixHeight>1024</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>11</ows:Identifier>
+        <ScaleDenominator>136494.69336638617096468806</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>4096</MatrixWidth>
+        <MatrixHeight>2048</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>12</ows:Identifier>
+        <ScaleDenominator>68247.34668319308548234403</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>8192</MatrixWidth>
+        <MatrixHeight>4096</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>13</ows:Identifier>
+        <ScaleDenominator>34123.67334159654274117202</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>16384</MatrixWidth>
+        <MatrixHeight>8192</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>14</ows:Identifier>
+        <ScaleDenominator>17061.83667079825318069197</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>32768</MatrixWidth>
+        <MatrixHeight>16384</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>15</ows:Identifier>
+        <ScaleDenominator>8530.91833539912659034599</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>65536</MatrixWidth>
+        <MatrixHeight>32768</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>16</ows:Identifier>
+        <ScaleDenominator>4265.45916769956329517299</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>131072</MatrixWidth>
+        <MatrixHeight>65536</MatrixHeight>
+      </TileMatrix>
+      <TileMatrix>
+        <ows:Identifier>17</ows:Identifier>
+        <ScaleDenominator>2132.72958384978574031265</ScaleDenominator>
+        <TopLeftCorner>90.000000 -180.000000</TopLeftCorner>
+        <TileWidth>256</TileWidth>
+        <TileHeight>256</TileHeight>
+        <MatrixWidth>262144</MatrixWidth>
+        <MatrixHeight>131072</MatrixHeight>
+      </TileMatrix>
+    </TileMatrixSet>
+
+  </Contents>
+  <ServiceMetadataURL xlink:href="https://gis.sinica.edu.tw/taoyuan/wmts/1.0.0/WMTSCapabilities.xml"/>
+</Capabilities>

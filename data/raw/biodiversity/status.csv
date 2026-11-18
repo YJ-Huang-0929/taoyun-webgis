@@ -1,0 +1,12 @@
+﻿step,status,rows,note,time_utc
+inat_Aves,ok,2063,,2026-11-17T07:09:23+00:00
+inat_Insecta,ok,461,,2026-11-17T07:09:50+00:00
+inat_Plantae,ok,5042,,2026-11-17T07:11:57+00:00
+inat_Amphibia,ok,95,,2026-11-17T07:11:59+00:00
+inat_Reptilia,ok,143,,2026-11-17T07:12:02+00:00
+inat_Mammalia,ok,21,,2026-11-17T07:12:03+00:00
+inat_Arachnida,ok,28,,2026-11-17T07:12:04+00:00
+inat_Mollusca,ok,41,,2026-11-17T07:12:05+00:00
+inat_Fungi,ok,10,,2026-11-17T07:12:05+00:00
+tbia,ok,2247,,2026-11-17T07:12:45+00:00
+merge,ok,10151,,2026-11-17T07:12:46+00:00
