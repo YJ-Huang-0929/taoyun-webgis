@@ -1,0 +1,32 @@
+{
+  "attractions": 341,
+  "districts": "全市",
+  "start_date": "2022-01-01",
+  "bounds": [
+    120.97451,
+    24.65973,
+    121.45255,
+    25.13186
+  ],
+  "run": {
+    "A_tdx": true,
+    "B_city": true,
+    "C_osm": true,
+    "D_inat": true,
+    "E_tbia": true,
+    "F_flickr": true,
+    "G_commons": true,
+    "H_tcmb": true,
+    "I_instagram": true,
+    "J_maps": true
+  },
+  "radius_m": {
+    "bus_youbike": 500,
+    "parking": 800,
+    "hotel": 1500,
+    "osm": 500,
+    "bio": 1000,
+    "photo": 300
+  },
+  "collected_at_utc": "2026-12-19T10:03:06+00:00"
+}
