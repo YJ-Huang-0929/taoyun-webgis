@@ -316,6 +316,46 @@ footer.site p{margin:0 0 6px}
 .stlist .dt{color:var(--ink-2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stlist .km{text-align:right;color:var(--ink-3);font-variant-numeric:tabular-nums}
 #stMore{margin-top:6px}
+
+.mapcard{isolation:isolate}.tmsel{white-space:nowrap;max-width:100%;min-width:0}.tmsel select{min-width:0;max-width:100%;flex:0 1 auto}.controls .group{min-width:0}.arrlinks a{display:inline-block}.formcard>*{min-width:0}#rform input,#rform select,#rform textarea{min-width:0;width:100%}
+.bins{flex-wrap:wrap;row-gap:6px}.top5-head{min-width:0}.top5-head .tabs{max-width:100%}
+.isobar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px;font-size:12.5px;color:var(--ink-2)}
+.isobar b{color:var(--ink-1)}.isobar i{display:inline-block;width:18px;height:0;border-top:3px solid;margin-right:5px;vertical-align:middle}
+.isoerr{color:#b45309}
+.plst{list-style:none;margin:0;padding:0}
+.plst>li{border-top:1px solid var(--line);padding:9px 0;font-size:13px}.plst>li:first-child{border-top:0}
+.plst .leg{color:var(--ink-3);font-size:11.5px;padding:6px 0 6px 2px}.plst .leg a{color:var(--ink-2)}
+.plst .ttl{display:flex;gap:8px;align-items:baseline}.plst .ttl b{font-variant-numeric:tabular-nums;flex:none}.plst .ttl span{flex:1;min-width:0;font-weight:600}
+.plst .tools{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;align-items:center}
+.plst .tools button,.plst .tools select{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--surface-1);color:var(--ink-1);border-radius:7px;padding:3px 8px;cursor:pointer}
+.plst .tools button[aria-pressed=true]{background:var(--chip-on);color:var(--chip-on-ink)}.plst .tools button:disabled{opacity:.35;cursor:default}
+.plsum{font-size:12.5px;color:var(--ink-2);margin:0 0 8px;line-height:1.6}.plsum b{color:var(--ink-1)}
+.plst .tools select{max-width:104px;padding:3px 4px}
+.pladd{display:flex;gap:6px;margin-top:10px}.pladd input{flex:1;min-width:0;font:inherit;font-size:13px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface-0);color:var(--ink-1)}
+.plside{max-height:min(84vh,820px);overflow:auto}
+#plan input[type=time]{font:inherit;font-size:13px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface-1);color:var(--ink-1)}
+.tymap{height:min(70vh,660px)}
+#tyMap{width:100%;height:100%;background:var(--chip)}
+.tyside{max-height:calc(min(70vh,660px) + 400px);overflow:auto}
+.tyhead h2{font-size:17px;margin:0 0 4px}
+.tyhead .meta{font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.tystats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.tystats div{background:var(--surface-0);border-radius:8px;padding:7px 9px;font-size:11.5px;color:var(--ink-2);line-height:1.35}
+.tystats b{display:block;font-size:18px;color:var(--ink-1);font-variant-numeric:tabular-nums}
+.tyact{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.tyact .loadbtn{margin:0;color:var(--ink-1);font:inherit;font-size:12.5px;text-decoration:none}
+.tyside h3{font-size:13px;margin:16px 0 2px;display:flex;justify-content:space-between;gap:8px}
+.tyside h3 small{font-weight:400;color:var(--ink-3);font-size:11.5px}
+.tyside .hl li span:first-child{min-width:0}
+.tyside .src{color:var(--ink-3);font-size:11px;line-height:1.5;margin:8px 0 0}
+.tyside .frame img{object-fit:contain}
+.tysp{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tysp span{border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px}
+.tysp small{color:var(--ink-3);margin-left:4px}
+.tyleg{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:12px;color:var(--ink-2);padding:10px 14px}
+.tyleg i{display:inline-block;border-radius:50%;margin-right:5px;vertical-align:middle;border:1px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.lty{width:15px;height:15px;border-radius:4px;color:#fff;font:700 9px/15px -apple-system,sans-serif;text-align:center;box-shadow:0 0 0 1.5px #fff}
+#tyQ{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);color:var(--ink-1);min-width:190px}
 </style>
 </head>
 <body>
@@ -326,7 +366,7 @@ footer.site p{margin:0 0 6px}
       <span>桃運通</span>
     </a>
     <nav aria-label="主選單">
-      <a href="#news">最新消息</a><a href="#heat">熱度地圖</a><a href="#around">熱點周邊</a><a href="#gallery">照片圖冊</a><a href="#nature">生物目擊</a><a href="#timemachine">歷史時光機</a><a href="#plan">行程提案</a><a href="#yearly">每年分布</a><a href="#report">回報景點</a>
+      <a href="#news">最新消息</a><a href="#taoyuan">全桃園景點</a><a href="#heat">機場熱度</a><a href="#around">機場周邊</a><a href="#gallery">照片圖冊</a><a href="#nature">生物目擊</a><a href="#timemachine">歷史時光機</a><a href="#plan">行程提案</a><a href="#yearly">每年分布</a><a href="#report">回報景點</a>
     </nav>
     <a class="hbtn" href="#report">回報私房景點</a>
   </div>
@@ -349,8 +389,39 @@ footer.site p{margin:0 0 6px}
     <div class="newsgrid" id="newsgrid"></div>
   </section>
 
+  <section class="block" id="taoyuan">
+    <div class="bhead"><h2>全桃園景點</h2><p id="tySub"></p></div>
+    <div class="controls">
+      <div class="group" id="tyMetric"></div>
+      <label class="tmsel">行政區 <select id="tyDist"></select></label>
+      <input type="search" id="tyQ" placeholder="搜尋景點或地址" aria-label="搜尋景點或地址">
+    </div>
+    <div class="controls">
+      <div class="group" id="tyTheme"></div>
+      <div class="group" id="tyNeed"><span>附近有</span><label><input type="checkbox" value="bus"> 公車站</label><label><input type="checkbox" value="park"> 停車場</label><label><input type="checkbox" value="wc"> 廁所</label><label><input type="checkbox" value="food"> 餐飲</label></div>
+    </div>
+    <div class="controls">
+      <label class="tmsel">等時圈中心 <select id="isoC"></select></label>
+      <div class="group" id="isoM"></div>
+      <label class="basegray"><input type="checkbox" id="isoOnly"> 只看圈內景點</label>
+    </div>
+    <div class="grid">
+      <div class="leftcol">
+        <div class="card isobar" id="isoBar" role="status"></div>
+        <div class="card mapcard tymap"><div id="tyMap" aria-label="全桃園景點地圖"></div></div>
+        <div class="card tyleg" id="tyLeg"></div>
+        <div class="card stcard">
+          <p class="stsum" id="tySum"></p>
+          <ol class="stlist" id="tyList"></ol>
+          <button class="linkbtn" id="tyMore"></button>
+        </div>
+      </div>
+      <div class="card side tyside" id="tySide"></div>
+    </div>
+  </section>
+
   <section class="block" id="heat">
-    <div class="bhead"><h2>熱度地圖</h2><p id="sub">載入中…</p></div>
+    <div class="bhead"><h2>機場周邊熱度地圖</h2><p id="sub">載入中…</p></div>
   <div class="controls">
     <div class="group" role="group" aria-label="熱度計算方式">
       <span>熱度依</span>
@@ -403,7 +474,7 @@ footer.site p{margin:0 0 6px}
   </section>
 
   <section class="block" id="around">
-    <div class="bhead"><h2>熱點周邊</h2><p>前五名熱點（2022–2026 攝影者人數）的停車場與旅館。點分頁切換熱點，地圖和照片圖冊會一起切換。</p></div>
+    <div class="bhead"><h2>機場周邊前五名</h2><p>機場開車 15 分鐘範圍內的前五名拍照點，和上方全桃園排行分開計算。點分頁切換熱點，地圖和照片圖冊會一起切換。</p></div>
     <div class="card top5" id="top5card">
       <div class="top5-head">
         <div class="tabs" role="tablist" id="tabs"></div>
@@ -418,7 +489,7 @@ footer.site p{margin:0 0 6px}
   </section>
 
   <section class="block" id="gallery">
-    <div class="bhead"><h2>照片圖冊</h2><p>每個熱點取最新 8 張（同一位攝影者只取 1 張），本站只顯示其中 CC 授權的照片並標註作者；作者保留全部權利的照片只提供 Flickr 連結。</p></div>
+    <div class="bhead"><h2>機場周邊照片圖冊</h2><p>每個熱點取最新 8 張（同一位攝影者只取 1 張），本站只顯示其中 CC 授權的照片並標註作者；作者保留全部權利的照片只提供 Flickr 連結。</p></div>
     <div class="card galcard">
       <div class="galchips" id="galchips"></div>
       <div id="galpanel"></div>
@@ -459,17 +530,24 @@ footer.site p{margin:0 0 6px}
   </section>
 
   <section class="block" id="plan">
-    <div class="bhead"><h2>行程提案</h2><p>選主題和時間，從熱點出發自動串出一日遊。景點來自桃園市政府觀光資料與熱度熱點。</p></div>
+    <div class="bhead"><h2>行程提案</h2><p>選好條件後自動排行程，再依喜好換景點、調順序、改停留時間。交通時間用實際路網計算。</p></div>
     <div class="controls">
-      <div class="group"><span>主題</span><label><input type="checkbox" class="planTheme" value="歷史" checked> 歷史</label><label><input type="checkbox" class="planTheme" value="生態" checked> 生態</label><label><input type="checkbox" class="planTheme" value="網紅"> 網紅景點</label></div>
-      <label class="tmsel">出發 <select id="planStart"></select></label>
-      <label class="tmsel">時間 <select id="planHours"><option value="4">半天（4 小時）</option><option value="8" selected>一天（8 小時）</option></select></label>
-      <label class="tmsel">範圍 <select id="planRadius"><option value="5">5 km 內</option><option value="10" selected>10 km 內</option><option value="20">20 km 內</option></select></label>
-      <button class="hbtn" id="planGo">重新產生</button>
+      <label class="tmsel">出發地 <select id="planStart"></select></label>
+      <label class="tmsel">出發時間 <input type="time" id="planT0" value="09:00"></label>
+      <label class="tmsel">總時間 <select id="planHours"><option value="3">3 小時</option><option value="4">4 小時</option><option value="6">6 小時</option><option value="8" selected>8 小時</option><option value="10">10 小時</option></select></label>
+      <label class="tmsel">範圍 <select id="planRadius"><option value="3">3 km 內</option><option value="5">5 km 內</option><option value="10" selected>10 km 內</option><option value="20">20 km 內</option><option value="60">全桃園</option></select></label>
+    </div>
+    <div class="controls">
+      <div class="group" id="planMode"></div>
+      <div class="group"><span>主題</span><label><input type="checkbox" class="planTheme" value="歷史" checked> 歷史</label><label><input type="checkbox" class="planTheme" value="生態" checked> 生態</label><label><input type="checkbox" class="planTheme" value="網紅" checked> 網紅</label></div>
+      <label class="basegray"><input type="checkbox" id="planBack" checked> 回到出發地</label>
+      <label class="basegray"><input type="checkbox" id="planLunch" checked> 留午餐時間</label>
+      <button class="hbtn" id="planGo">換一組行程</button>
     </div>
     <div class="grid">
       <div class="card mapcard planmap"><div id="planMap"></div></div>
-      <div class="card side"><section><h2>建議行程</h2><div id="planList"></div></section></div>
+      <div class="card side plside"><div id="planList"></div>
+        <form class="pladd" id="planAdd"><input list="planNames" id="planAddQ" placeholder="加入想去的景點" aria-label="加入想去的景點"><datalist id="planNames"></datalist><button class="loadbtn" style="margin:0;font:inherit;font-size:13px;color:var(--ink-1)">加入</button></form></div>
     </div>
   </section>
 
@@ -508,8 +586,10 @@ footer.site p{margin:0 0 6px}
     <div>
       <h3>資料來源</h3>
       <ul>
-        <li><a href="https://www.flickr.com/services/api/" target="_blank" rel="noopener">Flickr API</a>（地理標記照片）</li>
-        <li><a href="https://openrouteservice.org/" target="_blank" rel="noopener">openrouteservice</a>（等時圈）</li>
+        <li><a href="https://www.flickr.com/services/api/" target="_blank" rel="noopener">Flickr API</a>（地理標記照片）、<a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+        <li><a href="https://www.inaturalist.org/" target="_blank" rel="noopener">iNaturalist</a>、<a href="https://tbiadata.tw/" target="_blank" rel="noopener">TBIA</a>（生物紀錄）</li>
+        <li>周邊設施：© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors（ODbL）</li>
+        <li><a href="https://openrouteservice.org/" target="_blank" rel="noopener">openrouteservice</a> by HeiGIT（等時圈）、<a href="https://valhalla.openstreetmap.de/" target="_blank" rel="noopener">Valhalla／FOSSGIS</a>（行程路線）</li>
         <li><a href="https://tdx.transportdata.tw/" target="_blank" rel="noopener">交通部 TDX</a>、<a href="https://data.tycg.gov.tw/" target="_blank" rel="noopener">桃園市政府資料開放平台</a></li>
         <li>停車場車位數：各來源標註於「熱點周邊」</li>
       </ul>
@@ -529,6 +609,8 @@ footer.site p{margin:0 0 6px}
 <script src="data/ext.js"></script>
 <script src="data/photos.js"></script>
 <script src="data/stations.js"></script>
+<script src="data/attractions.js"></script>
+<script src="data/isochrones.js"></script>
 <script>
 (async function(){
 const YEARS=[2022,2023,2024,2025,2026];
@@ -880,7 +962,9 @@ TOP5.forEach((h,i)=>{const b=document.createElement('button');b.className='chip'
   const total=P.length, people=new Set(P.map(p=>p.o)).size;
   const t1=TOP5[0], qp=TOP5.find(h=>/青埔/.test(h.name));
   const yr=YEARS.map(y=>[y,new Set(P.filter(p=>p.y===y).map(p=>p.o)).size]).sort((a,b)=>b[1]-a[1])[0];
+  const TA=window.__TAOYUN_ATTR;
   const S=[
+    {k:'範圍擴大到全桃園',h:`<b>${TA.rows.length}</b> 個景點、<b>${new Set(TA.rows.map(r=>r[2])).size}</b> 個行政區`,p:'從海岸到拉拉山，查每個景點附近的公車、停車、餐飲、照片和當季動植物。',a:['#taoyuan','找景點']},
     {k:'桃運通・機場 15 分鐘車程',h:`<b>${people}</b> 位攝影者、<b>${total.toLocaleString()}</b> 張照片`,p:'2022–2026 年 Flickr 地理標記照片，看出機場周邊大家實際會去拍的地方。',a:['#heat','看熱度地圖']},
     {k:'熱點第 1 名',h:`${t1.name}：<b>${t1.u}</b> 位攝影者`,p:'航廈觀景台是全區最集中的拍照點，每年人數都排第一。',a:['#around','看周邊停車場']},
     {k:'機場以外最熱',h:`${qp.name.replace('青埔：','青埔・')}`,p:`${qp.u} 位攝影者、${qp.n.toLocaleString()} 張照片，Xpark、華泰名品城和高鐵站集中在同一區。`,a:['#gallery','翻閱照片圖冊']},
@@ -900,6 +984,7 @@ TOP5.forEach((h,i)=>{const b=document.createElement('button');b.className='chip'
 })();
 // ----- news
 document.getElementById('newsgrid').innerHTML=[
+  {d:'2026-12-19',t:'功能',h:'景點資料擴大到全桃園',p:`${window.__TAOYUN_ATTR.rows.length} 個景點都能查周邊交通、設施、照片與物種；熱門排行改以全市重新計算，等時圈可切換到前十名任一處。`,u:'#taoyuan',s:'本站'},
   {d:'2026-11-17',t:'功能',h:'歷史時光機與行程提案上線',p:'可把 1956–1978 年的機場舊航照疊在今天的地圖上；也能依主題與時間自動排出一日遊。',u:'#timemachine',s:'本站'},
   {d:'2026-11-17',t:'生態',h:'生物目擊圖層上線',p:`機場周邊 ${BIODATA.rows.length.toLocaleString()} 筆 iNaturalist 與 TBIA 紀錄，可依鳥類、昆蟲、植物與季節篩選。`,u:'#nature',s:'本站'},
   {d:'2026-11-14',t:'資料',h:'Flickr 照片更新至 11 月 14 日',p:`本站熱度以這天為止的 ${P.length.toLocaleString()} 張照片計算；2026 年資料尚未滿一年。`,u:''},
@@ -1125,44 +1210,6 @@ const RT=(()=>{
   document.getElementById('tmWalk').onchange=e=>{if(e.target.checked){walk.addTo(map);map.fitBounds(walk.getBounds(),{padding:[30,30]});}else map.removeLayer(walk);};
 })();
 
-// ===== 3) itinerary proposal
-(function(){
-  const map=L.map('planMap',{zoomSnap:0.5}).fitBounds(FIT_BOUNDS);const B=makeBases();B['臺灣通用電子地圖'].addTo(map);L.control.scale({imperial:false,position:'bottomright'}).addTo(map);
-  const P=EXT.pois.map(([n,x,y,th,stay,src,addr])=>({n,x,y,th:th.split('、'),stay,src,addr})).filter(p=>!/旅宿/.test(p.src));
-  const startSel=document.getElementById('planStart');
-  startSel.innerHTML=TOP5.map((h,i)=>`<option value="${i}">${h.rank}. ${esc(h.name)}</option>`).join('');
-  const layer=L.layerGroup().addTo(map);
-  const SPEED=25, BUF=10; // km/h straight-line, + minutes per leg
-  function plan(){
-    const themes=[...document.querySelectorAll('.planTheme:checked')].map(c=>c.value);
-    const budget=+document.getElementById('planHours').value*60, h=TOP5[+startSel.value];
-    const radius=+document.getElementById('planRadius').value;
-    let cand=P.filter(p=>p.th.some(t=>themes.includes(t))&&distKm(p.x,p.y,h.lon,h.lat)<=radius);
-    const out=[];let cx=h.lon,cy=h.lat,t=0;const used=new Set();
-    while(true){
-      let best=null,bs=-1e9;
-      for(const p of cand){if(used.has(p.n))continue;const d=distKm(cx,cy,p.x,p.y),tr=d/SPEED*60+BUF;
-        if(t+tr+p.stay>budget)continue;
-        const match=p.th.filter(x=>themes.includes(x)).length, bonus=p.src==='Flickr 熱點'?0.6:0;
-        const s=match+bonus-d*0.35;if(s>bs){bs=s;best={p,tr,d};}}
-      if(!best)break;used.add(best.p.n);t+=best.tr;out.push({...best,arrive:t});t+=best.p.stay;cx=best.p.x;cy=best.p.y;
-    }
-    layer.clearLayers();
-    const hhmm=m=>{const v=9*60+Math.round(m);return `${String(Math.floor(v/60)).padStart(2,'0')}:${String(v%60).padStart(2,'0')}`;};
-    L.marker([h.lat,h.lon],{icon:L.divIcon({className:'',html:'<div class="lhot small">起</div>',iconSize:[18,18],iconAnchor:[9,9]})}).bindTooltip('出發：'+esc(h.name)).addTo(layer);
-    const line=[[h.lat,h.lon]];
-    out.forEach((o,i)=>{line.push([o.p.y,o.p.x]);L.marker([o.p.y,o.p.x],{icon:L.divIcon({className:'',html:`<div class="lhot small plan">${i+1}</div>`,iconSize:[18,18],iconAnchor:[9,9]})}).bindTooltip(`${i+1}. ${esc(o.p.n)}`).addTo(layer);});
-    if(line.length>1){L.polyline(line,{color:'#256abf',weight:3,dashArray:'4 6'}).addTo(layer);map.fitBounds(L.latLngBounds(line),{padding:[30,30]});}
-    const el=document.getElementById('planList');
-    if(!themes.length){el.innerHTML='<div class="empty">至少勾一個主題</div>';return;}
-    el.innerHTML=out.length?`<ol class="tl"><li class="st"><b>09:00</b> 從「${esc(h.name)}」出發</li>${out.map((o,i)=>`<li><b>${hhmm(o.arrive)}</b> ${esc(o.p.n)} <span class="tg">${o.p.th.filter(x=>themes.includes(x)).join('・')}</span><div class="meta">停留 ${o.p.stay} 分 · 前一段約 ${o.d.toFixed(1)} km、${Math.round(o.tr)} 分</div></li>`).join('')}<li class="st"><b>${hhmm(t)}</b> 行程結束</li></ol>
-      <p class="src">交通時間是直線距離以時速 25 km 估算，每段再加 10 分鐘轉乘；正式版改用路徑規劃（大眾運輸＋YouBike＋步行）的實際時間。景點主題由名稱與介紹的關鍵字自動判斷，可能有誤。</p>`:'<div class="empty">在這個範圍與時間內找不到符合主題的景點，試著放大範圍或延長時間。</div>';
-  }
-  document.getElementById('planGo').onclick=plan;
-  document.querySelectorAll('#plan select,#plan input').forEach(e=>e.onchange=plan);
-  plan();
-})();
-
 // ===== walk stops: click → fly + photo viewer; old-photo timeline
 (function(){
   const map=window.__tmMap, stops=EXT.walk.features.filter(f=>f.properties.order);
@@ -1251,6 +1298,289 @@ const RT=(()=>{
   el.show.onchange=()=>{st.show=el.show.checked;render();};
   el.more.onclick=()=>{st.limit+=100;render();};
   render();
+})();
+
+// ===== routing client: public Valhalla server (OpenStreetMap data, run by FOSSGIS). One request per 1.1 s, results cached.
+const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();let chain=Promise.resolve();
+  return (path,body)=>{const q=JSON.stringify(body),key='vh|'+path+'|'+q;
+    if(mem.has(key))return mem.get(key);
+    let hit=null;try{hit=localStorage.getItem(key);}catch(e){}
+    if(hit){const v=Promise.resolve(JSON.parse(hit));mem.set(key,v);return v;}
+    const job=chain.then(async()=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),20000);
+      try{const r=await fetch(URL_+path+'?json='+encodeURIComponent(q),{signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);
+        const j=await r.json();if(path==='isochrone')try{localStorage.setItem(key,JSON.stringify(j));}catch(e){}return j;}finally{clearTimeout(t);}});
+    chain=job.catch(()=>{}).then(()=>new Promise(r=>setTimeout(r,1100)));
+    mem.set(key,job);job.catch(()=>mem.delete(key));return job;};})();
+
+// ===== all-Taoyuan attractions
+(function(){
+  const T=window.__TAOYUN_ATTR, PT=T.pt, $=id=>document.getElementById(id);
+  const A=T.rows.map(r=>({id:r[0],n:r[1],d:r[2],x:r[3],y:r[4],addr:r[5],tel:r[6],th:r[7].split('、'),u:r[9],sp:r[10],rail:r[11],railKm:r[12]}));
+  const byId=new Map(A.map(a=>[a.id,a]));
+  const R={bus:500,bike:500,park:800,hotel:1500,food:500,wc:500,shop:500};
+  // points near an attraction, nearest first: [point, metres]; wc rows have no name column
+  const around=(a,k)=>{const o=k==='wc'?0:1,out=[];for(const p of PT[k]){const m=distKm(a.x,a.y,p[o],p[o+1])*1000;if(m<=R[k])out.push([p,Math.round(m)]);}return out.sort((p,q)=>p[1]-q[1]);};
+  A.forEach(a=>{const b=around(a,'bus');a.routes=new Set(b.flatMap(([p])=>p[3].split('、'))).size;a.has={bus:b.length>0,park:around(a,'park').length>0,wc:around(a,'wc').length>0,food:around(a,'food').length>0};});
+  const M={ // metric: label, unit, lower bounds of bins
+    u:{t:'拍照熱度',unit:'位攝影者',e:[1,5,10,20,40],note:'300 m 內的 Flickr 公開照片，2022 年起；相鄰景點會算到同一批人'},
+    sp:{t:'物種數',unit:'種',e:[50,150,300,600,1000],note:'1 km 內被記錄過的物種，常有人觀察的地方會偏多'},
+    routes:{t:'公車路線',unit:'條',e:[1,5,10,20,40],note:'500 m 內停靠的市區公車與公路客運路線'}};
+  const COL=['#9ec5f4','#6da7ec','#3987e5','#1f5cab','#0d366b'], RAD=[5,6,7,8.5,10];
+  const THEMES=['歷史','生態','網紅','其他'], SE=['春','夏','秋','冬'];
+  const mo=new Date().getMonth()+1, nowS=mo>=3&&mo<=5?0:mo>=6&&mo<=8?1:mo>=9&&mo<=11?2:3;
+  const st={m:'u',d:'',q:'',th:new Set(THEMES),need:new Set(),sel:null,limit:40,s:nowS,ph:0};
+  const iso={c:'h0',m:'auto',rings:null,only:false};
+  const bin=v=>{let k=-1;M[st.m].e.forEach((e,i)=>{if(v>=e)k=i;});return k;};
+  const val=a=>a[st.m]==null?'沒有資料':`${a[st.m].toLocaleString()} ${M[st.m].unit}`;
+  const capNote=a=>st.m==='u'&&T.capped.includes(a.id)?'＋':'';
+
+  $('tySub').textContent=`${A.length} 個官方景點，${T.collected} 擷取。顏色越深、圓點越大代表數值越高；點景點看周邊資訊。`;
+  const map=L.map('tyMap',{zoomSnap:.5,preferCanvas:true}), all=L.latLngBounds(A.map(a=>[a.y,a.x]));
+  map.fitBounds(all,{padding:[14,14]});
+  const B=makeBases();B['臺灣通用電子地圖'].addTo(map);L.control.layers(B,null,{collapsed:true}).addTo(map);L.control.scale({imperial:false,position:'bottomright'}).addTo(map);
+  const near=L.layerGroup().addTo(map), dots=L.layerGroup().addTo(map), rend=L.canvas({padding:.3});let ring=null;
+  $('tyMap').classList.add('lgray');
+
+  $('tyDist').innerHTML=`<option value="">全部（${A.length}）</option>`+[...new Set(A.map(a=>a.d))].sort().map(d=>`<option value="${esc(d)}">${esc(d)}（${A.filter(a=>a.d===d).length}）</option>`).join('');
+  const pass=a=>(!st.d||a.d===st.d)&&a.th.some(t=>st.th.has(t))&&[...st.need].every(k=>a.has[k])&&(!iso.only||!iso.rings||inRing(a))&&(!st.q||(a.n+a.addr).toLowerCase().includes(st.q));
+  function chips(){
+    $('tyMetric').innerHTML='<span>顯示</span>'+Object.entries(M).map(([k,m])=>`<button class="chip" data-k="${k}" aria-pressed="${st.m===k}">${m.t}</button>`).join('');
+    $('tyMetric').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.m=b.dataset.k;render();});
+    $('tyTheme').innerHTML='<span>主題</span>'+THEMES.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${st.th.has(t)}">${t} <small>${A.filter(a=>a.th.includes(t)).length}</small></button>`).join('');
+    $('tyTheme').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;st.th.has(t)?st.th.delete(t):st.th.add(t);st.limit=40;render();});
+  }
+  function render(){
+    chips();const m=M[st.m], V=A.filter(pass).sort((a,b)=>(b[st.m]??-1)-(a[st.m]??-1));
+    dots.clearLayers();
+    V.slice().reverse().forEach(a=>{const k=bin(a[st.m]);
+      L.circleMarker([a.y,a.x],{renderer:rend,radius:k<0?4:RAD[k],color:k<0?'#8a877f':'#fff',weight:1.2,fillColor:k<0?'#fff':COL[k],fillOpacity:.92})
+        .bindTooltip(`<b>${esc(a.n)}</b><br>${esc(a.d)} · ${val(a)}${capNote(a)}`,{direction:'top'}).on('click',()=>select(a.id,false)).addTo(dots);});
+    $('tyLeg').innerHTML=`<b>${m.t}</b><span><i style="width:8px;height:8px;background:#fff;border-color:#8a877f"></i>未滿 ${m.e[0]}</span>`+m.e.map((e,i)=>`<span><i style="width:${RAD[i]*2}px;height:${RAD[i]*2}px;background:${COL[i]}"></i>${m.e[i+1]?`${e}–${m.e[i+1]-1}`:`${e} 以上`}</span>`).join('')+`<span class="lt3">${m.note}</span>`;
+    $('tySum').innerHTML=`符合 <b>${V.length}</b> 個景點，依${m.t}排序`;
+    $('tyList').innerHTML=V.slice(0,st.limit).map(a=>`<li data-id="${esc(a.id)}" tabindex="0" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto"><span class="nm">${esc(a.n)}</span><span class="dt">${esc(a.d)} · ${a.th.join('、')}</span><span class="km">${val(a)}${capNote(a)}</span></li>`).join('')||'<li class="emptyli">沒有符合的景點，試著放寬條件。</li>';
+    $('tyList').querySelectorAll('li[data-id]').forEach(li=>{li.onclick=()=>select(li.dataset.id,true);li.onkeydown=e=>{if(e.key==='Enter')li.onclick();};});
+    $('tyMore').style.display=V.length>st.limit?'inline-block':'none';$('tyMore').textContent=`再顯示 ${Math.min(60,V.length-st.limit)} 個`;
+    if(!st.sel)ranking();
+  }
+  // --- isochrones around any centre (precomputed file first, then live Valhalla)
+  const IM={auto:['開車',[10,15,30]],bicycle:['單車',[10,20,30]],pedestrian:['步行',[10,20,30]]}, IC=['#c2410c','#e07b39','#d9a441'];
+  const isoLay=L.layerGroup().addTo(map);let isoSeq=0;
+  const inPoly=(g,x,y)=>(g.type==='Polygon'?[g.coordinates]:g.coordinates).some(p=>inside(p[0],x,y)&&!p.slice(1).some(r=>inside(r,x,y)));
+  const inRing=a=>inPoly(iso.rings[iso.rings.length-1].g,a.x,a.y);
+  const isoCentre=()=>{if(!iso.c)return null;if(iso.c[0]==='h'){const h=T.hot[+iso.c.slice(1)],a=byId.get(h.id);return {id:a.id,n:h.name,x:a.x,y:a.y};}const a=byId.get(iso.c.slice(1));return {id:a.id,n:a.n,x:a.x,y:a.y};};
+  // precomputed openrouteservice rings: top 10 ship in isochrones.js, the rest load on demand from data/iso/<id>.js
+  const ORS=window.__TAOYUN_ISO||{};
+  const orsRings=async(id,m)=>{if(!(ORS.ids||[]).includes(id))return null;
+    const W=window.__TAOYUN_ISO1=window.__TAOYUN_ISO1||{};let d=(ORS.data||{})[id]||W[id];
+    if(!d){await new Promise(ok=>{const s=document.createElement('script');s.src=`data/iso/${encodeURIComponent(id)}.js`;s.onload=s.onerror=ok;document.head.appendChild(s);});d=W[id];}
+    return d&&d.m[m]||null;};
+  function isoOptions(){
+    const cur=iso.c&&iso.c[0]==='a'?byId.get(iso.c.slice(1)):null;
+    $('isoC').innerHTML='<option value="">不顯示</option><optgroup label="全桃園熱門前 10 名">'+T.hot.slice(0,10).map((h,i)=>`<option value="h${i}">${i+1}. ${esc(h.name)}</option>`).join('')+'</optgroup>'+(cur?`<optgroup label="選取的景點"><option value="${esc(iso.c)}">${esc(cur.n)}</option></optgroup>`:'');
+    $('isoC').value=iso.c;
+    $('isoM').innerHTML='<span>交通方式</span>'+Object.entries(IM).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${iso.m===k}">${v[0]}</button>`).join('');
+    $('isoM').querySelectorAll('button').forEach(b=>b.onclick=()=>{iso.m=b.dataset.k;loadIso(true);});
+  }
+  async function loadIso(fit){
+    isoOptions();const seq=++isoSeq,c=isoCentre(),bar=$('isoBar');isoLay.clearLayers();iso.rings=null;
+    if(!c){bar.textContent='選一個中心，看多久能到哪些景點。';render();return;}
+    bar.textContent=`正在計算「${c.n}」的${IM[iso.m][0]}等時圈…`;
+    try{
+      const pre=await orsRings(c.id,iso.m);
+      const R=pre||(await VH('isochrone',{locations:[{lat:c.y,lon:c.x}],costing:iso.m,contours:IM[iso.m][1].map(t=>({time:t})),polygons:true,denoise:1,generalize:60})).features.map(f=>({t:f.properties.contour,g:f.geometry}));
+      if(seq!==isoSeq)return;
+      iso.rings=R.slice().sort((a,b)=>a.t-b.t);
+      iso.rings.slice().reverse().forEach((r,k)=>{const i=iso.rings.length-1-k;L.geoJSON(r.g,{interactive:false,style:{color:IC[i],weight:2.4,fillColor:IC[i],fillOpacity:.07}}).addTo(isoLay);});
+      L.marker([c.y,c.x],{icon:L.divIcon({className:'',html:'<div class="lorigin"></div>',iconSize:[12,12]}),title:'等時圈中心：'+c.n}).addTo(isoLay);
+      bar.innerHTML=`<span>從 <b>${esc(c.n)}</b> ${IM[iso.m][0]}出發可到的景點</span>`+iso.rings.map((r,i)=>`<span><i style="border-color:${IC[i]}"></i>${r.t} 分鐘內 <b>${A.filter(a=>inPoly(r.g,a.x,a.y)).length}</b> 個</span>`).join('')+'<span class="lt3">'+(pre?`© openrouteservice.org by HeiGIT（${ORS.date}）`:'Valhalla／FOSSGIS 即時計算')+'，OpenStreetMap 路網；不含塞車與停車時間</span>';
+      if(fit)map.flyToBounds(isoLay.getLayers()[0].getBounds(),{padding:[16,16],duration:.8});
+    }catch(e){if(seq!==isoSeq)return;
+      bar.innerHTML=`<span class="isoerr">等時圈服務暫時連不上，其他功能不受影響。</span><button class="linkbtn" id="isoRetry">再試一次</button>`;$('isoRetry').onclick=()=>loadIso(fit);}
+    render();
+  }
+  $('isoC').onchange=e=>{iso.c=e.target.value;loadIso(true);};
+  $('isoOnly').onchange=e=>{iso.only=e.target.checked;st.limit=40;render();};
+  function ranking(){
+    $('tySide').innerHTML=`<h2>全桃園熱門前 10 名 <small>點一下切換等時圈中心</small></h2><ol class="hot">${T.hot.slice(0,10).map((h,i)=>{const a=byId.get(h.id),o=(h.ids.length>1?h.ids:[]).map(x=>byId.get(x).n);
+      return `<li data-id="${esc(h.id)}" tabindex="0"><span class="n">${i+1}</span><span><span class="nm">${esc(h.name)}</span><br><span class="meta">${esc(a.d)}${o.length?`，含 ${esc(o.slice(0,3).join('、'))}${o.length>3?`等 ${o.length} 處`:''}`:''}${T.capped.includes(h.id)?'<br>照片太多沒有全部抓完，實際人數會更高':''}</span></span><span class="v">${h.u} 人<br>${h.n.toLocaleString()} 張</span></li>`;}).join('')}</ol>
+      <p class="src">依 Flickr 不重複攝影者人數，${T.collected} 擷取。500 m 內的景點合併，同一人只算一次。想看單一景點，點地圖上的圓點或下方清單。</p>`;
+    $('tySide').querySelectorAll('li[data-id]').forEach((li,i)=>{li.onclick=()=>{iso.c='h'+i;loadIso(true);};li.onkeydown=e=>{if(e.key==='Enter')li.onclick();};});
+  }
+  function select(id,fly){
+    st.sel=id;st.ph=0;const a=byId.get(id);near.clearLayers();if(ring)map.removeLayer(ring);
+    ring=L.circleMarker([a.y,a.x],{radius:14,color:'#c2410c',weight:3,fill:false,interactive:false}).addTo(map);
+    const ic=(c,t)=>L.divIcon({className:'',html:`<div class="lty" style="background:${c}">${t}</div>`,iconSize:[15,15],iconAnchor:[7,7]});
+    [['bus','#0f766e','公'],['bike','#a16207','Y'],['park','#6d28d9','P'],['wc','#55534e','廁']].forEach(([k,c,t])=>{const o=k==='wc'?0:1;
+      around(a,k).slice(0,15).forEach(([p,m])=>L.marker([p[o+1],p[o]],{icon:ic(c,t)}).bindTooltip(`${k==='wc'?'廁所':esc(p[0])} · ${m} m`).addTo(near));});
+    if(fly||map.getZoom()<14)map.flyTo([a.y,a.x],Math.max(map.getZoom(),15),{duration:.8});
+    detail();$('tySide').scrollTop=0;
+    if(fly||innerWidth<=960)(innerWidth<=960&&!fly?$('tySide'):$('taoyuan')).scrollIntoView({behavior:'smooth'});
+  }
+  const li=(n,m,x)=>`<li><span>${n}</span><span class="r">${x?x+' · ':''}${m} m</span></li>`;
+  const block=(t,c,body,none)=>`<h3>${t} <small>${c}</small></h3>${body?`<ul class="hl">${body}</ul>`:`<div class="empty" style="margin-top:2px">${none}</div>`}`;
+  function detail(){
+    const a=byId.get(st.sel), N={};Object.keys(R).forEach(k=>N[k]=around(a,k));
+    const P=T.photos[a.id]||[], ig=T.ig[a.id]||[], sp=((T.bio[a.id]||[])[st.s]||[]), f=P[st.ph];
+    const cut=(s,n)=>{const r=s.split('、');return r.slice(0,n).join('、')+(r.length>n?` 等 ${r.length} 線`:'');};
+    const g=`https://www.google.com/maps/search/?api=1&query=${a.y},${a.x}`;
+    $('tySide').innerHTML=`<button class="linkbtn" id="tyBack">← 回熱門區排行</button>
+      <div class="tyhead" style="margin-top:8px"><h2>${esc(a.n)}</h2><div class="meta">${a.th.map(t=>`<span class="tag" style="background:var(--chip);border-radius:999px;padding:1px 8px;font-size:11px">${t}</span>`).join(' ')} ${esc(a.addr)}${a.tel?`<br>電話 ${esc(a.tel)}`:''}</div></div>
+      <div class="tyact"><button class="loadbtn" id="tyPlan">從這裡排行程</button><button class="loadbtn" id="tyIso">以此為等時圈中心</button><button class="loadbtn" id="tyOld">看這裡的老地圖</button><a class="loadbtn" href="${g}" target="_blank" rel="noopener">Google 地圖 ↗</a></div>
+      <div class="tystats"><div><b>${a.u??'—'}</b>位攝影者${T.capped.includes(a.id)?'（未抓完）':''}</div><div><b>${a.sp?.toLocaleString()??'—'}</b>種生物</div><div><b>${a.routes}</b>條公車路線</div></div>
+      ${f?`<div class="gal"><div class="frame small"><img src="${esc(f[0])}" alt="${esc(f[1])}" loading="lazy">${P.length>1?'<button class="nav prev" aria-label="上一張">‹</button><button class="nav next" aria-label="下一張">›</button>':''}<span class="count">${st.ph+1} / ${P.length}</span></div>
+        <div class="cap"><span>${esc(f[1])}${f[6]?` · ${f[6]}`:''}${f[7]!=null?`<br>拍攝於景點附近約 ${f[7]} m`:''}<br><span class="credit">© ${esc(f[2]||'作者未標示')} · <span class="lic cc">${esc(f[3])}</span></span></span><a href="${esc(f[4])}" target="_blank" rel="noopener">${f[5]} ↗</a></div></div>`:'<div class="empty">沒有找到可公開使用的照片。</div>'}
+      ${block('公車站',`500 m 內 ${N.bus.length} 站`,N.bus.slice(0,5).map(([p,m])=>li(`${esc(p[0])}<br><small class="lt3">${esc(cut(p[3],6))}${p[4]?'（含公路客運）':''}</small>`,m)).join(''),'500 m 內沒有公車站，建議開車或騎車前往。')}
+      ${block('YouBike',`500 m 內 ${N.bike.length} 站`,N.bike.slice(0,3).map(([p,m])=>li(esc(p[0]),m,p[3]!=null?`${p[3]} 格`:'')).join(''),'500 m 內沒有 YouBike 站。')}
+      ${a.rail?`<p class="src">最近的軌道車站：${esc(a.rail)}，直線 ${a.railKm} km</p>`:''}
+      ${block('停車場',`800 m 內 ${N.park.length} 處`,N.park.slice(0,5).map(([p,m])=>li(`${esc(p[0])}${p[4]?`<br><small class="lt3">${esc(p[4])}</small>`:''}`,m,p[3]?`${p[3].toLocaleString()} 格`:'')).join(''),'800 m 內沒有登錄的停車場。')}
+      ${block('餐飲',`500 m 內 ${N.food.length} 家`,N.food.slice(0,5).map(([p,m])=>li(esc(p[0]),m,p[3]?'咖啡':'')).join(''),'500 m 內沒有登錄的餐廳，建議先用餐或自備。')}
+      <p class="src">500 m 內：廁所 ${N.wc.length} 處${N.wc[0]?`（最近 ${N.wc[0][1]} m）`:''}、超商 ${N.shop.length} 家${N.shop[0]?`（最近 ${N.shop[0][1]} m）`:''}</p>
+      ${block('旅宿',`1.5 km 內 ${N.hotel.length} 家`,N.hotel.slice(0,3).map(([p,m])=>li(`${esc(p[0])}${p[3]?`<br><small class="lt3">${esc(p[3])}</small>`:''}`,m)).join(''),'1.5 km 內沒有登記的旅宿。')}
+      <h3>這一季可能遇見 <small>1 km 內的紀錄</small></h3>
+      <div class="group" id="tySeason">${SE.map((s,i)=>`<button class="chip" data-s="${i}" aria-pressed="${st.s===i}">${s}</button>`).join('')}</div>
+      ${sp.length?`<div class="tysp">${sp.map(([i,n])=>`<span title="${esc(T.sp[i][1])}，${T.groups[T.sp[i][2]]}">${esc(T.sp[i][0])}<small>${n} 筆</small></span>`).join('')}</div>`:'<div class="empty">這一季沒有紀錄。</div>'}
+      ${ig.length?block('IG 上的介紹',`${ig.length} 則`,ig.map(p=>`<li><span><a href="${esc(p[0])}" target="_blank" rel="noopener" style="color:inherit">${p[1]} 的貼文 ↗</a>${p[3]>1?`<br><small class="lt3">同篇介紹 ${p[3]} 個景點</small>`:''}</span><span class="r">${p[2]!=null?p[2].toLocaleString()+' 讚':'未公開讚數'}</span></li>`).join('')):''}
+      <p class="src">距離都是直線距離，以景點資料的單一座標計算；步道、公路等長條形景點只代表那一點附近。車位為總格數，不是剩餘車位。停車場、餐飲、廁所部分來自 OpenStreetMap，可能有缺漏。</p>`;
+    $('tyBack').onclick=()=>{st.sel=null;near.clearLayers();if(ring)map.removeLayer(ring);ring=null;map.flyToBounds(all,{padding:[14,14],duration:.8});ranking();};
+    $('tyPlan').onclick=()=>window.__planFrom(a.id);
+    $('tyIso').onclick=()=>{iso.c='a'+a.id;isoOptions();loadIso(true);};
+    $('tyOld').onclick=()=>{const b=[...document.querySelectorAll('#tmQuick button')].find(b=>/1904/.test(b.textContent));if(b)b.click();window.__tmMap.setView([a.y,a.x],15);$('timemachine').scrollIntoView({behavior:'smooth'});};
+    const keep=fn=>{const y=$('tySide').scrollTop;fn();detail();$('tySide').scrollTop=y;};
+    $('tySeason').querySelectorAll('button').forEach(b=>b.onclick=()=>keep(()=>st.s=+b.dataset.s));
+    const pv=$('tySide').querySelector('.prev'),nx=$('tySide').querySelector('.next');
+    if(pv){pv.onclick=()=>keep(()=>st.ph=(st.ph+P.length-1)%P.length);nx.onclick=()=>keep(()=>st.ph=(st.ph+1)%P.length);}
+  }
+  $('tyDist').onchange=e=>{st.d=e.target.value;st.limit=40;render();const V=A.filter(a=>!st.d||a.d===st.d);map.flyToBounds(L.latLngBounds(V.map(a=>[a.y,a.x])),{padding:[20,20],duration:.8});};
+  $('tyQ').oninput=e=>{st.q=e.target.value.trim().toLowerCase();st.limit=40;render();};
+  $('tyNeed').querySelectorAll('input').forEach(c=>c.onchange=()=>{c.checked?st.need.add(c.value):st.need.delete(c.value);st.limit=40;render();});
+  $('tyMore').onclick=()=>{st.limit+=60;render();};
+  isoOptions();render();$('isoBar').textContent='捲動到這裡時會自動載入等時圈…';
+  new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting)){io.disconnect();loadIso(false);}},{rootMargin:'200px'}).observe($('tyMap'));
+  window.__TY={A,byId,around};
+})();
+
+// ===== itinerary planner
+(function(){
+  const T=window.__TAOYUN_ATTR,{A,byId,around}=window.__TY,$=id=>document.getElementById(id);
+  const map=L.map('planMap',{zoomSnap:.5}).fitBounds(FIT_BOUNDS);const B=makeBases();B['臺灣通用電子地圖'].addTo(map);L.control.scale({imperial:false,position:'bottomright'}).addTo(map);
+  const layer=L.layerGroup().addTo(map), STAY=new Map(T.rows.map(r=>[r[0],r[8]]));
+  // v: km/h on the road, buf: minutes per leg for parking / waiting, g: Google Maps travel mode
+  const MODES={auto:{t:'開車',v:32,buf:8,g:'driving'},motor_scooter:{t:'機車',v:28,buf:4,g:'driving'},bicycle:{t:'單車',v:13,buf:3,g:'bicycling'},transit:{t:'公車',v:16,buf:15,g:'transit'}};
+  const S={start:'h0',mode:'auto',stops:[],ban:new Set(),real:null,seq:0,note:''};
+  const byD={};A.forEach(a=>(byD[a.d]=byD[a.d]||[]).push(a));
+  $('planStart').innerHTML='<optgroup label="全桃園熱門前 10 名">'+T.hot.slice(0,10).map((h,i)=>`<option value="h${i}">${i+1}. ${esc(h.name)}</option>`).join('')+'</optgroup>'+Object.keys(byD).sort().map(d=>`<optgroup label="${esc(d)}">${byD[d].map(a=>`<option value="a${esc(a.id)}">${esc(a.n)}</option>`).join('')}</optgroup>`).join('');
+  $('planNames').innerHTML=A.map(a=>`<option value="${esc(a.n)}">${esc(a.d)}</option>`).join('');
+  const origin=()=>{if(S.start[0]==='h'){const h=T.hot[+S.start.slice(1)],a=byId.get(h.id);return {...a,n:h.name,ids:h.ids};}const a=byId.get(S.start.slice(1));return {...a,ids:[a.id]};};
+  const opt=()=>({themes:[...document.querySelectorAll('.planTheme:checked')].map(c=>c.value),budget:+$('planHours').value*60,radius:+$('planRadius').value,back:$('planBack').checked,lunch:$('planLunch').checked,
+    t0:(v=>{const [h,m]=(v||'09:00').split(':').map(Number);return h*60+m;})($('planT0').value)});
+  const hm=m=>{m=Math.round(m);return `${String(Math.floor(m/60)%24).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;};
+  const dur=m=>{m=Math.round(m);return m<60?`${m} 分`:`${Math.floor(m/60)} 小時${m%60?` ${m%60} 分`:''}`;};
+  function est(a,b){const km=distKm(a.x,a.y,b.x,b.y)*1.3,M=MODES[S.mode];return km<=1?{km,min:km/4.5*60,walk:true}:{km,min:km/M.v*60+M.buf,walk:false};}
+  const lunchMin=o=>o.lunch&&o.t0<=12*60&&o.t0+o.budget>=13*60?60:0;
+  const nodes=(o,list=S.stops)=>{const s=origin();return [s,...list.map(x=>byId.get(x.id)),...(o.back&&list.length?[s]:[])];};
+  function total(o,list){const n=nodes(o,list);let t=lunchMin(o);for(let i=1;i<n.length;i++)t+=est(n[i-1],n[i]).min;return t+list.reduce((s,x)=>s+x.stay,0);}
+  const fam=n=>n.includes('﹣')?n.split('﹣')[0]:null; // branches of one museum count as one place
+  // pick one place and the cheapest position for it; rnd=0 gives the best choice, higher values vary the result
+  function choose(o,list,rnd,skip,fixedPos){
+    const s=origin(),n=nodes(o,list),used=new Set(list.map(x=>x.id)),base=total(o,list),fams=new Set(list.map(x=>fam(byId.get(x.id).n)).filter(Boolean)),cand=[];
+    for(const a of A){
+      if(used.has(a.id)||skip.has(a.id)||S.ban.has(a.id)||a.id===s.id||!a.th.some(t=>o.themes.includes(t)))continue;
+      if(distKm(a.x,a.y,s.x,s.y)>o.radius||fams.has(fam(a.n))||(S.mode==='transit'&&!a.routes))continue;
+      if(n.some(b=>distKm(a.x,a.y,b.x,b.y)<.15))continue;
+      const stay=STAY.get(a.id);let best=1e9,pos=0;const last=o.back&&list.length?n.length-1:n.length;
+      for(let i=fixedPos!=null?fixedPos+1:1;i<=(fixedPos!=null?fixedPos+1:last);i++){const p=n[i-1],q=n[i];
+        const d=est(p,a).min+(q?est(a,q).min-est(p,q).min:(o.back?est(a,s).min:0));if(d<best){best=d;pos=i-1;}}
+      if(base+best+stay>o.budget)continue;
+      const same=list.filter(x=>byId.get(x.id).th.some(t=>a.th.includes(t)&&o.themes.includes(t))).length/(list.length||1);
+      cand.push({a,pos,stay,s:.5*a.th.filter(t=>o.themes.includes(t)).length+1.1*Math.log1p(a.u||0)/Math.log(60)-best/28-.8*same});
+    }
+    if(!cand.length)return null;cand.sort((x,y)=>y.s-x.s);if(!rnd)return cand[0];
+    const top=cand.slice(0,14),w=top.map(c=>Math.exp((c.s-top[0].s)/rnd));let r=Math.random()*w.reduce((p,q)=>p+q,0);
+    for(let i=0;i<top.length;i++){r-=w[i];if(r<=0)return top[i];}return top[0];
+  }
+  function generate(rnd){
+    const o=opt();S.stops=S.stops.filter(x=>x.lock);S.note='';document.querySelector('.plside').scrollTop=0;
+    if(o.themes.length)while(S.stops.length<9){const c=choose(o,S.stops,rnd,new Set());if(!c)break;S.stops.splice(c.pos,0,{id:c.a.id,stay:c.stay,lock:false});}
+    tidy(o);changed(true);
+  }
+  function tidy(o){ // 2-opt on the visiting order
+    let best=total(o,S.stops),go=true;while(go){go=false;
+      for(let i=0;i<S.stops.length-1;i++)for(let j=i+1;j<S.stops.length;j++){const l=[...S.stops.slice(0,i),...S.stops.slice(i,j+1).reverse(),...S.stops.slice(j+1)],t=total(o,l);if(t<best-.5){best=t;S.stops=l;go=true;}}}
+  }
+  function decode(str){let i=0,la=0,lo=0;const out=[],rd=()=>{let b,s=0,r=0;do{b=str.charCodeAt(i++)-63;r|=(b&31)<<s;s+=5;}while(b>=32);return r&1?~(r>>1):r>>1;};while(i<str.length){la+=rd();lo+=rd();out.push([la/1e6,lo/1e6]);}return out;}
+  let timer=null;
+  function changed(fit){
+    S.real=null;const seq=++S.seq;render(fit);clearTimeout(timer);
+    if(S.mode==='transit'||!S.stops.length)return;
+    timer=setTimeout(async()=>{const n=nodes(opt());
+      try{const j=await VH('route',{locations:n.map(p=>({lat:p.y,lon:p.x})),costing:S.mode,directions_type:'none'});
+        if(seq!==S.seq)return;S.real=j.trip.legs.map(l=>({min:l.summary.time/60,km:l.summary.length,line:decode(l.shape)}));
+      }catch(e){if(seq!==S.seq)return;S.real='fail';}
+      render(false);},500);
+  }
+  function schedule(){
+    const o=opt(),n=nodes(o),M=MODES[S.mode],legs=[];
+    for(let i=1;i<n.length;i++){const e=est(n[i-1],n[i]),r=Array.isArray(S.real)?S.real[i-1]:null;legs.push(e.walk||!r?{...e,a:n[i-1],b:n[i]}:{km:r.km,min:r.min+M.buf,walk:false,line:r.line,a:n[i-1],b:n[i]});}
+    let t=o.t0,ate=!lunchMin(o);const rows=[];
+    const eat=(at,force)=>{if(!ate&&(t>=11.5*60||force)&&t<14.5*60){ate=true;rows.push({k:'lunch',t,at});t+=60;}};
+    S.stops.forEach((x,i)=>{const L_=legs[i];rows.push({k:'leg',L:L_});t+=L_.min;const a=byId.get(x.id);
+      if(t>=12.5*60)eat(a);
+      rows.push({k:'stop',t,x,i,a});t+=x.stay;eat(a);});
+    if(o.back&&S.stops.length){const L_=legs[legs.length-1];rows.push({k:'leg',L:L_});t+=L_.min;}
+    return {o,n,legs,rows,end:t,used:t-o.t0};
+  }
+  const ll=p=>`${p.y},${p.x}`;
+  function render(fit){
+    const c=schedule(),M=MODES[S.mode],s=origin(),el=$('planList'),{o}=c;
+    $('planMode').innerHTML='<span>交通方式</span>'+Object.entries(MODES).map(([k,m])=>`<button class="chip" data-k="${k}" aria-pressed="${S.mode===k}">${m.t}</button>`).join('');
+    $('planMode').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.k;generate(0);});
+    layer.clearLayers();
+    const pin=(a,t,cls)=>L.marker([a.y,a.x],{icon:L.divIcon({className:'',html:`<div class="lhot ${cls}">${t}</div>`,iconSize:[22,22],iconAnchor:[11,11]})}).bindTooltip(esc(a.n)).addTo(layer);
+    c.legs.forEach(l=>L.polyline(l.line||[[l.a.y,l.a.x],[l.b.y,l.b.x]],{color:l.walk?'#0f766e':'#256abf',weight:l.line?4:3,opacity:.85,dashArray:l.line?null:'4 7'}).addTo(layer));
+    pin(s,'起','');S.stops.forEach((x,i)=>pin(byId.get(x.id),i+1,'plan'));
+    if(fit)map.fitBounds(L.latLngBounds(c.n.map(p=>[p.y,p.x])).pad(.08),{maxZoom:16,animate:false});
+    if(!S.stops.length){el.innerHTML=`<h2>行程</h2><div class="empty">${o.themes.length?'這個範圍和時間內排不出景點，試著放大範圍、延長時間，或在下方自行加入。':'至少勾一個主題，或在下方自行加入景點。'}</div>`;return;}
+    const over=c.used-o.budget, src=S.mode==='transit'?'公車時間是粗估，搭乘前請點各段的「查班次」':S.real==='fail'?'連不到路線服務，目前是用直線距離估算':S.real?'路線時間依實際路網計算，另加停車緩衝；不含塞車':'正在計算實際路線時間…';
+    const mid=S.stops.map(x=>ll(byId.get(x.id))),dest=o.back?ll(s):mid[mid.length-1],way=o.back?mid:mid.slice(0,-1);
+    const stayOpt=v=>[...new Set([20,30,45,60,90,120,180,v])].sort((a,b)=>a-b).map(m=>`<option value="${m}"${m===v?' selected':''}>${dur(m)}</option>`).join('');
+    el.innerHTML=`<h2>行程 <small>${S.stops.length} 個景點</small></h2>
+      <p class="plsum"><b>${hm(o.t0)}–${hm(c.end)}</b>，共 ${dur(c.used)}；交通 ${dur(c.legs.reduce((p,l)=>p+l.min,0))}、${c.legs.reduce((p,l)=>p+l.km,0).toFixed(1)} km<br>${src}${over>5?`<br><span class="isoerr">比設定的時間多 ${dur(over)}，可移除景點或縮短停留</span>`:''}${S.note?`<br>${esc(S.note)}`:''}</p>
+      <ul class="plst"><li><div class="ttl"><b>${hm(o.t0)}</b><span>從 ${esc(s.n)} 出發</span></div></li>${c.rows.map(r=>r.k==='leg'?`<li class="leg">${r.L.walk?'步行':M.t}約 ${dur(Math.max(1,r.L.min))} · ${r.L.km.toFixed(1)} km · <a href="https://www.google.com/maps/dir/?api=1&origin=${ll(r.L.a)}&destination=${ll(r.L.b)}&travelmode=${r.L.walk?'walking':M.g}" target="_blank" rel="noopener">${S.mode==='transit'&&!r.L.walk?'查班次':'導航'} ↗</a></li>`:
+        r.k==='lunch'?`<li><div class="ttl"><b>${hm(r.t)}</b><span>午餐 <small class="lt3">1 小時</small></span></div><div class="lt3" style="font-size:12px">${(f=>f.length?`${esc(r.at.n)}附近：${f.map(([p,m])=>`${esc(p[0])}（${m} m）`).join('、')}`:`${esc(r.at.n)} 500 m 內沒有登錄的餐廳，建議先準備`)(around(r.at,'food').filter(([p])=>!p[3]).slice(0,3))}</div></li>`:
+        `<li data-i="${r.i}"><div class="ttl"><b>${hm(r.t)}</b><span>${r.i+1}. ${esc(r.a.n)}</span></div><div class="lt3" style="font-size:12px">${esc(r.a.d)} · ${r.a.th.join('、')}${r.a.u?` · ${r.a.u} 位攝影者`:''}</div>
+          <div class="tools"><select data-a="stay" aria-label="停留時間">${stayOpt(r.x.stay)}</select><button data-a="lock" aria-pressed="${r.x.lock}" title="換一組行程時保留這個景點">${r.x.lock?'已保留':'保留'}</button><button data-a="swap">換一個</button><button data-a="up" aria-label="往前移"${r.i?'':' disabled'}>↑</button><button data-a="down" aria-label="往後移"${r.i<S.stops.length-1?'':' disabled'}>↓</button><button data-a="del">移除</button></div></li>`).join('')}
+        <li><div class="ttl"><b>${hm(c.end)}</b><span>${o.back?`回到 ${esc(s.n)}`:'行程結束'}</span></div></li></ul>
+      ${S.mode!=='transit'&&way.length<=9?`<a class="loadbtn" style="text-decoration:none;color:inherit" href="https://www.google.com/maps/dir/?api=1&origin=${ll(s)}&destination=${dest}&waypoints=${way.join('%7C')}&travelmode=${M.g}" target="_blank" rel="noopener">整條路線開啟 Google 地圖 ↗</a>`:''}
+      <p class="src lt3" style="font-size:11px">沒有各景點的營業時間與公休日資料，出發前請先確認。停留時間是依主題給的預設值。</p>`;
+    el.querySelectorAll('li[data-i]').forEach(li=>{const i=+li.dataset.i;li.querySelectorAll('[data-a]').forEach(b=>{const k=b.dataset.a;
+      if(k==='stay')b.onchange=()=>{S.stops[i].stay=+b.value;render(false);};
+      else b.onclick=()=>act(k,i);});});
+  }
+  function act(k,i){const L_=S.stops,x=L_[i];S.note='';
+    if(k==='lock'){x.lock=!x.lock;render(false);return;}
+    if(k==='del'){S.ban.add(x.id);L_.splice(i,1);}
+    if(k==='up')[L_[i-1],L_[i]]=[L_[i],L_[i-1]];
+    if(k==='down')[L_[i+1],L_[i]]=[L_[i],L_[i+1]];
+    if(k==='swap'){const rest=L_.filter((_,j)=>j!==i),c=choose(opt(),rest,.35,new Set([x.id]),i);
+      if(!c){S.note='沒有其他符合條件的景點可換，試著放大範圍。';render(false);return;}
+      S.ban.add(x.id);L_[i]={id:c.a.id,stay:c.stay,lock:false};}
+    changed(false);
+  }
+  $('planGo').onclick=()=>generate(.45);
+  $('planStart').onchange=e=>{S.start=e.target.value;S.stops=[];S.ban.clear();generate(0);};
+  ['planT0','planLunch','planBack'].forEach(i=>$(i).onchange=()=>changed(false));
+  ['planHours','planRadius'].forEach(i=>$(i).onchange=()=>generate(0));
+  document.querySelectorAll('.planTheme').forEach(c=>c.onchange=()=>generate(0));
+  $('planAdd').onsubmit=e=>{e.preventDefault();const q=$('planAddQ').value.trim(),a=A.find(a=>a.n===q)||(q&&A.find(a=>a.n.includes(q)));
+    if(!a){S.note=`找不到「${q}」`;render(false);return;}
+    if(S.stops.some(x=>x.id===a.id)){S.note=`「${a.n}」已經在行程裡`;render(false);return;}
+    $('planAddQ').value='';S.ban.delete(a.id);const o=opt();let best=null;
+    for(let i=0;i<=S.stops.length;i++){const l=[...S.stops.slice(0,i),{id:a.id,stay:STAY.get(a.id),lock:true},...S.stops.slice(i)],t=total(o,l);if(!best||t<best.t)best={t,l};}
+    S.stops=best.l;S.note=`已加入「${a.n}」並設為保留`;changed(true);};
+  window.__planFrom=id=>{S.start='a'+id;$('planStart').value=S.start;S.stops=[];S.ban.clear();generate(0);$('plan').scrollIntoView({behavior:'smooth'});};
+  // first plan is drawn at once with estimates; the routing service is only called when the section is near
+  {const o=opt();while(S.stops.length<9){const c=choose(o,S.stops,0,new Set());if(!c)break;S.stops.splice(c.pos,0,{id:c.a.id,stay:c.stay,lock:false});}tidy(o);render(true);}
+  new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting)){io.disconnect();map.invalidateSize();changed(true);}},{rootMargin:'200px'}).observe($('planMap'));
 })();
 
 // ---------- controls
