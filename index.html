@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>桃運通｜桃園觀光 WebGIS</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<style>
+:root{
+  --surface-0:#f4f3f0; --surface-1:#fcfcfb; --ink-1:#1b1b19; --ink-2:#55534e; --ink-3:#8a877f;
+  --line:#e2e0da; --chip:#efede8; --chip-on:#1b1b19; --chip-on-ink:#fcfcfb; --halo:rgba(252,252,251,.92);
+  --runway:#b9b6ae; --landmark:#6f6c65; --accent:#256abf;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --surface-0:#121211; --surface-1:#1a1a19; --ink-1:#f1f0ec; --ink-2:#b5b2aa; --ink-3:#85827a;
+    --line:#2e2e2b; --chip:#262624; --chip-on:#f1f0ec; --chip-on-ink:#1a1a19; --halo:rgba(26,26,25,.9);
+    --runway:#4a4945; --landmark:#9b988f; --accent:#86b6ef; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--surface-0);color:var(--ink-1);
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 20px 36px}
+h1{font-size:21px;margin:0 0 2px;font-weight:650}
+.sub{color:var(--ink-2);margin:0 0 14px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-bottom:12px}
+.group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.group>span{color:var(--ink-3);font-size:12px;margin-right:2px}
+button.chip{border:0;background:var(--chip);color:var(--ink-1);padding:5px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+button.chip[aria-pressed=true]{background:var(--chip-on);color:var(--chip-on-ink)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 360px;gap:16px}
+@media (max-width:960px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface-1);border:1px solid var(--line);border-radius:12px}
+.mapcard{position:relative;overflow:hidden;height:min(74vh,740px);min-height:460px}
+canvas#map{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+canvas#map.drag{cursor:grabbing}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--line);border-radius:8px;
+  padding:7px 10px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;white-space:nowrap;z-index:5}
+.leftcol{display:flex;flex-direction:column;gap:12px;min-width:0}
+.legend{padding:12px 14px;font-size:12px;color:var(--ink-2);display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between}
+.legend .t{color:var(--ink-1);font-weight:600;margin-bottom:1px}
+.legend .s{color:var(--ink-3);font-size:11px;margin-bottom:6px}
+.bins{display:flex;gap:2px;font-variant-numeric:tabular-nums;margin-top:4px}
+.bins div{display:flex;flex-direction:column;gap:3px;min-width:58px}
+.bins i{height:12px;display:block}
+.bins div:first-child i{border-radius:3px 0 0 3px}.bins div:last-child i{border-radius:0 3px 3px 0}
+.bins span{font-size:11.5px;color:var(--ink-2);white-space:nowrap}
+.iso-leg{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:3px 8px;align-items:center;align-content:start}
+.iso-leg svg{display:block}
+.zoomer{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:4px}
+.zoomer button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--surface-1);color:var(--ink-1);font-size:17px;cursor:pointer}
+.side{padding:16px 16px 12px}
+.side h2{font-size:14px;margin:0 0 8px;font-weight:650}
+.side h2 small{color:var(--ink-3);font-weight:400;font-size:12px}
+.side section+section{margin-top:22px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+th{color:var(--ink-3);font-weight:500;text-align:right;padding:4px 4px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{padding:5px 4px;text-align:right;border-bottom:1px solid var(--line)}
+th.on,td.on{background:var(--chip);color:var(--ink-1);font-weight:600}
+.sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+ol.hot{margin:0;padding:0;list-style:none}
+ol.hot li{display:grid;grid-template-columns:20px 1fr auto;gap:2px 8px;padding:7px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+ol.hot li:hover{background:var(--chip)}
+ol.hot .n{color:var(--ink-3);font-variant-numeric:tabular-nums}
+ol.hot .nm{font-weight:550}
+ol.hot .meta{color:var(--ink-3);font-size:11.5px}
+ol.hot .meta a{color:var(--ink-3)}
+ol.hot .v{font-variant-numeric:tabular-nums;color:var(--ink-2);text-align:right;font-size:12.5px}
+.spark{grid-column:2 / 4;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:4px}
+.spark div{display:flex;flex-direction:column;align-items:center}
+.spark em{font-style:normal;font-size:10.5px;color:var(--ink-2);line-height:1.2;font-variant-numeric:tabular-nums}
+.spark i{display:flex;align-items:flex-end;height:18px;width:100%}
+.spark b{display:block;width:100%;background:var(--ink-3);opacity:.5;border-radius:3px 3px 0 0}
+.spark div.on b{background:var(--accent);opacity:1}
+.spark span{font-size:10px;color:var(--ink-3);line-height:1.3;border-top:1px solid var(--line);width:100%;text-align:center}
+.years-strip{margin-top:16px;padding:14px 16px}
+.years-strip h2{font-size:14px;margin:0 0 2px;font-weight:650}
+.years-strip p{margin:0 0 10px;color:var(--ink-3);font-size:12px}
+.mults{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media (max-width:700px){.mults{grid-template-columns:repeat(2,1fr)}}
+.mult{border:1px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;background:var(--surface-1)}
+.mult.on{outline:2px solid var(--accent);outline-offset:-1px}
+.mult canvas{width:100%;aspect-ratio:1/1;display:block}
+.mult .cap{display:flex;justify-content:space-between;font-size:12px;padding:4px 2px 0;font-variant-numeric:tabular-nums}
+.mult .cap b{font-weight:600}
+.mult .cap span{color:var(--ink-3)}
+.top5{margin-top:16px;padding:14px 16px 16px}
+.top5-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.top5 h2{font-size:14px;margin:0 0 2px;font-weight:650}
+.top5-head p{margin:0;color:var(--ink-3);font-size:12px}
+.checks{display:flex;gap:14px;font-size:13px;align-items:center}
+.checks label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.checks input{accent-color:var(--accent);width:15px;height:15px}
+.tabs{display:flex;gap:4px;margin-top:12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:0;background:none;color:var(--ink-2);font:inherit;font-size:13px;padding:8px 12px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.tabs button .rk{display:inline-grid;place-items:center;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%;font-size:10.5px;font-weight:600}
+.tabs button[aria-selected=true]{color:var(--ink-1);border-bottom-color:var(--accent);font-weight:600}
+.tabpanel{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px}
+.tabpanel>section{border:1px solid var(--line);border-radius:10px;padding:12px 13px;min-width:0}
+.tabpanel h3{font-size:13px;margin:0 0 2px;font-weight:650;display:flex;justify-content:space-between;gap:8px}
+.tabpanel h3 span{font-weight:400;color:var(--ink-3);font-size:12px}
+.tabpanel .src{color:var(--ink-3);font-size:11px;margin:8px 0 0;line-height:1.5}
+.pk{list-style:none;margin:8px 0 0;padding:0}
+.pk li{padding:8px 0;border-top:1px solid var(--line)}
+.pk li:first-child{border-top:0}
+.pk .row{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.pk .row b{font-weight:600}
+.pk .row .num{font-variant-numeric:tabular-nums;font-weight:600}
+.pk .bar{height:6px;background:var(--chip);border-radius:3px;margin:5px 0 3px;overflow:hidden}
+.pk .bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.pk .meta{font-size:11.5px;color:var(--ink-3)}
+.pk .warn{color:#b45309}
+@media (prefers-color-scheme: dark){.pk .warn{color:#f0a35e}}
+.gal{position:relative;margin-top:8px}
+.gal .frame{position:relative;aspect-ratio:16/10;max-height:440px;width:100%;border-radius:8px;overflow:hidden;background:var(--chip);display:grid;place-items:center}
+.gal .frame img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .ph{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink-3);font-size:12px;text-align:center;padding:16px}
+.gal .ph svg{opacity:.55}
+.gal .nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--halo);color:var(--ink-1);font-size:18px;cursor:pointer;display:grid;place-items:center}
+.gal .prev{left:8px}.gal .next{right:8px}
+.gal .count{position:absolute;right:8px;bottom:8px;background:var(--halo);border-radius:999px;padding:2px 9px;font-size:11.5px;font-variant-numeric:tabular-nums}
+.gal .cap{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-top:6px;color:var(--ink-2)}
+.gal .cap a{color:var(--ink-1)}
+.dots{display:flex;gap:5px;justify-content:center;margin-top:7px}
+.dots button{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.dots button.on{background:var(--accent)}
+.hl{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px}
+.hl li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px dashed var(--line)}
+.hl li:first-child{border-top:0}
+.hl .r{color:var(--ink-3);white-space:nowrap}
+.loadbtn{display:inline-block;border:1px solid var(--line);background:var(--surface-1);border-radius:8px;padding:5px 10px;font-size:12.5px;cursor:pointer;margin-top:8px}
+.loadbtn:hover{background:var(--chip)}
+.empty{color:var(--ink-3);font-size:12.5px;margin-top:8px}
+.note{color:var(--ink-3);font-size:12px;margin-top:14px;line-height:1.6}
+.note p{margin:0 0 6px}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+header.site{position:sticky;top:0;z-index:20;background:var(--surface-1);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink-1);font-weight:700;font-size:17px;letter-spacing:.04em}
+header.site nav{display:flex;gap:2px;flex:1;overflow-x:auto}
+header.site nav a{color:var(--ink-2);text-decoration:none;font-size:13.5px;padding:6px 10px;border-radius:8px;white-space:nowrap}
+header.site nav a:hover,header.site nav a.on{background:var(--chip);color:var(--ink-1)}
+.hbtn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+@media (prefers-color-scheme: dark){.hbtn{color:#0d1b2e}}
+@media (max-width:760px){header.site nav{display:none}}
+.banner{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(circle at 78% 30%,rgba(158,197,244,.55),transparent 22%),radial-gradient(circle at 70% 70%,rgba(109,167,236,.5),transparent 18%),radial-gradient(circle at 88% 62%,rgba(205,226,251,.45),transparent 12%),linear-gradient(120deg,#0d366b,#256abf)}
+.bwrap{max-width:1280px;margin:0 auto;padding:44px 20px 20px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between}
+.slide{display:none;max-width:760px}
+.slide.on{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.slide.on{animation:none}}
+.slide .kicker{font-size:12.5px;letter-spacing:.08em;opacity:.8;margin-bottom:8px}
+.slide h1{font-size:30px;line-height:1.3;margin:0 0 10px;font-weight:700}
+.slide h1 b{font-size:40px;font-variant-numeric:tabular-nums}
+.slide p{margin:0 0 16px;opacity:.88;font-size:14.5px}
+.slide a{color:#0d366b;background:#fff;border-radius:8px;padding:7px 14px;font-size:13.5px;font-weight:600;text-decoration:none;display:inline-block}
+.bctl{display:flex;align-items:center;gap:10px;margin-top:22px}
+.bnav{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:17px;cursor:pointer}
+.bdots{display:flex;gap:6px}
+.bdots button{width:22px;height:4px;border-radius:2px;border:0;background:rgba(255,255,255,.4);cursor:pointer;padding:0}
+.bdots button.on{background:#fff}
+.block{padding-top:34px;scroll-margin-top:60px}
+.bhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.bhead h2{font-size:19px;margin:0;font-weight:700}
+.bhead p{margin:0;color:var(--ink-3);font-size:13px}
+.newsgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.news{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:14px 15px;display:flex;flex-direction:column;gap:6px}
+.news time{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.news .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--ink-2);margin-left:6px}
+.news h3{font-size:14px;margin:0;font-weight:650;line-height:1.45}
+.news p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.news a{font-size:12px;color:var(--ink-3);margin-top:auto}
+.top5{margin-top:0}
+.galcard{padding:14px 16px}
+.galchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.galwrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+@media (max-width:860px){.galwrap{grid-template-columns:1fr}}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-content:start}
+.thumbs button{aspect-ratio:1/1;border:1px solid var(--line);border-radius:8px;background:var(--chip);cursor:pointer;padding:0;overflow:hidden;display:grid;place-items:center;font-size:10.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button.on{outline:2px solid var(--accent);outline-offset:1px}
+.formcard{padding:16px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px}
+@media (max-width:860px){.formcard{grid-template-columns:1fr}}
+#rform{display:flex;flex-direction:column;gap:10px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#rform label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--ink-2)}
+#rform input,#rform select,#rform textarea{font:inherit;font-size:13.5px;color:var(--ink-1);background:var(--surface-0);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+#rform input:focus,#rform select:focus,#rform textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.factions{display:flex;gap:12px;align-items:center}
+.fmsg{font-size:12.5px;color:var(--ink-2)}
+.rlist h3{font-size:13px;margin:0 0 6px}
+.rlist .src{color:var(--ink-3);font-size:11.5px;margin-top:10px}
+.rlist ul{list-style:none;margin:0;padding:0;font-size:12.5px}
+.rlist li{padding:7px 0;border-top:1px solid var(--line)}
+.rlist li b{font-weight:600}
+.rlist .meta{color:var(--ink-3);font-size:11.5px}
+footer.site{margin-top:44px;background:var(--surface-1);border-top:1px solid var(--line)}
+.fwrap{max-width:1280px;margin:0 auto;padding:26px 20px 30px;display:grid;grid-template-columns:2fr 2fr 1.4fr;gap:24px;font-size:12.5px;color:var(--ink-2)}
+@media (max-width:760px){.fwrap{grid-template-columns:1fr}}
+.flogo{font-weight:700;font-size:16px;color:var(--ink-1);margin-bottom:6px}
+footer.site h3{font-size:13px;margin:0 0 8px;color:var(--ink-1)}
+footer.site ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+footer.site a{color:var(--ink-2)}
+footer.site p{margin:0 0 6px}
+.team{color:var(--ink-3)}
+.wrap{padding-top:0}
+.years-strip{margin-top:0}
+
+.biofilters{margin-bottom:12px}
+.gchip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.chip small{opacity:.7;font-size:11px}
+.exact{display:flex;gap:5px;align-items:center;font-size:12.5px;color:var(--ink-2);margin-left:6px;cursor:pointer}
+.exact input{accent-color:var(--accent)}
+.biomap{height:min(68vh,640px)}
+.biomap canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.biosum{font-size:13px;color:var(--ink-2)}
+.biosum b{color:var(--ink-1);font-variant-numeric:tabular-nums}
+.linkbtn{border:0;background:none;color:var(--accent);cursor:pointer;font:inherit;font-size:12.5px;padding:0;text-decoration:underline}
+.biotop{list-style:none;margin:0;padding:0}
+.biotop li{display:grid;grid-template-columns:10px minmax(0,1.4fr) minmax(0,1fr) 34px;gap:8px;align-items:center;padding:5px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:12.5px}
+.biotop li:hover,.biotop li.on{background:var(--chip)}
+.biotop li>i{width:9px;height:9px;border-radius:50%}
+.biotop .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.biotop .nm em{color:var(--ink-3);font-size:11px;margin-left:5px}
+.biotop .bar{height:6px;background:var(--chip);border-radius:3px;overflow:hidden}
+.biotop .bar b{display:block;height:100%;border-radius:3px}
+.biotop .k{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.biopick .row{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;align-items:center}
+.biopick .meta{font-size:12px;color:var(--ink-2);margin-top:3px}
+.biopick em{color:var(--ink-3)}
+.biopick a{font-size:12px;color:var(--ink-1);display:inline-block;margin-top:6px}
+.tagc{color:#fff;font-size:11px;border-radius:999px;padding:1px 8px}
+@media (prefers-color-scheme: dark){.tagc{color:#111}}
+
+#lmap,#bioMap{width:100%;height:100%;background:var(--chip)}
+.mapcard .tip,.biomap .tip{z-index:1000}
+.leaflet-container{font:inherit}
+.lgray .leaflet-tile-pane{filter:grayscale(1) contrast(.95) brightness(1.04)}
+.lheat{image-rendering:auto}
+.lhot{width:22px;height:22px;border-radius:50%;background:#fff;border:1.8px solid #1b1b19;display:grid;place-items:center;font:600 11px/1 -apple-system,sans-serif;color:#1b1b19;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.lhot.small{width:18px;height:18px;font-size:10px}
+.llabel{background:rgba(255,255,255,.92);border:0;box-shadow:0 1px 3px rgba(0,0,0,.2);font-weight:600;font-size:12px;padding:2px 6px;color:#1b1b19}
+.llabel.lweak{color:#8a877f}
+.llabel::before{display:none}
+.lorigin{width:12px;height:12px;background:#1b1b19;transform:rotate(45deg);border:2px solid #fff}
+.lpoi{width:16px;height:16px;border-radius:4px;background:#7c3aed;color:#fff;font:700 10px/16px -apple-system,sans-serif;text-align:center;border:1.5px solid #fff}
+.lreset{font-size:15px;text-align:center;line-height:30px!important;width:30px;height:30px;background:#fff;color:#1b1b19!important;text-decoration:none}
+.lt3{color:#8a877f}
+.basegray{display:flex;gap:5px;align-items:center;font-size:12.5px;color:var(--ink-2);cursor:pointer}
+.basegray input{accent-color:var(--accent)}
+
+.lrt{width:18px;height:18px;border-radius:50%;color:#fff;font:700 10px/18px -apple-system,sans-serif;text-align:center;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.lrt.bus{background:#0f766e}.lrt.bus.dim{background:#8a877f}.lrt.bike{background:#eda100;color:#1b1b19}.lrt.park{background:#256abf}
+.rtnote{color:var(--ink-3);font-size:11.5px;margin-left:4px}
+.rtl h4{font-size:12.5px;margin:10px 0 2px;font-weight:600;color:var(--ink-2)}
+.rtl h4 small{font-weight:400;color:var(--ink-3)}
+.tmctl{gap:12px 20px}
+.tmsel{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--ink-2)}
+.tmsel select{font:inherit;font-size:13px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface-1);color:var(--ink-1);max-width:420px}
+.controls label{display:inline-flex;gap:4px;align-items:center;font-size:13px}
+.tmmap,.planmap{height:min(68vh,620px);position:relative}
+#tmMap,#planMap{width:100%;height:100%}
+#tmDivider{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3);z-index:900;pointer-events:none;display:none}
+.tmtitle{position:absolute;left:52px;top:10px;z-index:900;background:rgba(255,255,255,.92);border-radius:8px;padding:4px 10px;font-size:12.5px;font-weight:600;color:#1b1b19;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+#walkList h3{font-size:13.5px;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
+#walkList h3 span{font-weight:400;color:var(--ink-3);font-size:12px}
+#walkList ol{margin:0;padding-left:20px;font-size:13px;line-height:1.9}
+.lhot.walk{border-color:#b45309;color:#b45309}.lhot.plan{border-color:#256abf;color:#256abf}
+.tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:6px 0 8px 8px;font-size:13px}
+.tl li::before{content:'';position:absolute;left:-20px;top:11px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.tl li.st::before{background:var(--ink-3)}
+.tl b{font-variant-numeric:tabular-nums;margin-right:6px}
+.tl .tg{font-size:11px;background:var(--chip);border-radius:999px;padding:1px 7px;color:var(--ink-2)}
+.tl .meta{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+
+.credit{color:var(--ink-3);font-size:11.5px}
+.lic{display:inline-block;border-radius:4px;padding:0 5px;font-size:10.5px;border:1px solid var(--line)}
+.lic.cc{color:#0f766e;border-color:#0f766e55}.lic.arr{color:#b45309;border-color:#b4530955}
+.arrlinks{margin-top:10px;font-size:12.5px;color:var(--ink-2);line-height:1.8}
+.arrlinks a{margin-right:10px;white-space:nowrap}
+.tmside{display:flex;flex-direction:column;gap:14px;max-height:min(68vh,620px);overflow:auto}
+.stops{list-style:none;margin:0;padding:0}
+.stops li button{width:100%;text-align:left;border:0;background:none;font:inherit;font-size:13px;padding:6px 6px;border-radius:8px;cursor:pointer;color:var(--ink-1);display:flex;gap:8px;align-items:center}
+.stops li button:hover,.stops li button.on{background:var(--chip)}
+.stops b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid #b45309;color:#b45309;font-size:11px;flex:none}
+.stops small{margin-left:auto;color:var(--ink-3)}
+.wph h3{font-size:13.5px;margin:0 0 6px;display:flex;justify-content:space-between}
+.wph h3 span{font-weight:400;color:var(--ink-3);font-size:12px}
+.frame.small{aspect-ratio:4/3;max-height:260px}
+.thumbs6{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.thumbs6 button{aspect-ratio:1/1;border:1px solid var(--line);border-radius:6px;padding:0;overflow:hidden;cursor:pointer;background:var(--chip)}
+.thumbs6 button img{width:100%;height:100%;object-fit:cover}
+.thumbs6 button.on{outline:2px solid var(--accent)}
+.yearline{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.yearline button{border:1px solid var(--line);background:var(--surface-1);border-radius:999px;font-size:11.5px;padding:2px 8px;cursor:pointer;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.yearline button.on{background:var(--chip-on);color:var(--chip-on-ink)}
+
+.stcard{padding:14px 16px}
+.sthead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.sthead h2{font-size:14px;margin:0;font-weight:650}
+.stctl{margin-bottom:8px}
+#stQ{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-0);color:var(--ink-1);min-width:240px}
+.sdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.stsum{font-size:12.5px;color:var(--ink-2);margin:2px 0 6px}
+.stsum b{color:var(--ink-1)}
+.stlist{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto;border-top:1px solid var(--line)}
+.stlist li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) 56px;gap:10px;padding:6px 4px;border-bottom:1px solid var(--line);font-size:12.5px;cursor:pointer;align-items:center}
+.stlist li:hover{background:var(--chip)}
+.stlist .nm{font-weight:550;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stlist .dt{color:var(--ink-2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stlist .km{text-align:right;color:var(--ink-3);font-variant-numeric:tabular-nums}
+#stMore{margin-top:6px}
+
+.mapcard{isolation:isolate}.tmsel{white-space:nowrap;max-width:100%;min-width:0}.tmsel select{min-width:0;max-width:100%;flex:0 1 auto}.controls .group{min-width:0}.arrlinks a{display:inline-block}.formcard>*{min-width:0}#rform input,#rform select,#rform textarea{min-width:0;width:100%}
+.bins{flex-wrap:wrap;row-gap:6px}.top5-head{min-width:0}.top5-head .tabs{max-width:100%}
+.isobar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px;font-size:12.5px;color:var(--ink-2)}
+.isobar b{color:var(--ink-1)}.isobar i{display:inline-block;width:18px;height:0;border-top:3px solid;margin-right:5px;vertical-align:middle}
+.isoerr{color:#b45309}
+.plst{list-style:none;margin:0;padding:0}
+.plst>li{border-top:1px solid var(--line);padding:9px 0;font-size:13px}.plst>li:first-child{border-top:0}
+.plst .leg{color:var(--ink-3);font-size:11.5px;padding:6px 0 6px 2px}.plst .leg a{color:var(--ink-2)}
+.plst .ttl{display:flex;gap:8px;align-items:baseline}.plst .ttl b{font-variant-numeric:tabular-nums;flex:none}.plst .ttl span{flex:1;min-width:0;font-weight:600}
+.plst .tools{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;align-items:center}
+.plst .tools button,.plst .tools select{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--surface-1);color:var(--ink-1);border-radius:7px;padding:3px 8px;cursor:pointer}
+.plst .tools button[aria-pressed=true]{background:var(--chip-on);color:var(--chip-on-ink)}.plst .tools button:disabled{opacity:.35;cursor:default}
+.plsum{font-size:12.5px;color:var(--ink-2);margin:0 0 8px;line-height:1.6}.plsum b{color:var(--ink-1)}
+.plst .tools select{max-width:104px;padding:3px 4px}
+.pladd{display:flex;gap:6px;margin-top:10px}.pladd input{flex:1;min-width:0;font:inherit;font-size:13px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface-0);color:var(--ink-1)}
+.plside{max-height:min(84vh,820px);overflow:auto}
+#plan input[type=time]{font:inherit;font-size:13px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface-1);color:var(--ink-1)}
+.tymap{height:min(70vh,660px)}
+#tyMap{width:100%;height:100%;background:var(--chip)}
+.tyside{max-height:calc(min(70vh,660px) + 400px);overflow:auto}
+.tyhead h2{font-size:17px;margin:0 0 4px}
+.tyhead .meta{font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.tystats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.tystats div{background:var(--surface-0);border-radius:8px;padding:7px 9px;font-size:11.5px;color:var(--ink-2);line-height:1.35}
+.tystats b{display:block;font-size:18px;color:var(--ink-1);font-variant-numeric:tabular-nums}
+.tyact{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.tyact .loadbtn{margin:0;color:var(--ink-1);font:inherit;font-size:12.5px;text-decoration:none}
+.tyside h3{font-size:13px;margin:16px 0 2px;display:flex;justify-content:space-between;gap:8px}
+.tyside h3 small{font-weight:400;color:var(--ink-3);font-size:11.5px}
+.tyside .hl li span:first-child{min-width:0}
+.tyside .src{color:var(--ink-3);font-size:11px;line-height:1.5;margin:8px 0 0}
+.tyside .frame img{object-fit:contain}
+.tysp{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tysp span{border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px}
+.tysp small{color:var(--ink-3);margin-left:4px}
+.tyleg{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:12px;color:var(--ink-2);padding:10px 14px}
+.tyleg i{display:inline-block;border-radius:50%;margin-right:5px;vertical-align:middle;border:1px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.lty{width:15px;height:15px;border-radius:4px;color:#fff;font:700 9px/15px -apple-system,sans-serif;text-align:center;box-shadow:0 0 0 1.5px #fff}
+#tyQ{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);color:var(--ink-1);min-width:190px}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="hwrap">
+    <a class="logo" href="#top" aria-label="桃運通 首頁">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="var(--accent)"/><path d="M7 15.5c2.6-.2 4.4-1.7 6-4.1 1.1-1.7 2.6-3 5.6-3.4-.6 2.6-2 4.4-3.9 5.6 1.6.3 2.6 1.1 3.1 2.4-2.1.4-3.8-.1-5.2-1.1-1.5 1.3-3.4 1.6-5.6.6z" fill="#fff"/></svg>
+      <span>桃運通</span>
+    </a>
+    <nav aria-label="主選單">
+      <a href="#news">最新消息</a><a href="#taoyuan">全桃園景點</a><a href="#gallery">照片圖冊</a><a href="#nature">生物目擊</a><a href="#timemachine">歷史時光機</a><a href="#plan">行程提案</a><a href="#yearly">每年分布</a><a href="#report">回報景點</a>
+    </nav>
+    <a class="hbtn" href="#report">回報私房景點</a>
+  </div>
+</header>
+
+<section class="banner" id="top" aria-roledescription="輪播" aria-label="頭條">
+  <div class="bwrap">
+    <div class="slides" id="slides"></div>
+    <div class="bctl">
+      <button class="bnav" id="bprev" aria-label="上一則">‹</button>
+      <div class="bdots" id="bdots"></div>
+      <button class="bnav" id="bnext" aria-label="下一則">›</button>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="block" id="news">
+    <div class="bhead"><h2>最新消息</h2><p>資料更新與桃園的近期變動</p></div>
+    <div class="newsgrid" id="newsgrid"></div>
+  </section>
+
+  <section class="block" id="taoyuan">
+    <div class="bhead"><h2>全桃園景點</h2><p id="tySub"></p></div>
+    <div class="controls">
+      <div class="group" id="tyMetric"></div>
+      <div class="group" id="tyYear"></div>
+      <label class="tmsel">行政區 <select id="tyDist"></select></label>
+      <input type="search" id="tyQ" placeholder="搜尋景點、地址或公車路線" aria-label="搜尋景點、地址或公車路線">
+    </div>
+    <div class="controls">
+      <div class="group" id="tyTheme"></div>
+      <div class="group" id="tyNeed"><span>附近有</span><label><input type="checkbox" value="bus"> 公車站</label><label><input type="checkbox" value="park"> 停車場</label><label><input type="checkbox" value="wc"> 廁所</label><label><input type="checkbox" value="food"> 餐飲</label></div>
+    </div>
+    <div class="controls">
+      <label class="tmsel">等時圈中心 <select id="isoC"></select></label>
+      <div class="group" id="isoM"></div>
+      <label class="basegray"><input type="checkbox" id="isoOnly"> 只看圈內景點</label>
+    </div>
+    <div class="grid">
+      <div class="leftcol">
+        <div class="card isobar" id="isoBar" role="status"></div>
+        <div class="card mapcard tymap"><div id="tyMap" aria-label="全桃園景點地圖"></div></div>
+        <div class="card tyleg" id="tyLeg"></div>
+        <div class="card stcard">
+          <p class="stsum" id="tySum"></p>
+          <ol class="stlist" id="tyList"></ol>
+          <button class="linkbtn" id="tyMore"></button>
+        </div>
+      </div>
+      <div class="card side tyside" id="tySide"></div>
+    </div>
+  </section>
+
+  <section class="block" id="gallery">
+    <div class="bhead"><h2>照片圖冊</h2><p>全桃園熱門前 10 名的照片，來自 Flickr 與 Wikimedia Commons，只放可公開使用的授權並標註作者。</p></div>
+    <div class="card galcard">
+      <div class="galchips" id="galchips"></div>
+      <div id="galpanel"></div>
+    </div>
+  </section>
+
+  <section class="block" id="nature">
+    <div class="bhead"><h2>生物目擊</h2><p>全桃園景點 1 km 內的鳥類、昆蟲、植物等觀察紀錄。依類別與季節篩選，點物種只看該物種。</p></div>
+    <div class="controls biofilters"><div class="group" id="bioGroups"></div><div class="group" id="bioSeasons"></div></div>
+    <div class="grid">
+      <div class="card mapcard biomap"><div id="bioMap" aria-label="生物目擊點位地圖"></div>
+        <div class="tip" id="bioTip"></div></div>
+      <div class="card side biosid">
+        <section><div class="biosum" id="bioSum"></div></section>
+        <section><h2 id="bioTopTitle">常見物種</h2><ol class="biotop" id="bioTop"></ol></section>
+        <section><h2>選取的紀錄</h2><div class="biopick" id="bioPick"></div></section>
+        <div class="note" id="bioNote"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="timemachine">
+    <div class="bhead"><h2>歷史時光機</h2><p>把中研院的百年歷史地圖與舊航照疊在現今地圖上。用透明度慢慢淡入，或切成左右拉桿比對。</p></div>
+    <div class="controls">
+      <div class="group" id="tmQuick"></div>
+    </div>
+    <div class="controls tmctl">
+      <label class="tmsel">圖層 <select id="tmLayer"></select></label>
+      <div class="group"><label><input type="radio" name="tmMode" value="opacity" checked> 透明度</label><label><input type="radio" name="tmMode" value="swipe"> 左右拉桿</label></div>
+      <label class="tmsel"><span id="tmOpLabel">舊圖不透明度</span> <input type="range" id="tmOpacity" min="0" max="1" step="0.01" value="0.75"></label>
+      <label class="basegray"><input type="checkbox" id="tmWalk"> 顯示走讀路線</label>
+    </div>
+    <div class="grid">
+      <div class="card mapcard tmmap"><div id="tmMap"></div><div id="tmDivider"></div><div class="tmtitle" id="tmTitle"></div></div>
+      <div class="card side tmside"><section id="walkList"></section><section id="walkPhotos"></section>
+        <div class="note">歷史圖資：中央研究院人文社會科學研究中心地理資訊科學研究專題中心（桃園百年歷史地圖、臺灣百年歷史地圖 WMTS）。舊圖的定位精度因原圖而異，近距離比對時可能有數十公尺偏移。</div></div>
+    </div>
+  </section>
+
+  <section class="block" id="plan">
+    <div class="bhead"><h2>行程提案</h2><p>選好條件後自動排行程，再依喜好換景點、調順序、改停留時間。交通時間用實際路網計算。</p></div>
+    <div class="controls">
+      <label class="tmsel">出發地 <select id="planStart"></select></label>
+      <label class="tmsel">出發時間 <input type="time" id="planT0" value="09:00"></label>
+      <label class="tmsel">總時間 <select id="planHours"><option value="3">3 小時</option><option value="4">4 小時</option><option value="6">6 小時</option><option value="8" selected>8 小時</option><option value="10">10 小時</option></select></label>
+      <label class="tmsel">範圍 <select id="planRadius"><option value="3">3 km 內</option><option value="5">5 km 內</option><option value="10" selected>10 km 內</option><option value="20">20 km 內</option><option value="60">全桃園</option></select></label>
+    </div>
+    <div class="controls">
+      <div class="group" id="planMode"></div>
+      <div class="group"><span>主題</span><label><input type="checkbox" class="planTheme" value="歷史" checked> 歷史</label><label><input type="checkbox" class="planTheme" value="生態" checked> 生態</label><label><input type="checkbox" class="planTheme" value="網紅" checked> 網紅</label></div>
+      <label class="basegray"><input type="checkbox" id="planBack" checked> 回到出發地</label>
+      <label class="basegray"><input type="checkbox" id="planLunch" checked> 留午餐時間</label>
+      <button class="hbtn" id="planGo">換一組行程</button>
+    </div>
+    <div class="grid">
+      <div class="card mapcard planmap"><div id="planMap"></div></div>
+      <div class="card side plside"><div id="planList"></div>
+        <form class="pladd" id="planAdd"><input list="planNames" id="planAddQ" placeholder="加入想去的景點" aria-label="加入想去的景點"><datalist id="planNames"></datalist><button class="loadbtn" style="margin:0;font:inherit;font-size:13px;color:var(--ink-1)">加入</button></form></div>
+    </div>
+  </section>
+
+  <section class="block" id="yearly">
+    <div class="bhead"><h2>每年分布</h2><p id="multSub">五張圖用同一套色階，顏色深淺可以直接跨年比較。點一張圖，上方地圖和排行會切換到該年。</p></div>
+    <div class="card years-strip"><div class="mults" id="mults"></div></div>
+  </section>
+
+  <section class="block" id="report">
+    <div class="bhead"><h2>回報私房景點</h2><p>照片熱度找不到的地方，請在地人補上。回報內容之後可人工審核，再加進景點圖層。</p></div>
+    <div class="card formcard">
+      <form id="rform" novalidate>
+        <div class="frow">
+          <label>景點名稱<input name="name" required maxlength="60" placeholder="例如：大園某處看飛機的田埂"></label>
+          <label>類型<select name="kind"><option>看飛機</option><option>老街／歷史</option><option>生態</option><option>美食</option><option>其他</option></select></label>
+        </div>
+        <div class="frow">
+          <label>位置描述<input name="where" maxlength="120" placeholder="路名、地標或經緯度"></label>
+          <label>最近的熱點<select name="near" id="rnear"></select></label>
+        </div>
+        <label>為什麼推薦<textarea name="why" rows="3" maxlength="400" placeholder="適合的時段、怎麼去、要注意什麼"></textarea></label>
+        <div class="factions"><button type="submit" class="hbtn">送出回報</button><span class="fmsg" id="fmsg" role="status"></span></div>
+      </form>
+      <div class="rlist" id="rlist"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="fwrap">
+    <div>
+      <div class="flogo">桃運通</div>
+      <p>整合即時運輸、歷史圖資與生態觀察的桃園觀光 WebGIS（網際網路地理資訊系統期末專題）。</p>
+      <p class="team">組長 吳星怡 · 組員 黃姸儒、邱昱晴、陳美妮</p>
+    </div>
+    <div>
+      <h3>資料來源</h3>
+      <ul>
+        <li><a href="https://www.flickr.com/services/api/" target="_blank" rel="noopener">Flickr API</a>（地理標記照片）、<a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+        <li><a href="https://www.inaturalist.org/" target="_blank" rel="noopener">iNaturalist</a>、<a href="https://tbiadata.tw/" target="_blank" rel="noopener">TBIA</a>（生物紀錄）</li>
+        <li>周邊設施：© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors（ODbL）</li>
+        <li><a href="https://openrouteservice.org/" target="_blank" rel="noopener">openrouteservice</a> by HeiGIT（等時圈）、<a href="https://valhalla.openstreetmap.de/" target="_blank" rel="noopener">Valhalla／FOSSGIS</a>（行程路線）</li>
+        <li><a href="https://tdx.transportdata.tw/" target="_blank" rel="noopener">交通部 TDX</a>、<a href="https://data.tycg.gov.tw/" target="_blank" rel="noopener">桃園市政府資料開放平台</a></li>
+        <li>停車場車位數：各來源標註於「熱點周邊」</li>
+      </ul>
+    </div>
+    <div>
+      <h3>聯繫我們</h3>
+      <ul>
+        <li>課程：網際網路地理資訊系統</li>
+        <li>意見回饋請用上方「回報私房景點」表單</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- 資料檔由 scripts/build_data.py 產生 -->
+<script src="data/city_photos.js"></script>
+<script src="data/ext.js"></script>
+<script src="data/photos.js"></script>
+<script src="data/attractions.js"></script>
+<script src="data/isochrones.js"></script>
+<script>
+(async function(){
+const YEARS=[2022,2023,2024,2025,2026], PHOTO=window.__TAOYUN_PHOTOS, EXT=window.__TAOYUN_EXT, TA=window.__TAOYUN_ATTR;
+const DAY0=Date.UTC(2022,0,1);
+const P=window.__TAOYUN_PTS.map(r=>({lon:r[0]/1e5,lat:r[1]/1e5,o:r[2],y:new Date(DAY0+r[3]*864e5).getUTCFullYear()}));
+const ROW=new Map(TA.rows.map(r=>[r[0],r]));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------- geometry
+const LAT0=24.9, KX=111.32*Math.cos(LAT0*Math.PI/180), KY=110.77; // km per degree
+const distKm=(a,b,c,d)=>Math.hypot((a-c)*KX,(b-d)*KY);
+function inside(ring,x,y){let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];
+  if(((yi>y)!==(yj>y)) && (x<(xj-xi)*(y-yi)/(yj-yi)+xi)) c=!c;}return c;}
+const xs=TA.rows.map(r=>r[3]), ys=TA.rows.map(r=>r[4]), minX=Math.min(...xs)-.02, maxX=Math.max(...xs)+.02, minY=Math.min(...ys)-.02, maxY=Math.max(...ys)+.02;
+const CITY=[[minY+.01,minX+.01],[maxY-.01,maxX-.01]];
+
+// ---------- photographer density (120 m cells, fixed bins so years compare directly)
+const CELL_KM=0.12, GX=Math.ceil((maxX-minX)*KX/CELL_KM), GY=Math.ceil((maxY-minY)*KY/CELL_KM);
+const HEAT_E=[2,5,10,25,50,100,250], HEAT_C=['#cde2fb','#9ec5f4','#6da7ec','#3987e5','#256abf','#184f95','#0d366b'];
+const HEAT_BOUNDS=[[maxY-GY*CELL_KM/KY,minX],[maxY,minX+GX*CELL_KM/KX]];
+const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
+function gaussBlur(a,w,h,s){const r=Math.ceil(s*3),k=[];let sum=0;for(let i=-r;i<=r;i++){const v=Math.exp(-i*i/(2*s*s));k.push(v);sum+=v;}k.forEach((v,i)=>k[i]=v/sum);
+  const t=new Float32Array(w*h),o=new Float32Array(w*h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let acc=0;for(let i=-r;i<=r;i++){const xx=x+i;if(xx>=0&&xx<w)acc+=a[y*w+xx]*k[i+r];}t[y*w+x]=acc;}
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let acc=0;for(let i=-r;i<=r;i++){const yy=y+i;if(yy>=0&&yy<h)acc+=t[yy*w+x]*k[i+r];}o[y*w+x]=acc;}
+  return o;}
+const heatCache=new Map();
+function heat(year){ // canvas of photographers per km²; one person counts once per cell
+  if(heatCache.has(year))return heatCache.get(year);
+  const g=new Float32Array(GX*GY),seen=new Set();
+  for(const p of P){if(year&&p.y!==year)continue;const x=Math.floor((p.lon-minX)*KX/CELL_KM),y=Math.floor((maxY-p.lat)*KY/CELL_KM);if(x<0||y<0||x>=GX||y>=GY)continue;
+    const k=y*GX+x,key=k*10000+p.o;if(!seen.has(key)){seen.add(key);g[k]++;}}
+  const d=gaussBlur(g,GX,GY,2.2),c=document.createElement('canvas');c.width=GX;c.height=GY;const ctx=c.getContext('2d'),img=ctx.createImageData(GX,GY);
+  const rgb=HEAT_C.map(v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)));
+  for(let i=0;i<d.length;i++){const v=d[i]/(CELL_KM*CELL_KM);let b=-1;for(let e=0;e<HEAT_E.length;e++)if(v>=HEAT_E[e])b=e;if(b<0)continue;img.data.set([...rgb[b],b===0?170:b===1?215:240],i*4);}
+  ctx.putImageData(img,0,0);heatCache.set(year,c);return c;}
+
+// ---------- basemaps: NLSC WMTS (GoogleMapsCompatible) + OSM
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function makeBases(){
+  const nlsc=(layer,name)=>L.tileLayer(`https://wmts.nlsc.gov.tw/wmts/${layer}/default/GoogleMapsCompatible/{z}/{y}/{x}`,
+    {maxZoom:19,maxNativeZoom:18,attribution:'© <a href="https://maps.nlsc.gov.tw/" target="_blank">內政部國土測繪中心</a>'});
+  return {'臺灣通用電子地圖':nlsc('EMAP','EMAP'),'正射影像':nlsc('PHOTO2','PHOTO2'),
+    'OpenStreetMap':L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors'})};
+}
+
+// ---------- gallery: reusable photos of the ten most photographed places
+(function(){
+  const chips=document.getElementById('galchips'),box=document.getElementById('galpanel'),st={h:0,i:0};
+  const list=TA.hot.slice(0,10).map(h=>{const seen=new Set(),per=h.ids.map(id=>TA.photos[id]||[]),out=[];
+    for(let k=0;k<6;k++)per.forEach((L,j)=>{const p=L[k];if(p&&!seen.has(p[4])){seen.add(p[4]);out.push([p,ROW.get(h.ids[j])[1]]);}});return out.slice(0,24);});
+  function show(){
+    chips.innerHTML=TA.hot.slice(0,10).map((h,i)=>`<button class="chip" data-i="${i}" aria-pressed="${st.h===i}">${i+1}. ${esc(h.name)} <small>${list[i].length}</small></button>`).join('');
+    chips.querySelectorAll('button').forEach(b=>b.onclick=()=>{st.h=+b.dataset.i;st.i=0;show();});
+    const L_=list[st.h];if(!L_.length){box.innerHTML='<div class="empty">這裡沒有可公開使用的照片。</div>';return;}
+    const [p,place]=L_[st.i];
+    box.innerHTML=`<div class="galwrap"><section tabindex="0" style="border:0;padding:0"><div class="gal"><div class="frame"><img src="${esc(p[0])}" alt="${esc(p[1])}" style="object-fit:contain" loading="lazy"><button class="nav prev" aria-label="上一張">‹</button><button class="nav next" aria-label="下一張">›</button><span class="count">${st.i+1} / ${L_.length}</span></div>
+      <div class="cap"><span><b>${esc(place)}</b>${p[7]!=null?`附近約 ${p[7]} m`:''} · ${esc(p[1])}${p[6]?` · ${p[6]}`:''}<br><span class="credit">© ${esc(p[2]||'作者未標示')} · <span class="lic cc">${esc(p[3])}</span></span></span><a href="${esc(p[4])}" target="_blank" rel="noopener">${p[5]} ↗</a></div></div></section>
+      <div class="thumbs">${L_.map(([q],j)=>`<button data-j="${j}" class="${j===st.i?'on':''}" aria-label="第 ${j+1} 張"><img src="${esc(q[0])}" alt="" loading="lazy"></button>`).join('')}</div></div>`;
+    const go=j=>{st.i=(j+L_.length)%L_.length;show();},sec=box.querySelector('section');
+    box.querySelector('.prev').onclick=()=>go(st.i-1);box.querySelector('.next').onclick=()=>go(st.i+1);
+    box.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>go(+b.dataset.j));
+    sec.onkeydown=e=>{if(e.key==='ArrowLeft'){go(st.i-1);box.querySelector('section').focus({preventScroll:true});}if(e.key==='ArrowRight'){go(st.i+1);box.querySelector('section').focus({preventScroll:true});}};
+  }
+  show();
+})();
+// ----- banner slides
+(function(){
+  const people=new Set(P.map(p=>p.o)).size, H0=TA.hot, yr=YEARS.map(y=>[y,new Set(P.filter(p=>p.y===y).map(p=>p.o)).size]).sort((a,b)=>b[1]-a[1])[0], birds=TA.sp.filter(s=>s[2]===0).length;
+  const S=[
+    {k:'全桃園景點地圖',h:`<b>${TA.rows.length}</b> 個景點、<b>${new Set(TA.rows.map(r=>r[2])).size}</b> 個行政區`,p:'從海岸到拉拉山，查每個景點附近的公車、停車、餐飲、照片和當季動植物。',a:['#taoyuan','找景點']},
+    {k:'大家都去哪裡拍照',h:`<b>${people}</b> 位攝影者、<b>${P.length.toLocaleString()}</b> 張照片`,p:'2022 年以來的 Flickr 公開照片，看出桃園實際最受歡迎的地方。',a:['#taoyuan','看熱度圖']},
+    {k:'熱門第 1 名',h:`${esc(H0[0].name)}：<b>${H0[0].u}</b> 位攝影者`,p:`接著是${H0.slice(1,4).map(x=>esc(x.name)).join('、')}。`,a:['#gallery','看照片']},
+    {k:'行程提案',h:'自動排好一日遊，再改成你要的',p:'選出發地、時間和交通方式，不喜歡的景點可以換掉、調順序或自行加入。',a:['#plan','排行程']},
+    {k:'年度變化',h:`${yr[0]} 年最熱鬧：<b>${yr[1]}</b> 位攝影者`,p:'比較每一年的拍照熱度分布。',a:['#yearly','看每年分布']},
+  ];
+  const box=document.getElementById('slides'),dots=document.getElementById('bdots');let cur=0,timer=null;
+  box.innerHTML=S.map((s,i)=>`<div class="slide${i?'':' on'}" role="group" aria-roledescription="投影片" aria-label="${i+1} / ${S.length}"><div class="kicker">${s.k}</div><h1>${s.h}</h1><p>${s.p}</p><a href="${s.a[0]}">${s.a[1]} →</a></div>`).join('');
+  dots.innerHTML=S.map((_,i)=>`<button aria-label="第 ${i+1} 則"${i?'':' class="on"'}></button>`).join('');
+  const show=i=>{cur=(i+S.length)%S.length;box.querySelectorAll('.slide').forEach((e,j)=>e.classList.toggle('on',j===cur));dots.querySelectorAll('button').forEach((e,j)=>e.classList.toggle('on',j===cur));};
+  dots.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{show(i);restart();});
+  document.getElementById('bprev').onclick=()=>{show(cur-1);restart();};document.getElementById('bnext').onclick=()=>{show(cur+1);restart();};
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function restart(){clearInterval(timer);if(!reduce)timer=setInterval(()=>show(cur+1),6500);}
+  const ban=document.querySelector('.banner');ban.onmouseenter=()=>clearInterval(timer);ban.onmouseleave=restart;ban.addEventListener('focusin',()=>clearInterval(timer));
+  restart();
+})();
+// ----- news
+document.getElementById('newsgrid').innerHTML=[
+  {d:'2026-12-19',t:'功能',h:'地圖、圖冊、生物目擊全面擴大到全桃園',p:`${TA.rows.length} 個景點都能查周邊交通、停車、照片與物種；熱度圖與排行改以全市計算，等時圈可以任一景點為中心。`,u:'#taoyuan',s:'本站'},
+  {d:'2026-12-19',t:'資料',h:'Flickr 照片更新至 12 月 19 日',p:`本站熱度以 ${P.length.toLocaleString()} 張公開照片計算；2026 年資料尚未滿一年。`,u:''},
+  {d:'2026-11-17',t:'功能',h:'歷史時光機上線',p:'可把日治時期地圖與舊航照疊在今天的地圖上比對。',u:'#timemachine',s:'本站'},
+  {d:'2026-09-10',t:'停車',h:'大園停二立體停車場上梁，預計 2027 年 8 月完工',p:'位於機捷 A15 大園站旁，完工後提供 539 席汽車位，可停車轉乘機捷到機場。',u:'https://cna.com.tw/news/aloc/202609100253.aspx',s:'中央社'},
+  {d:'2026-01-20',t:'停車',h:'第一航廈 P1、P2 停車場配合整建逐步停用',p:'機場公司表示 3 月起逐步停用；第二航廈 P3、P4 同步擴增電動車充電格位。',u:'https://udn.com/news/story/7266/9276439',s:'聯合報'},
+  {d:'2025-12-25',t:'機場',h:'第三航廈北登機廊廳正式啟用',p:'由第二航廈 D10 登機門延伸，新增 D11–D18 共 8 個登機門。',u:'https://udn.com/news/story/7241/9175496',s:'聯合報'},
+].map(n=>`<article class="news"><div><time>${n.d}</time><span class="tag">${n.t}</span></div><h3>${n.h}</h3><p>${n.p}</p>${n.u?(n.u.startsWith('#')?`<a href="${n.u}">前往查看 →</a>`:`<a href="${n.u}" target="_blank" rel="noopener">來源：${n.s} ↗</a>`):''}</article>`).join('');
+// ----- report form (in-page only; no backend)
+(function(){
+  const f=document.getElementById('rform'),msg=document.getElementById('fmsg'),list=document.getElementById('rlist');
+  document.getElementById('rnear').innerHTML=TA.hot.slice(0,10).map(h=>`<option>${esc(h.name)}</option>`).join('')+'<option>不在前 10 名附近</option>';
+  let items=[];try{items=JSON.parse(localStorage.getItem('tyt_reports')||'[]');}catch(e){}
+  const render=()=>{list.innerHTML=`<h3>這台裝置上的回報（${items.length}）</h3>`+(items.length?`<ul>${items.slice().reverse().map(r=>`<li><b>${esc(r.name)}</b> · ${esc(r.kind)}<div class="meta">${esc(r.where||'未填位置')} · 近 ${esc(r.near)}</div>${r.why?`<div>${esc(r.why)}</div>`:''}</li>`).join('')}</ul>`:'<div class="empty">還沒有回報。</div>')+'<p class="src">示意功能：目前只存在這個瀏覽器，不會寄出。正式上線時改接 FastAPI 後端與 PostGIS。</p>';};
+  f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
+    if(!d.name.trim()){msg.textContent='請填景點名稱';f.name.focus();return;}
+    items.push({...d,t:Date.now()});try{localStorage.setItem('tyt_reports',JSON.stringify(items));}catch(e){}
+    f.reset();msg.textContent='已加入右側清單（僅存在這台裝置）';render();};
+  render();
+})();
+// ----- nav highlight
+(function(){const links=[...document.querySelectorAll('header.site nav a')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('main section.block').forEach(s=>io.observe(s));})();
+// ---------- biodiversity map (city-wide iNaturalist points, loaded when the section is near)
+new IntersectionObserver((es,io)=>{if(!es.some(e=>e.isIntersecting))return;io.disconnect();
+  if(window.__TAOYUN_BIO){BIO(window.__TAOYUN_BIO);return;}
+  const s=document.createElement('script');s.src='data/bio.js';s.onload=()=>BIO(window.__TAOYUN_BIO);s.onerror=()=>{document.getElementById('bioSum').textContent='生物資料載入失敗，請重新整理頁面。';};document.head.appendChild(s);
+},{rootMargin:'600px'}).observe(document.getElementById('bioMap'));
+document.getElementById('bioSum').textContent='載入中…';
+function BIO(D){
+  const COL_L=['#2a78d6','#eb6834','#1baf7a','#eda100','#e87ba4'], COL_D=['#3987e5','#d95926','#199e70','#c98500','#d55181'], col=g=>(dark()?COL_D:COL_L)[g], $=id=>document.getElementById(id);
+  const SP=D.species, GN=D.groups, SEASON=['全年','春','夏','秋','冬'], ms=m=>m>=3&&m<=5?1:m>=6&&m<=8?2:m>=9&&m<=11?3:4;
+  const R=D.rows.map(r=>({lon:r[0]/1e5,lat:r[1]/1e5,g:r[2],s:ms(r[3]),sp:r[4],id:r[5],date:r[6]}));
+  const st={groups:new Set([0,1,2,3,4]),season:0,species:null,pick:null};let vis=[];
+  const nm=i=>SP[i][0]||SP[i][1], base=r=>st.groups.has(r.g)&&(!st.season||r.s===st.season);
+  const map=L.map('bioMap',{zoomSnap:.5,preferCanvas:true}).fitBounds(CITY);const B=makeBases();B['臺灣通用電子地圖'].addTo(map);L.control.layers(B,null,{collapsed:true}).addTo(map);L.control.scale({imperial:false,position:'bottomright'}).addTo(map);$('bioMap').classList.add('lgray');
+  const rend=L.canvas({padding:.1}),lay=L.featureGroup().addTo(map);let ring=null;
+  lay.bindTooltip(l=>{const p=l.options.p;return `<b>${esc(nm(p.sp))}</b><br>${GN[p.g]} · ${p.date}`;},{direction:'top'}).on('click',e=>{st.pick=e.layer.options.p;pick();});
+  function controls(){
+    $('bioGroups').innerHTML='<span>類別</span>'+GN.map((n,g)=>`<button class="chip gchip" data-g="${g}" aria-pressed="${st.groups.has(g)}"><i style="background:${col(g)}"></i>${n} <small>${R.reduce((c,r)=>c+(r.g===g&&(!st.season||r.s===st.season)),0).toLocaleString()}</small></button>`).join('');
+    $('bioGroups').querySelectorAll('button').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;st.groups.has(g)?st.groups.delete(g):st.groups.add(g);st.species=null;update();});
+    $('bioSeasons').innerHTML='<span>季節</span>'+SEASON.map((s,i)=>`<button class="chip" data-s="${i}" aria-pressed="${st.season===i}">${s}${i?`<small> ${['','3–5 月','6–8 月','9–11 月','12–2 月'][i]}</small>`:''}</button>`).join('');
+    $('bioSeasons').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.season=+b.dataset.s;update();});
+  }
+  function draw(){ // only points in view; at low zoom, one point per 4 px square and group
+    lay.clearLayers();const bb=map.getBounds().pad(.05),seen=new Set();
+    for(const p of vis){if(!bb.contains([p.lat,p.lon]))continue;const q=map.latLngToContainerPoint([p.lat,p.lon]),k=(q.x>>2)+'|'+(q.y>>2)+'|'+p.g;if(seen.has(k))continue;seen.add(k);
+      L.circleMarker([p.lat,p.lon],{renderer:rend,p,radius:4,color:'#fff',weight:.7,fillColor:col(p.g),fillOpacity:.85}).addTo(lay);}
+  }
+  function pick(){const p=st.pick;if(ring)map.removeLayer(ring);ring=null;
+    if(!p){$('bioPick').innerHTML='<div class="empty">點地圖上的點，可看紀錄細節</div>';return;}
+    ring=L.circleMarker([p.lat,p.lon],{radius:10,color:'#1b1b19',weight:2,fill:false,interactive:false}).addTo(map);
+    const a=TA.rows.map(r=>[distKm(r[3],r[4],p.lon,p.lat),r[1]]).sort((x,y)=>x[0]-y[0])[0];
+    $('bioPick').innerHTML=`<div class="row"><b>${esc(nm(p.sp))}</b><span class="tagc" style="background:${col(p.g)}">${GN[p.g]}</span></div>${SP[p.sp][0]?`<div class="meta"><em>${esc(SP[p.sp][1])}</em></div>`:''}<div class="meta">${p.date} · 離「${esc(a[1])}」約 ${Math.round(a[0]*1000)} m</div><a href="https://www.inaturalist.org/observations/${p.id}" target="_blank" rel="noopener">在 iNaturalist 開啟 ↗</a>`;}
+  function update(){
+    controls();const pool=R.filter(base),cnt=new Map();pool.forEach(r=>cnt.set(r.sp,(cnt.get(r.sp)||0)+1));
+    vis=st.species==null?pool:pool.filter(r=>r.sp===st.species);draw();
+    $('bioSum').innerHTML=`<b>${vis.length.toLocaleString()}</b> 筆紀錄 · <b>${st.species==null?cnt.size.toLocaleString():1}</b> 種`+(st.species!=null?` · 只看「${esc(nm(st.species))}」 <button class="linkbtn" id="bioClear">清除</button>`:'');
+    if($('bioClear'))$('bioClear').onclick=()=>{st.species=null;update();};
+    const g=new Map(pool.map(r=>[r.sp,r.g])),top=[...cnt].sort((a,b)=>b[1]-a[1]).slice(0,12),mx=top.length?top[0][1]:1;
+    $('bioTopTitle').textContent=`${st.season?SEASON[st.season]+'季':'全年'}常見物種`;
+    $('bioTop').innerHTML=top.map(([i,k])=>`<li data-sp="${i}" class="${st.species===i?'on':''}"><i style="background:${col(g.get(i))}"></i><span class="nm">${esc(nm(i))}${SP[i][0]?`<em>${esc(SP[i][1])}</em>`:''}</span><span class="bar"><b style="width:${k/mx*100}%;background:${col(g.get(i))}"></b></span><span class="k">${k}</span></li>`).join('')||'<li class="emptyli">沒有符合的紀錄</li>';
+    $('bioTop').querySelectorAll('li[data-sp]').forEach(li=>li.onclick=()=>{const i=+li.dataset.sp;st.species=st.species===i?null:i;update();});
+  }
+  $('bioNote').innerHTML=`iNaturalist 研究等級觀察 ${R.length.toLocaleString()} 筆，2022/1/1 起，${TA.collected} 擷取；座標經模糊化的紀錄未列入。縮小地圖時，重疊的點只畫一個。賞鳥紀錄多半登錄在 TBIA，未畫在這張圖上，但已算進各景點的物種數。目擊點只代表有人記錄過。`;
+  map.on('moveend',draw);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',update);update();pick();
+}
+
+// ===== 2) time machine
+(function(){
+  const map=L.map('tmMap',{zoomSnap:0.5}).setView([24.8845,121.2868],14);window.__tmMap=map;
+  const B=makeBases();B['臺灣通用電子地圖'].addTo(map);L.control.layers(B,null,{collapsed:true}).addTo(map);L.control.scale({imperial:false,position:'bottomright'}).addTo(map);
+  const sel=document.getElementById('tmLayer'),op=document.getElementById('tmOpacity'),modeEls=document.querySelectorAll('input[name=tmMode]'),div=document.getElementById('tmDivider');
+  const groups={};EXT.layers.forEach((l,i)=>{(groups[l.g]=groups[l.g]||[]).push([l,i]);});
+  sel.innerHTML=Object.entries(groups).map(([g,a])=>`<optgroup label="${g}">${a.map(([l,i])=>`<option value="${i}">${l.y?l.y+'｜':''}${esc(l.t.replace(/^\d{4}-/,''))}</option>`).join('')}</optgroup>`).join('');
+  let ov=null,mode='opacity';
+  const QUICK=[['1904 堡圖','JM20K_1904'],['1944 美軍航照','JM25K_1944_aerial'],['1956 機場航照','Taoyuan_aerialphoto_1956'],['1965 機場航照','Taoyuan_aerialphoto_1965'],['1972 機場航照','Taoyuan_aerialphoto_1972'],['1978 機場航照','Taoyuan_aerialphoto_1978']];
+  const qEl=document.getElementById('tmQuick');
+  qEl.innerHTML='<span>快速切換</span>'+QUICK.map(([t,id])=>{let i=EXT.layers.findIndex(l=>l.id===id);if(i<0&&id.includes('1944'))i=EXT.layers.findIndex(l=>/1944-美軍航照/.test(l.t));return i<0?'':`<button class="chip" data-i="${i}">${t}</button>`;}).join('');
+  qEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{sel.value=b.dataset.i;setLayer();});
+  function setLayer(){
+    if(ov)map.removeLayer(ov);const l=EXT.layers[+sel.value];
+    ov=L.tileLayer(l.u,{maxZoom:20,maxNativeZoom:Math.min(l.z,18),opacity:+op.value,attribution:'歷史圖資 © <a href="https://gis.sinica.edu.tw/" target="_blank">中研院人社中心 GIS 專題中心</a>'}).addTo(map);
+    ov.on('load',clip);document.getElementById('tmTitle').textContent=`${l.y||'年代不明'}｜${l.t}`;
+    qEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.i===sel.value)));clip();
+  }
+  function clip(){
+    if(!ov)return;const c=ov.getContainer();if(!c)return;
+    if(mode==='opacity'){c.style.clip='';ov.setOpacity(+op.value);div.style.display='none';return;}
+    ov.setOpacity(1);const nw=map.containerPointToLayerPoint([0,0]),se=map.containerPointToLayerPoint(map.getSize());
+    const x=nw.x+(se.x-nw.x)*(+op.value);c.style.clip=`rect(${nw.y}px, ${x}px, ${se.y}px, ${nw.x}px)`;
+    div.style.display='block';div.style.left=(map.getSize().x*(+op.value))+'px';
+  }
+  sel.onchange=setLayer;op.oninput=clip;map.on('move zoom',clip);
+  modeEls.forEach(r=>r.onchange=()=>{mode=document.querySelector('input[name=tmMode]:checked').value;
+    document.getElementById('tmOpLabel').textContent=mode==='opacity'?'舊圖不透明度':'拉桿位置（左側為舊圖）';clip();});
+  sel.value=EXT.layers.findIndex(l=>l.id==='JM20K_1904');setLayer();
+  // walk route
+  const walk=L.geoJSON(EXT.walk,{style:{color:'#b45309',weight:4,dashArray:'6 6'},
+    pointToLayer:(f,ll)=>L.marker(ll,{icon:L.divIcon({className:'',html:`<div class="lhot small walk">${f.properties.order}</div>`,iconSize:[18,18],iconAnchor:[9,9]})}),
+    onEachFeature:(f,l)=>l.bindTooltip(f.properties.order?`${f.properties.order}. ${esc(f.properties.name)}`:`走讀路線草稿：約 ${(f.properties.walk_m/1000).toFixed(1)} km、步行 ${f.properties.walk_min} 分鐘`)});
+  const wl=EXT.walk.features.find(f=>f.geometry.type==='LineString').properties;
+  document.getElementById('tmWalk').onchange=e=>{if(e.target.checked){walk.addTo(map);map.fitBounds(walk.getBounds(),{padding:[30,30]});}else map.removeLayer(walk);};
+})();
+
+// ===== walk stops: click → fly + photo viewer; old-photo timeline
+(function(){
+  const map=window.__tmMap, stops=EXT.walk.features.filter(f=>f.properties.order);
+  const box=document.getElementById('walkList'), view=document.getElementById('walkPhotos');
+  const st={stop:null,i:0,album:'stop'};
+  const OLD=PHOTO.old;
+  const lic=l=>`<span class="lic ${/^(CC|Public|PDM|OGDL|No known)/i.test(l)?'cc':'arr'}">${esc(l||'授權未標示')}</span>`;
+  function list(){
+    const wl=EXT.walk.features.find(f=>f.geometry.type==='LineString').properties;
+    box.innerHTML=`<h3>走讀路線草稿 <span>約 ${(wl.walk_m/1000).toFixed(1)} km · 步行 ${wl.walk_min} 分鐘</span></h3>
+      <ol class="stops">${stops.map(f=>{const o=f.properties.order,n=(PHOTO.stops[o]||[]).length;
+        return `<li><button data-o="${o}" class="${st.album==='stop'&&st.stop===o?'on':''}"><b>${o}</b> ${esc(f.properties.name)} <small>${n} 張</small></button></li>`;}).join('')}
+        <li><button data-o="old" class="${st.album==='old'?'on':''}"><b>舊</b> 桃園舊街區・老照片 <small>${OLD.length} 張</small></button></li></ol>
+      <p class="src">點一站：地圖飛到該站並顯示照片。站點由景點池的「歷史」點自動串成，第 5 站「福昇商旅」是旅館被誤判，實地走讀前需人工調整。</p>`;
+    box.querySelectorAll('button[data-o]').forEach(b=>b.onclick=()=>{
+      if(b.dataset.o==='old'){st.album='old';st.i=0;}
+      else{st.album='stop';st.stop=+b.dataset.o;st.i=0;const f=stops.find(s=>s.properties.order===st.stop);
+        const cb=document.getElementById('tmWalk');if(!cb.checked){cb.checked=true;cb.onchange({target:cb});}
+        map.flyTo([f.geometry.coordinates[1],f.geometry.coordinates[0]],17,{duration:.8});}
+      list();show();});
+  }
+  function show(){
+    let L,title;
+    if(st.album==='old'){L=OLD;title='桃園舊街區・老照片（依年代）';}
+    else if(st.stop){L=PHOTO.stops[st.stop]||[];title=`${st.stop}. ${stops.find(s=>s.properties.order===st.stop).properties.name}`;}
+    else{view.innerHTML='<div class="empty">點左邊任一站，或「桃園舊街區・老照片」開始瀏覽。</div>';return;}
+    if(!L.length){view.innerHTML=`<div class="empty">${esc(title)}：沒有找到照片</div>`;return;}
+    const i=Math.min(st.i,L.length-1),p=L[i];
+    view.innerHTML=`<div class="wph"><h3>${esc(title)} <span>${i+1} / ${L.length}</span></h3>
+      <div class="gal"><div class="frame small"><img src="${p.u}" alt="${esc(p.t)}" loading="lazy">
+        <button class="nav prev" aria-label="上一張">‹</button><button class="nav next" aria-label="下一張">›</button>
+        ${p.y?`<span class="count">${p.y}${p.y<1990?' · 老照片':''}</span>`:''}</div>
+      <div class="cap"><span><b>${esc(p.t)}</b>${p.d?`<br>${esc(p.d)}`:''}<br><span class="credit">${p.a?esc(p.a)+' · ':''}${lic(p.l)} · ${esc(p.s)}${p.m?` · ${esc(p.m)}`:''}</span></span>
+        ${p.p?`<a href="${p.p}" target="_blank" rel="noopener">原始頁面 ↗</a>`:''}</div></div>
+      ${st.album==='old'?`<div class="yearline">${L.map((q,j)=>`<button class="${j===i?'on':''}" data-j="${j}" title="${esc(q.t)}">${q.y}</button>`).join('')}</div>`:
+        `<div class="thumbs6">${L.map((q,j)=>`<button class="${j===i?'on':''}" data-j="${j}"><img src="${q.u}" alt="" loading="lazy"></button>`).join('')}</div>`}</div>`;
+    const go=j=>{st.i=(j+L.length)%L.length;show();};
+    view.querySelector('.prev').onclick=()=>go(i-1);view.querySelector('.next').onclick=()=>go(i+1);
+    view.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>go(+b.dataset.j));
+  }
+  list();show();
+})();
+
+// ===== routing client: public Valhalla server (OpenStreetMap data, run by FOSSGIS). One request per 1.1 s, results cached.
+const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();let chain=Promise.resolve();
+  return (path,body)=>{const q=JSON.stringify(body),key='vh|'+path+'|'+q;
+    if(mem.has(key))return mem.get(key);
+    let hit=null;try{hit=localStorage.getItem(key);}catch(e){}
+    if(hit){const v=Promise.resolve(JSON.parse(hit));mem.set(key,v);return v;}
+    const job=chain.then(async()=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),20000);
+      try{const r=await fetch(URL_+path+'?json='+encodeURIComponent(q),{signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);
+        const j=await r.json();if(path==='isochrone')try{localStorage.setItem(key,JSON.stringify(j));}catch(e){}return j;}finally{clearTimeout(t);}});
+    chain=job.catch(()=>{}).then(()=>new Promise(r=>setTimeout(r,1100)));
+    mem.set(key,job);job.catch(()=>mem.delete(key));return job;};})();
+
+// ===== all-Taoyuan attractions
+(function(){
+  const T=window.__TAOYUN_ATTR, PT=T.pt, $=id=>document.getElementById(id);
+  const A=T.rows.map(r=>({id:r[0],n:r[1],d:r[2],x:r[3],y:r[4],addr:r[5],tel:r[6],th:r[7].split('、'),u:r[9],heat:r[9],sp:r[10],rail:r[11],railKm:r[12]}));
+  const byId=new Map(A.map(a=>[a.id,a]));
+  const R={bus:500,bike:500,park:800,hotel:1500,food:500,wc:500,shop:500};
+  // points near an attraction, nearest first: [point, metres]; wc rows have no name column
+  const around=(a,k)=>{const o=k==='wc'?0:1,out=[];for(const p of PT[k]){const m=distKm(a.x,a.y,p[o],p[o+1])*1000;if(m<=R[k])out.push([p,Math.round(m)]);}return out.sort((p,q)=>p[1]-q[1]);};
+  A.forEach(a=>{const b=around(a,'bus');a.rs=new Set(b.flatMap(([p])=>p[3].split('、')).map(x=>x.toLowerCase()));a.routes=a.rs.size;a.has={bus:b.length>0,park:around(a,'park').length>0,wc:around(a,'wc').length>0,food:around(a,'food').length>0};});
+  const M={ // metric: label, unit, lower bounds of bins
+    heat:{t:'熱度圖',unit:'位攝影者',e:[1],note:''},
+    u:{t:'拍照人數',unit:'位攝影者',e:[1,5,10,20,40],note:'約 480 m 內的 Flickr 公開照片，2022 年起；相鄰景點會算到同一批人'},
+    sp:{t:'物種數',unit:'種',e:[50,150,300,600,1000],note:'1 km 內被記錄過的物種，常有人觀察的地方會偏多'},
+    routes:{t:'公車路線',unit:'條',e:[1,5,10,20,40],note:'500 m 內停靠的市區公車與公路客運路線'}};
+  const COL=['#9ec5f4','#6da7ec','#3987e5','#1f5cab','#0d366b'], RAD=[5,6,7,8.5,10];
+  const THEMES=['歷史','生態','網紅','其他'], SE=['春','夏','秋','冬'];
+  const mo=new Date().getMonth()+1, nowS=mo>=3&&mo<=5?0:mo>=6&&mo<=8?1:mo>=9&&mo<=11?2:3;
+  const st={m:'heat',yr:0,d:'',q:'',th:new Set(THEMES),need:new Set(),sel:null,limit:40,s:nowS,ph:0};
+  const iso={c:'h0',m:'auto',rings:null,only:false,scope:null}; // scope: null = whole city, 0–2 = ranking inside that ring
+  const bin=v=>{let k=-1;M[st.m].e.forEach((e,i)=>{if(v>=e)k=i;});return k;};
+  const val=a=>a[st.m]==null?'沒有資料':`${a[st.m].toLocaleString()} ${M[st.m].unit}`;
+
+
+  $('tySub').textContent=`${A.length} 個官方景點，${T.collected} 擷取。點圓點看景點周邊資訊，點右側排行切換等時圈中心。`;
+  const map=L.map('tyMap',{zoomSnap:.5,preferCanvas:true}), all=L.latLngBounds(A.map(a=>[a.y,a.x]));
+  map.fitBounds(all,{padding:[14,14]});
+  const B=makeBases();B['臺灣通用電子地圖'].addTo(map);L.control.layers(B,null,{collapsed:true}).addTo(map);L.control.scale({imperial:false,position:'bottomright'}).addTo(map);
+  let heatLay=null;
+  function drawHeat(){if(heatLay){map.removeLayer(heatLay);heatLay=null;}if(st.m!=='heat')return;
+    const src=heat(st.yr),up=document.createElement('canvas');up.width=GX*3;up.height=GY*3;const c=up.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(src,0,0,up.width,up.height);
+    heatLay=L.imageOverlay(up.toDataURL(),HEAT_BOUNDS,{opacity:.75,interactive:false}).addTo(map);}
+  const near=L.layerGroup().addTo(map), dots=L.layerGroup().addTo(map), rend=L.canvas({padding:.3});let ring=null;
+  $('tyMap').classList.add('lgray');
+
+  $('tyDist').innerHTML=`<option value="">全部（${A.length}）</option>`+[...new Set(A.map(a=>a.d))].sort().map(d=>`<option value="${esc(d)}">${esc(d)}（${A.filter(a=>a.d===d).length}）</option>`).join('');
+  const pass=a=>(!st.d||a.d===st.d)&&a.th.some(t=>st.th.has(t))&&[...st.need].every(k=>a.has[k])&&(!iso.only||!iso.rings||inRing(a))&&(!st.q||(a.n+a.addr).toLowerCase().includes(st.q)||a.rs.has(st.q));
+  function chips(){
+    $('tyMetric').innerHTML='<span>顯示</span>'+Object.entries(M).map(([k,m])=>`<button class="chip" data-k="${k}" aria-pressed="${st.m===k}">${m.t}</button>`).join('');
+    $('tyMetric').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.m=b.dataset.k;if(st.m!=='heat')st.yr=0;drawHeat();render();mults();});
+    $('tyYear').style.display=st.m==='heat'?'':'none';
+    $('tyYear').innerHTML='<span>年份</span>'+[0,...YEARS].map(y=>`<button class="chip" data-y="${y}" aria-pressed="${st.yr===y}">${y||'全部'}</button>`).join('');
+    $('tyYear').querySelectorAll('button').forEach(b=>b.onclick=()=>setYear(+b.dataset.y));
+    $('tyTheme').innerHTML='<span>主題</span>'+THEMES.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${st.th.has(t)}">${t} <small>${A.filter(a=>a.th.includes(t)).length}</small></button>`).join('');
+    $('tyTheme').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;st.th.has(t)?st.th.delete(t):st.th.add(t);st.limit=40;render();});
+  }
+  function render(){
+    chips();const m=M[st.m], V=A.filter(pass).sort((a,b)=>(b[st.m]??-1)-(a[st.m]??-1));
+    dots.clearLayers();
+    const hm=st.m==='heat';
+    V.slice().reverse().forEach(a=>{const k=hm?-1:bin(a[st.m]);
+      L.circleMarker([a.y,a.x],{renderer:rend,radius:k<0?(hm?2.8:4):RAD[k],color:k<0?(hm?'#55534e':'#8a877f'):'#fff',weight:1.2,fillColor:k<0?'#fff':COL[k],fillOpacity:.92})
+        .bindTooltip(`<b>${esc(a.n)}</b><br>${esc(a.d)} · ${val(a)}`,{direction:'top'}).on('click',()=>select(a.id,false)).addTo(dots);});
+    if(hm)$('tyLeg').innerHTML=`<b>攝影者密度${st.yr?`（${st.yr}）`:''}</b>`+HEAT_E.map((e,i)=>`<span><i style="width:14px;height:14px;border-radius:3px;background:${HEAT_C[i]}"></i>${HEAT_E[i+1]?`${e}–${HEAT_E[i+1]}`:`${e} 以上`}</span>`).join('')+'<span class="lt3">人／km²，同一人在同一格只算一次。照片取自各景點約 480 m 內與機場開車 15 分鐘範圍，其他地方沒有顏色是沒有抓資料，不代表沒人拍</span>';
+    else $('tyLeg').innerHTML=`<b>${m.t}</b><span><i style="width:8px;height:8px;background:#fff;border-color:#8a877f"></i>未滿 ${m.e[0]}</span>`+m.e.map((e,i)=>`<span><i style="width:${RAD[i]*2}px;height:${RAD[i]*2}px;background:${COL[i]}"></i>${m.e[i+1]?`${e}–${m.e[i+1]-1}`:`${e} 以上`}</span>`).join('')+`<span class="lt3">${m.note}</span>`;
+    $('tySum').innerHTML=`符合 <b>${V.length}</b> 個景點，依${hm?'拍照人數':m.t}排序`;
+    $('tyList').innerHTML=V.slice(0,st.limit).map(a=>`<li data-id="${esc(a.id)}" tabindex="0" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto"><span class="nm">${esc(a.n)}</span><span class="dt">${esc(a.d)} · ${a.th.join('、')}</span><span class="km">${val(a)}</span></li>`).join('')||'<li class="emptyli">沒有符合的景點，試著放寬條件。</li>';
+    $('tyList').querySelectorAll('li[data-id]').forEach(li=>{li.onclick=()=>select(li.dataset.id,true);li.onkeydown=e=>{if(e.key==='Enter')li.onclick();};});
+    $('tyMore').style.display=V.length>st.limit?'inline-block':'none';$('tyMore').textContent=`再顯示 ${Math.min(60,V.length-st.limit)} 個`;
+    if(!st.sel)ranking();
+  }
+  // --- isochrones around any centre (precomputed file first, then live Valhalla)
+  const IM={auto:['開車',[10,15,30]],bicycle:['單車',[10,20,30]],pedestrian:['步行',[10,20,30]]}, IC=['#c2410c','#e07b39','#d9a441'];
+  const isoLay=L.layerGroup().addTo(map);let isoSeq=0;
+  const inPoly=(g,x,y)=>(g.type==='Polygon'?[g.coordinates]:g.coordinates).some(p=>inside(p[0],x,y)&&!p.slice(1).some(r=>inside(r,x,y)));
+  const inRing=a=>inPoly(iso.rings[iso.rings.length-1].g,a.x,a.y);
+  const isoCentre=()=>{if(!iso.c)return null;if(iso.c[0]==='h'){const h=T.hot[+iso.c.slice(1)],a=byId.get(h.id);return {id:a.id,n:h.name,x:a.x,y:a.y};}const a=byId.get(iso.c.slice(1));return {id:a.id,n:a.n,x:a.x,y:a.y};};
+  // precomputed openrouteservice rings: top 10 ship in isochrones.js, the rest load on demand from data/iso/<id>.js
+  const ORS=window.__TAOYUN_ISO||{};
+  const orsRings=async(id,m)=>{if(!(ORS.ids||[]).includes(id))return null;
+    const W=window.__TAOYUN_ISO1=window.__TAOYUN_ISO1||{};let d=(ORS.data||{})[id]||W[id];
+    if(!d){await new Promise(ok=>{const s=document.createElement('script');s.src=`data/iso/${encodeURIComponent(id)}.js`;s.onload=s.onerror=ok;document.head.appendChild(s);});d=W[id];}
+    return d&&d.m[m]||null;};
+  function isoOptions(){
+    const cur=iso.c&&iso.c[0]==='a'?byId.get(iso.c.slice(1)):null;
+    $('isoC').innerHTML='<option value="">不顯示</option><optgroup label="全桃園熱門前 10 名">'+T.hot.map((h,i)=>i<10||iso.c==='h'+i?`<option value="h${i}">${i+1}. ${esc(h.name)}</option>`:'').join('')+'</optgroup>'+(cur?`<optgroup label="選取的景點"><option value="${esc(iso.c)}">${esc(cur.n)}</option></optgroup>`:'');
+    $('isoC').value=iso.c;
+    $('isoM').innerHTML='<span>交通方式</span>'+Object.entries(IM).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${iso.m===k}">${v[0]}</button>`).join('');
+    $('isoM').querySelectorAll('button').forEach(b=>b.onclick=()=>{iso.m=b.dataset.k;loadIso(true);});
+  }
+  async function loadIso(fit){
+    isoOptions();const seq=++isoSeq,c=isoCentre(),bar=$('isoBar');isoLay.clearLayers();iso.rings=null;
+    if(!c){bar.textContent='選一個中心，看多久能到哪些景點。';render();return;}
+    bar.textContent=`正在計算「${c.n}」的${IM[iso.m][0]}等時圈…`;
+    try{
+      const pre=await orsRings(c.id,iso.m);
+      const R=pre||(await VH('isochrone',{locations:[{lat:c.y,lon:c.x}],costing:iso.m,contours:IM[iso.m][1].map(t=>({time:t})),polygons:true,denoise:1,generalize:60})).features.map(f=>({t:f.properties.contour,g:f.geometry}));
+      if(seq!==isoSeq)return;
+      iso.rings=R.slice().sort((a,b)=>a.t-b.t);
+      iso.rings.slice().reverse().forEach((r,k)=>{const i=iso.rings.length-1-k;L.geoJSON(r.g,{interactive:false,style:{color:IC[i],weight:2.4,fillColor:IC[i],fillOpacity:.02}}).addTo(isoLay);});
+      L.marker([c.y,c.x],{icon:L.divIcon({className:'',html:'<div class="lorigin"></div>',iconSize:[12,12]}),title:'等時圈中心：'+c.n}).addTo(isoLay);
+      bar.innerHTML=`<span>從 <b>${esc(c.n)}</b> ${IM[iso.m][0]}出發可到的景點</span>`+iso.rings.map((r,i)=>`<span><i style="border-color:${IC[i]}"></i>${r.t} 分鐘內 <b>${A.filter(a=>inPoly(r.g,a.x,a.y)).length}</b> 個</span>`).join('')+'<span class="lt3">'+(pre?`© openrouteservice.org by HeiGIT（${ORS.date}）`:'Valhalla／FOSSGIS 即時計算')+'，OpenStreetMap 路網；不含塞車與停車時間</span>';
+      if(fit)map.flyToBounds(isoLay.getLayers()[0].getBounds(),{padding:[16,16],duration:.8});
+    }catch(e){if(seq!==isoSeq)return;
+      bar.innerHTML=`<span class="isoerr">等時圈服務暫時連不上，其他功能不受影響。</span><button class="linkbtn" id="isoRetry">再試一次</button>`;$('isoRetry').onclick=()=>loadIso(fit);}
+    render();
+  }
+  const recentre=c=>{iso.c=c;iso.scope=c?iso.scope??2:null;st.sel=null;near.clearLayers();if(ring)map.removeLayer(ring);ring=null;loadIso(true);$('tySide').scrollTop=0;};
+  $('isoC').onchange=e=>recentre(e.target.value);
+  $('isoOnly').onchange=e=>{iso.only=e.target.checked;st.limit=40;render();};
+  // one attraction as a ranking entry (same 480 m rule as the build script); used for walking rings, where merged areas are too coarse
+  const solo=new Map(),asHot=a=>{if(!solo.has(a.id)){const o=new Set(),y=YEARS.map(()=>[new Set(),0]);let n=0;
+    for(const p of P)if(distKm(p.lon,p.lat,a.x,a.y)<=.48){n++;o.add(p.o);const v=y[p.y-YEARS[0]];v[0].add(p.o);v[1]++;}
+    solo.set(a.id,{id:a.id,ids:[a.id],name:a.n,u:o.size,n,y:y.map(v=>[v[0].size,v[1]])});}return solo.get(a.id);};
+  function ranking(){
+    const yi=YEARS.indexOf(st.yr),c=isoCentre(),R_=iso.rings,sc=c&&R_&&iso.scope!=null?iso.scope:null;
+    const ringOf=h=>{const a=byId.get(h.id);return R_.findIndex(r=>inPoly(r.g,a.x,a.y));}; // smallest ring that reaches it, -1 = none
+    const walk=sc!=null&&iso.m==='pedestrian',L_=walk?A.filter(a=>a.id!==c.id&&inPoly(R_[sc].g,a.x,a.y)).map(asHot):T.hot;
+    const H=L_.map((h,i)=>({h,i,u:yi<0?h.u:h.y[yi][0],n:yi<0?h.n:h.y[yi][1],k:sc==null?-1:ringOf(h)})).filter(o=>o.u>0&&(sc==null||(o.k>=0&&o.k<=sc&&(walk||!o.h.ids.includes(c.id))))).sort((a,b)=>b.u-a.u||b.n-a.n).slice(0,10);
+    const yrs=st.yr||'2022–2026',chip=(v,t)=>`<button class="chip" data-v="${v}" aria-pressed="${String(sc)===v}">${t}</button>`;
+    $('tySide').innerHTML=`<h2>${sc==null?'全桃園熱門前 10 名':`從 ${esc(c.n)} ${IM[iso.m][0]} ${R_[sc].t} 分鐘內的熱門地點`} <small>${yrs}</small></h2>
+      ${c&&R_?`<div class="group" id="tyScope" style="margin-bottom:8px">${chip('null','全桃園')}${R_.map((r,i)=>chip(String(i),`${r.t} 分鐘內`)).join('')}</div>`:''}
+      ${H.length?'':'<div class="empty">這個範圍內沒有其他熱門地點，試試更長的時間或別的交通方式。</div>'}<ol class="hot">${H.map(({h,u,n,k},i)=>{const a=byId.get(h.id),o=(h.ids.length>1?h.ids:[]).map(x=>byId.get(x).n),mx=Math.max(1,...h.y.map(v=>v[0]));
+      return `<li data-id="${esc(h.id)}" tabindex="0"><span class="n">${i+1}</span><span><span class="nm">${esc(h.name)}</span><br><span class="meta">${k>=0?`<b style="color:var(--ink-2);border-bottom:2px solid ${IC[k]}">${R_[k].t} 分鐘內</b> · `:''}${esc(a.d)}${o.length?`，含 ${esc(o.slice(0,3).join('、'))}${o.length>3?`等 ${o.length} 處`:''}`:''}</span></span><span class="v">${u} 人<br>${n.toLocaleString()} 張</span>
+        <div class="spark" title="每年攝影者數">${h.y.map((v,q)=>`<div class="${q===yi?'on':''}"><em>${v[0]}</em><i><b style="height:${v[0]?Math.max(2,Math.round(v[0]/mx*18)):0}px"></b></i><span>'${String(YEARS[q]).slice(2)}</span></div>`).join('')}</div></li>`;}).join('')}</ol>
+      <p class="src">${sc==null?'點一個地點，會看到詳情並以它為等時圈中心。':`點一個地點看詳情，中心不會變；排行不含中心本身。${walk?'步行範圍內逐一列出景點，相鄰景點會算到同一批人。':''}`}依 Flickr 不重複攝影者人數，資料到 ${T.collected}。${walk?'':'500 m 內的景點合併，同一人只算一次。'}機場與青埔的照片量超過抓取上限，人數可能略低。想看單一景點，點地圖上的圓點或下方清單。</p>`;
+    $('tySide').querySelectorAll('li[data-id]').forEach((li,i)=>{li.onclick=()=>{if(sc==null){iso.c='h'+H[i].i;iso.scope=2;loadIso(true);select(li.dataset.id,false,true);}else select(li.dataset.id,true);};li.onkeydown=e=>{if(e.key==='Enter')li.onclick();};});
+    if($('tyScope'))$('tyScope').querySelectorAll('button').forEach(b=>b.onclick=()=>{iso.scope=b.dataset.v==='null'?null:+b.dataset.v;ranking();});
+  }
+  // small multiples: same bins for every year
+  function mults(){
+    const box=$('mults');box.innerHTML='';
+    YEARS.forEach(y=>{const S_=P.filter(p=>p.y===y),d=document.createElement('div');d.className='mult'+(st.yr===y?' on':'');
+      d.innerHTML=`<canvas></canvas><div class="cap"><b>${y}${y===2026?'<span style="font-weight:400">（至 12/19）</span>':''}</b><span>${new Set(S_.map(p=>p.o)).size} 人 · ${S_.length.toLocaleString()} 張</span></div>`;
+      d.onclick=()=>{setYear(st.yr===y?0:y);$('taoyuan').scrollIntoView({behavior:'smooth'});};box.appendChild(d);
+      const c=d.firstChild,r=c.getBoundingClientRect(),q=devicePixelRatio||1;c.width=r.width*q;c.height=r.height*q;const m=c.getContext('2d');m.scale(q,q);
+      const s=Math.min(r.width/GX,r.height/GY)*.98,ox=(r.width-GX*s)/2,oy=(r.height-GY*s)/2;
+      m.fillStyle=css('--line');A.forEach(a=>{m.fillRect(ox+(a.x-minX)*KX/CELL_KM*s-1,oy+(maxY-a.y)*KY/CELL_KM*s-1,2,2);});m.imageSmoothingQuality='high';m.drawImage(heat(y),ox,oy,GX*s,GY*s);});
+  }
+  function setYear(y){st.yr=y;st.m='heat';drawHeat();render();mults();}
+  let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(mults,200);});
+  function select(id,fly,keep){
+    st.sel=id;st.ph=0;const a=byId.get(id);near.clearLayers();if(ring)map.removeLayer(ring);
+    ring=L.circleMarker([a.y,a.x],{radius:14,color:'#c2410c',weight:3,fill:false,interactive:false}).addTo(map);
+    const ic=(c,t)=>L.divIcon({className:'',html:`<div class="lty" style="background:${c}">${t}</div>`,iconSize:[15,15],iconAnchor:[7,7]});
+    [['bus','#0f766e','公'],['bike','#a16207','Y'],['park','#6d28d9','P'],['wc','#55534e','廁']].forEach(([k,c,t])=>{const o=k==='wc'?0:1;
+      around(a,k).slice(0,15).forEach(([p,m])=>L.marker([p[o+1],p[o]],{icon:ic(c,t)}).bindTooltip(`${k==='wc'?'廁所':esc(p[0])} · ${m} m`).addTo(near));});
+    if(!keep&&(fly||map.getZoom()<14))map.flyTo([a.y,a.x],Math.max(map.getZoom(),15),{duration:.8});
+    detail();$('tySide').scrollTop=0;
+    if(fly||innerWidth<=960)(innerWidth<=960&&!fly?$('tySide'):$('taoyuan')).scrollIntoView({behavior:'smooth'});
+  }
+  const li=(n,m,x)=>`<li><span>${n}</span><span class="r">${x?x+' · ':''}${m} m</span></li>`;
+  const block=(t,c,body,none)=>`<h3>${t} <small>${c}</small></h3>${body?`<ul class="hl">${body}</ul>`:`<div class="empty" style="margin-top:2px">${none}</div>`}`;
+  function detail(){
+    const a=byId.get(st.sel), N={};Object.keys(R).forEach(k=>N[k]=around(a,k));
+    const P=T.photos[a.id]||[], ig=T.ig[a.id]||[], sp=((T.bio[a.id]||[])[st.s]||[]), f=P[st.ph];
+    const cut=(s,n)=>{const r=s.split('、');return r.slice(0,n).join('、')+(r.length>n?` 等 ${r.length} 線`:'');};
+    const g=`https://www.google.com/maps/search/?api=1&query=${a.y},${a.x}`;
+    $('tySide').innerHTML=`<button class="linkbtn" id="tyBack">← 回熱門排行</button>
+      <div class="tyhead" style="margin-top:8px"><h2>${esc(a.n)}</h2><div class="meta">${a.th.map(t=>`<span class="tag" style="background:var(--chip);border-radius:999px;padding:1px 8px;font-size:11px">${t}</span>`).join(' ')} ${esc(a.addr)}${a.tel?`<br>電話 ${esc(a.tel)}`:''}</div></div>
+      <div class="tyact"><button class="loadbtn" id="tyPlan">從這裡排行程</button><button class="loadbtn" id="tyIso">以此為等時圈中心</button><button class="loadbtn" id="tyOld">看這裡的老地圖</button><a class="loadbtn" href="${g}" target="_blank" rel="noopener">Google 地圖 ↗</a></div>
+      <div class="tystats"><div><b>${a.u??'—'}</b>位攝影者</div><div><b>${a.sp?.toLocaleString()??'—'}</b>種生物</div><div><b>${a.routes}</b>條公車路線</div></div>
+      ${f?`<div class="gal"><div class="frame small"><img src="${esc(f[0])}" alt="${esc(f[1])}" loading="lazy">${P.length>1?'<button class="nav prev" aria-label="上一張">‹</button><button class="nav next" aria-label="下一張">›</button>':''}<span class="count">${st.ph+1} / ${P.length}</span></div>
+        <div class="cap"><span>${esc(f[1])}${f[6]?` · ${f[6]}`:''}${f[7]!=null?`<br>拍攝於景點附近約 ${f[7]} m`:''}<br><span class="credit">© ${esc(f[2]||'作者未標示')} · <span class="lic cc">${esc(f[3])}</span></span></span><a href="${esc(f[4])}" target="_blank" rel="noopener">${f[5]} ↗</a></div></div>`:'<div class="empty">沒有找到可公開使用的照片。</div>'}
+      ${block('公車站',`500 m 內 ${N.bus.length} 站`,N.bus.slice(0,5).map(([p,m])=>li(`${esc(p[0])}<br><small class="lt3">${esc(cut(p[3],6))}${p[4]?'（含公路客運）':''}${p[5]?`<br>當時到站：${esc(p[5].replace(/；/g,'、'))}`:''}</small>`,m)).join(''),'500 m 內沒有公車站，建議開車或騎車前往。')}
+      ${block('YouBike',`500 m 內 ${N.bike.length} 站`,N.bike.slice(0,3).map(([p,m])=>li(`${esc(p[0])}<br><small class="lt3">${p[4]!=null?`當時可借 ${p[4]}、可還 ${p[5]}`:''}${p[3]!=null?`（共 ${p[3]} 格）`:''}</small>`,m)).join(''),'500 m 內沒有 YouBike 站。')}
+      ${a.rail?`<p class="src">最近的軌道車站：${esc(a.rail)}，直線 ${a.railKm} km</p>`:''}
+      ${block('停車場',`800 m 內 ${N.park.length} 處`,N.park.slice(0,5).map(([p,m])=>li(`${esc(p[0])}${p[4]?`<br><small class="lt3">${esc(p[4])}</small>`:''}`,m,p[3]?`${p[6]!=null?`剩 ${p[6]}／`:''}${p[3].toLocaleString()} 格`:'')).join(''),'800 m 內沒有登錄的停車場。')}
+      ${a.id==='1379'?block('機場航廈停車場','總車位',[['P4（第二航廈，地下＋地面）','2,797 格'],['P1（第一航廈東側）','912 格，2026/3 起逐步停用'],['P2（第一航廈西側）','794 格，2026/3 起逐步停用']].map(x=>`<li><span>${x[0]}</span><span class="r">${x[1]}</span></li>`).join('')):''}
+      ${block('餐飲',`500 m 內 ${N.food.length} 家`,N.food.slice(0,5).map(([p,m])=>li(esc(p[0]),m,p[3]?'咖啡':'')).join(''),'500 m 內沒有登錄的餐廳，建議先用餐或自備。')}
+      <p class="src">500 m 內：廁所 ${N.wc.length} 處${N.wc[0]?`（最近 ${N.wc[0][1]} m）`:''}、超商 ${N.shop.length} 家${N.shop[0]?`（最近 ${N.shop[0][1]} m）`:''}</p>
+      ${block('旅宿',`1.5 km 內 ${N.hotel.length} 家`,N.hotel.slice(0,3).map(([p,m])=>li(`${esc(p[0])}${p[3]?`<br><small class="lt3">${esc(p[3])}</small>`:''}`,m)).join(''),'1.5 km 內沒有登記的旅宿。')}
+      <h3>這一季可能遇見 <small>1 km 內的紀錄</small></h3>
+      <div class="group" id="tySeason">${SE.map((s,i)=>`<button class="chip" data-s="${i}" aria-pressed="${st.s===i}">${s}</button>`).join('')}</div>
+      ${sp.length?`<div class="tysp">${sp.map(([i,n])=>`<span title="${esc(T.sp[i][1])}，${T.groups[T.sp[i][2]]}">${esc(T.sp[i][0])}<small>${n} 筆</small></span>`).join('')}</div>`:'<div class="empty">這一季沒有紀錄。</div>'}
+      ${ig.length?block('IG 上的介紹',`${ig.length} 則`,ig.map(p=>`<li><span><a href="${esc(p[0])}" target="_blank" rel="noopener" style="color:inherit">${p[1]} 的貼文 ↗</a>${p[3]>1?`<br><small class="lt3">同篇介紹 ${p[3]} 個景點</small>`:''}</span><span class="r">${p[2]!=null?p[2].toLocaleString()+' 讚':'未公開讚數'}</span></li>`).join('')):''}
+      <p class="src">距離都是直線距離，以景點資料的單一座標計算；步道、公路等長條形景點只代表那一點附近。「當時」與剩餘車位是 ${T.snap} 的快照，不是現在的狀況。停車場、餐飲、廁所部分來自 OpenStreetMap，可能有缺漏。</p>`;
+    $('tyBack').onclick=()=>{st.sel=null;near.clearLayers();if(ring)map.removeLayer(ring);ring=null;if(iso.scope==null)map.flyToBounds(all,{padding:[14,14],duration:.8});ranking();$('tySide').scrollTop=0;};
+    $('tyPlan').onclick=()=>window.__planFrom(a.id);
+    $('tyIso').onclick=()=>recentre('a'+a.id);
+    $('tyOld').onclick=()=>{const b=[...document.querySelectorAll('#tmQuick button')].find(b=>/1904/.test(b.textContent));if(b)b.click();window.__tmMap.setView([a.y,a.x],15);$('timemachine').scrollIntoView({behavior:'smooth'});};
+    const keep=fn=>{const y=$('tySide').scrollTop;fn();detail();$('tySide').scrollTop=y;};
+    $('tySeason').querySelectorAll('button').forEach(b=>b.onclick=()=>keep(()=>st.s=+b.dataset.s));
+    const pv=$('tySide').querySelector('.prev'),nx=$('tySide').querySelector('.next');
+    if(pv){pv.onclick=()=>keep(()=>st.ph=(st.ph+P.length-1)%P.length);nx.onclick=()=>keep(()=>st.ph=(st.ph+1)%P.length);}
+  }
+  $('tyDist').onchange=e=>{st.d=e.target.value;st.limit=40;render();const V=A.filter(a=>!st.d||a.d===st.d);map.flyToBounds(L.latLngBounds(V.map(a=>[a.y,a.x])),{padding:[20,20],duration:.8});};
+  $('tyQ').oninput=e=>{st.q=e.target.value.trim().toLowerCase();st.limit=40;render();};
+  $('tyNeed').querySelectorAll('input').forEach(c=>c.onchange=()=>{c.checked?st.need.add(c.value):st.need.delete(c.value);st.limit=40;render();});
+  $('tyMore').onclick=()=>{st.limit+=60;render();};
+  isoOptions();drawHeat();render();mults();$('isoBar').textContent='捲動到這裡時會自動載入等時圈…';
+  new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting)){io.disconnect();loadIso(false);}},{rootMargin:'200px'}).observe($('tyMap'));
+  window.__TY={A,byId,around};
+})();
+
+// ===== itinerary planner
+(function(){
+  const T=window.__TAOYUN_ATTR,{A,byId,around}=window.__TY,$=id=>document.getElementById(id);
+  const map=L.map('planMap',{zoomSnap:.5}).fitBounds(CITY);const B=makeBases();B['臺灣通用電子地圖'].addTo(map);L.control.scale({imperial:false,position:'bottomright'}).addTo(map);
+  const layer=L.layerGroup().addTo(map), STAY=new Map(T.rows.map(r=>[r[0],r[8]]));
+  // v: km/h on the road, buf: minutes per leg for parking / waiting, g: Google Maps travel mode
+  const MODES={auto:{t:'開車',v:32,buf:8,g:'driving'},motor_scooter:{t:'機車',v:28,buf:4,g:'driving'},bicycle:{t:'單車',v:13,buf:3,g:'bicycling'},transit:{t:'公車',v:16,buf:15,g:'transit'}};
+  const S={start:'h0',mode:'auto',stops:[],ban:new Set(),real:null,seq:0,note:''};
+  const byD={};A.forEach(a=>(byD[a.d]=byD[a.d]||[]).push(a));
+  $('planStart').innerHTML='<optgroup label="全桃園熱門前 10 名">'+T.hot.slice(0,10).map((h,i)=>`<option value="h${i}">${i+1}. ${esc(h.name)}</option>`).join('')+'</optgroup>'+Object.keys(byD).sort().map(d=>`<optgroup label="${esc(d)}">${byD[d].map(a=>`<option value="a${esc(a.id)}">${esc(a.n)}</option>`).join('')}</optgroup>`).join('');
+  $('planNames').innerHTML=A.map(a=>`<option value="${esc(a.n)}">${esc(a.d)}</option>`).join('');
+  const origin=()=>{if(S.start[0]==='h'){const h=T.hot[+S.start.slice(1)],a=byId.get(h.id);return {...a,n:h.name,ids:h.ids};}const a=byId.get(S.start.slice(1));return {...a,ids:[a.id]};};
+  const opt=()=>({themes:[...document.querySelectorAll('.planTheme:checked')].map(c=>c.value),budget:+$('planHours').value*60,radius:+$('planRadius').value,back:$('planBack').checked,lunch:$('planLunch').checked,
+    t0:(v=>{const [h,m]=(v||'09:00').split(':').map(Number);return h*60+m;})($('planT0').value)});
+  const hm=m=>{m=Math.round(m);return `${String(Math.floor(m/60)%24).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;};
+  const dur=m=>{m=Math.round(m);return m<60?`${m} 分`:`${Math.floor(m/60)} 小時${m%60?` ${m%60} 分`:''}`;};
+  function est(a,b){const km=distKm(a.x,a.y,b.x,b.y)*1.3,M=MODES[S.mode];return km<=1?{km,min:km/4.5*60,walk:true}:{km,min:km/M.v*60+M.buf,walk:false};}
+  const lunchMin=o=>o.lunch&&o.t0<=12*60&&o.t0+o.budget>=13*60?60:0;
+  const nodes=(o,list=S.stops)=>{const s=origin();return [s,...list.map(x=>byId.get(x.id)),...(o.back&&list.length?[s]:[])];};
+  function total(o,list){const n=nodes(o,list);let t=lunchMin(o);for(let i=1;i<n.length;i++)t+=est(n[i-1],n[i]).min;return t+list.reduce((s,x)=>s+x.stay,0);}
+  const fam=n=>n.includes('﹣')?n.split('﹣')[0]:null; // branches of one museum count as one place
+  // pick one place and the cheapest position for it; rnd=0 gives the best choice, higher values vary the result
+  function choose(o,list,rnd,skip,fixedPos){
+    const s=origin(),n=nodes(o,list),used=new Set(list.map(x=>x.id)),base=total(o,list),fams=new Set(list.map(x=>fam(byId.get(x.id).n)).filter(Boolean)),cand=[];
+    for(const a of A){
+      if(used.has(a.id)||skip.has(a.id)||S.ban.has(a.id)||a.id===s.id||!a.th.some(t=>o.themes.includes(t)))continue;
+      if(distKm(a.x,a.y,s.x,s.y)>o.radius||fams.has(fam(a.n))||(S.mode==='transit'&&!a.routes))continue;
+      if(n.some(b=>distKm(a.x,a.y,b.x,b.y)<.15))continue;
+      const stay=STAY.get(a.id);let best=1e9,pos=0;const last=o.back&&list.length?n.length-1:n.length;
+      for(let i=fixedPos!=null?fixedPos+1:1;i<=(fixedPos!=null?fixedPos+1:last);i++){const p=n[i-1],q=n[i];
+        const d=est(p,a).min+(q?est(a,q).min-est(p,q).min:(o.back?est(a,s).min:0));if(d<best){best=d;pos=i-1;}}
+      if(base+best+stay>o.budget)continue;
+      const same=list.filter(x=>byId.get(x.id).th.some(t=>a.th.includes(t)&&o.themes.includes(t))).length/(list.length||1);
+      cand.push({a,pos,stay,s:.5*a.th.filter(t=>o.themes.includes(t)).length+1.1*Math.log1p(a.u||0)/Math.log(60)-best/28-.8*same});
+    }
+    if(!cand.length)return null;cand.sort((x,y)=>y.s-x.s);if(!rnd)return cand[0];
+    const top=cand.slice(0,14),w=top.map(c=>Math.exp((c.s-top[0].s)/rnd));let r=Math.random()*w.reduce((p,q)=>p+q,0);
+    for(let i=0;i<top.length;i++){r-=w[i];if(r<=0)return top[i];}return top[0];
+  }
+  function generate(rnd){
+    const o=opt();S.stops=S.stops.filter(x=>x.lock);S.note='';document.querySelector('.plside').scrollTop=0;
+    if(o.themes.length)while(S.stops.length<9){const c=choose(o,S.stops,rnd,new Set());if(!c)break;S.stops.splice(c.pos,0,{id:c.a.id,stay:c.stay,lock:false});}
+    tidy(o);changed(true);
+  }
+  function tidy(o){ // 2-opt on the visiting order
+    let best=total(o,S.stops),go=true;while(go){go=false;
+      for(let i=0;i<S.stops.length-1;i++)for(let j=i+1;j<S.stops.length;j++){const l=[...S.stops.slice(0,i),...S.stops.slice(i,j+1).reverse(),...S.stops.slice(j+1)],t=total(o,l);if(t<best-.5){best=t;S.stops=l;go=true;}}}
+  }
+  function decode(str){let i=0,la=0,lo=0;const out=[],rd=()=>{let b,s=0,r=0;do{b=str.charCodeAt(i++)-63;r|=(b&31)<<s;s+=5;}while(b>=32);return r&1?~(r>>1):r>>1;};while(i<str.length){la+=rd();lo+=rd();out.push([la/1e6,lo/1e6]);}return out;}
+  let timer=null;
+  function changed(fit){
+    S.real=null;const seq=++S.seq;render(fit);clearTimeout(timer);
+    if(S.mode==='transit'||!S.stops.length)return;
+    timer=setTimeout(async()=>{const n=nodes(opt());
+      try{const j=await VH('route',{locations:n.map(p=>({lat:p.y,lon:p.x})),costing:S.mode,directions_type:'none'});
+        if(seq!==S.seq)return;S.real=j.trip.legs.map(l=>({min:l.summary.time/60,km:l.summary.length,line:decode(l.shape)}));
+      }catch(e){if(seq!==S.seq)return;S.real='fail';}
+      render(false);},500);
+  }
+  function schedule(){
+    const o=opt(),n=nodes(o),M=MODES[S.mode],legs=[];
+    for(let i=1;i<n.length;i++){const e=est(n[i-1],n[i]),r=Array.isArray(S.real)?S.real[i-1]:null;legs.push(e.walk||!r?{...e,a:n[i-1],b:n[i]}:{km:r.km,min:r.min+M.buf,walk:false,line:r.line,a:n[i-1],b:n[i]});}
+    let t=o.t0,ate=!lunchMin(o);const rows=[];
+    const eat=(at,force)=>{if(!ate&&(t>=11.5*60||force)&&t<14.5*60){ate=true;rows.push({k:'lunch',t,at});t+=60;}};
+    S.stops.forEach((x,i)=>{const L_=legs[i];rows.push({k:'leg',L:L_});t+=L_.min;const a=byId.get(x.id);
+      if(t>=12.5*60)eat(a);
+      rows.push({k:'stop',t,x,i,a});t+=x.stay;eat(a);});
+    if(o.back&&S.stops.length){const L_=legs[legs.length-1];rows.push({k:'leg',L:L_});t+=L_.min;}
+    return {o,n,legs,rows,end:t,used:t-o.t0};
+  }
+  const ll=p=>`${p.y},${p.x}`;
+  function render(fit){
+    const c=schedule(),M=MODES[S.mode],s=origin(),el=$('planList'),{o}=c;
+    $('planMode').innerHTML='<span>交通方式</span>'+Object.entries(MODES).map(([k,m])=>`<button class="chip" data-k="${k}" aria-pressed="${S.mode===k}">${m.t}</button>`).join('');
+    $('planMode').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.k;generate(0);});
+    layer.clearLayers();
+    const pin=(a,t,cls)=>L.marker([a.y,a.x],{icon:L.divIcon({className:'',html:`<div class="lhot ${cls}">${t}</div>`,iconSize:[22,22],iconAnchor:[11,11]})}).bindTooltip(esc(a.n)).addTo(layer);
+    c.legs.forEach(l=>L.polyline(l.line||[[l.a.y,l.a.x],[l.b.y,l.b.x]],{color:l.walk?'#0f766e':'#256abf',weight:l.line?4:3,opacity:.85,dashArray:l.line?null:'4 7'}).addTo(layer));
+    pin(s,'起','');S.stops.forEach((x,i)=>pin(byId.get(x.id),i+1,'plan'));
+    if(fit)map.fitBounds(L.latLngBounds(c.n.map(p=>[p.y,p.x])).pad(.08),{maxZoom:16,animate:false});
+    if(!S.stops.length){el.innerHTML=`<h2>行程</h2><div class="empty">${o.themes.length?'這個範圍和時間內排不出景點，試著放大範圍、延長時間，或在下方自行加入。':'至少勾一個主題，或在下方自行加入景點。'}</div>`;return;}
+    const over=c.used-o.budget, src=S.mode==='transit'?'公車時間是粗估，搭乘前請點各段的「查班次」':S.real==='fail'?'連不到路線服務，目前是用直線距離估算':S.real?'路線時間依實際路網計算，另加停車緩衝；不含塞車':'正在計算實際路線時間…';
+    const mid=S.stops.map(x=>ll(byId.get(x.id))),dest=o.back?ll(s):mid[mid.length-1],way=o.back?mid:mid.slice(0,-1);
+    const stayOpt=v=>[...new Set([20,30,45,60,90,120,180,v])].sort((a,b)=>a-b).map(m=>`<option value="${m}"${m===v?' selected':''}>${dur(m)}</option>`).join('');
+    el.innerHTML=`<h2>行程 <small>${S.stops.length} 個景點</small></h2>
+      <p class="plsum"><b>${hm(o.t0)}–${hm(c.end)}</b>，共 ${dur(c.used)}；交通 ${dur(c.legs.reduce((p,l)=>p+l.min,0))}、${c.legs.reduce((p,l)=>p+l.km,0).toFixed(1)} km<br>${src}${over>5?`<br><span class="isoerr">比設定的時間多 ${dur(over)}，可移除景點或縮短停留</span>`:''}${S.note?`<br>${esc(S.note)}`:''}</p>
+      <ul class="plst"><li><div class="ttl"><b>${hm(o.t0)}</b><span>從 ${esc(s.n)} 出發</span></div></li>${c.rows.map(r=>r.k==='leg'?`<li class="leg">${r.L.walk?'步行':M.t}約 ${dur(Math.max(1,r.L.min))} · ${r.L.km.toFixed(1)} km · <a href="https://www.google.com/maps/dir/?api=1&origin=${ll(r.L.a)}&destination=${ll(r.L.b)}&travelmode=${r.L.walk?'walking':M.g}" target="_blank" rel="noopener">${S.mode==='transit'&&!r.L.walk?'查班次':'導航'} ↗</a></li>`:
+        r.k==='lunch'?`<li><div class="ttl"><b>${hm(r.t)}</b><span>午餐 <small class="lt3">1 小時</small></span></div><div class="lt3" style="font-size:12px">${(f=>f.length?`${esc(r.at.n)}附近：${f.map(([p,m])=>`${esc(p[0])}（${m} m）`).join('、')}`:`${esc(r.at.n)} 500 m 內沒有登錄的餐廳，建議先準備`)(around(r.at,'food').filter(([p])=>!p[3]).slice(0,3))}</div></li>`:
+        `<li data-i="${r.i}"><div class="ttl"><b>${hm(r.t)}</b><span>${r.i+1}. ${esc(r.a.n)}</span></div><div class="lt3" style="font-size:12px">${esc(r.a.d)} · ${r.a.th.join('、')}${r.a.u?` · ${r.a.u} 位攝影者`:''}</div>
+          <div class="tools"><select data-a="stay" aria-label="停留時間">${stayOpt(r.x.stay)}</select><button data-a="lock" aria-pressed="${r.x.lock}" title="換一組行程時保留這個景點">${r.x.lock?'已保留':'保留'}</button><button data-a="swap">換一個</button><button data-a="up" aria-label="往前移"${r.i?'':' disabled'}>↑</button><button data-a="down" aria-label="往後移"${r.i<S.stops.length-1?'':' disabled'}>↓</button><button data-a="del">移除</button></div></li>`).join('')}
+        <li><div class="ttl"><b>${hm(c.end)}</b><span>${o.back?`回到 ${esc(s.n)}`:'行程結束'}</span></div></li></ul>
+      ${S.mode!=='transit'&&way.length<=9?`<a class="loadbtn" style="text-decoration:none;color:inherit" href="https://www.google.com/maps/dir/?api=1&origin=${ll(s)}&destination=${dest}&waypoints=${way.join('%7C')}&travelmode=${M.g}" target="_blank" rel="noopener">整條路線開啟 Google 地圖 ↗</a>`:''}
+      <p class="src lt3" style="font-size:11px">沒有各景點的營業時間與公休日資料，出發前請先確認。停留時間是依主題給的預設值。</p>`;
+    el.querySelectorAll('li[data-i]').forEach(li=>{const i=+li.dataset.i;li.querySelectorAll('[data-a]').forEach(b=>{const k=b.dataset.a;
+      if(k==='stay')b.onchange=()=>{S.stops[i].stay=+b.value;render(false);};
+      else b.onclick=()=>act(k,i);});});
+  }
+  function act(k,i){const L_=S.stops,x=L_[i];S.note='';
+    if(k==='lock'){x.lock=!x.lock;render(false);return;}
+    if(k==='del'){S.ban.add(x.id);L_.splice(i,1);}
+    if(k==='up')[L_[i-1],L_[i]]=[L_[i],L_[i-1]];
+    if(k==='down')[L_[i+1],L_[i]]=[L_[i],L_[i+1]];
+    if(k==='swap'){const rest=L_.filter((_,j)=>j!==i),c=choose(opt(),rest,.35,new Set([x.id]),i);
+      if(!c){S.note='沒有其他符合條件的景點可換，試著放大範圍。';render(false);return;}
+      S.ban.add(x.id);L_[i]={id:c.a.id,stay:c.stay,lock:false};}
+    changed(false);
+  }
+  $('planGo').onclick=()=>generate(.45);
+  $('planStart').onchange=e=>{S.start=e.target.value;S.stops=[];S.ban.clear();generate(0);};
+  ['planT0','planLunch','planBack'].forEach(i=>$(i).onchange=()=>changed(false));
+  ['planHours','planRadius'].forEach(i=>$(i).onchange=()=>generate(0));
+  document.querySelectorAll('.planTheme').forEach(c=>c.onchange=()=>generate(0));
+  $('planAdd').onsubmit=e=>{e.preventDefault();const q=$('planAddQ').value.trim(),a=A.find(a=>a.n===q)||(q&&A.find(a=>a.n.includes(q)));
+    if(!a){S.note=`找不到「${q}」`;render(false);return;}
+    if(S.stops.some(x=>x.id===a.id)){S.note=`「${a.n}」已經在行程裡`;render(false);return;}
+    $('planAddQ').value='';S.ban.delete(a.id);const o=opt();let best=null;
+    for(let i=0;i<=S.stops.length;i++){const l=[...S.stops.slice(0,i),{id:a.id,stay:STAY.get(a.id),lock:true},...S.stops.slice(i)],t=total(o,l);if(!best||t<best.t)best={t,l};}
+    S.stops=best.l;S.note=`已加入「${a.n}」並設為保留`;changed(true);};
+  window.__planFrom=id=>{S.start='a'+id;$('planStart').value=S.start;S.stops=[];S.ban.clear();generate(0);$('plan').scrollIntoView({behavior:'smooth'});};
+  // first plan is drawn at once with estimates; the routing service is only called when the section is near
+  {const o=opt();while(S.stops.length<9){const c=choose(o,S.stops,0,new Set());if(!c)break;S.stops.splice(c.pos,0,{id:c.a.id,stay:c.stay,lock:false});}tidy(o);render(true);}
+  new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting)){io.disconnect();map.invalidateSize();changed(true);}},{rootMargin:'200px'}).observe($('planMap'));
+})();
+
+})();
+</script>
+</body>
+</html>
