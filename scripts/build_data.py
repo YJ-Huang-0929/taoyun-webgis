@@ -11,6 +11,7 @@
     docs/data/ext.js       即時交通快照、歷史圖層清單、景點池、走讀路線
     docs/data/photos.js    照片圖冊（Flickr）、走讀各站照片、舊街區老照片
     docs/data/stations.js  等時圈內的 YouBike／公車／機捷站
+    docs/data/attractions.js  全桃園景點（見 build_attractions.py）
 """
 from __future__ import annotations
 
@@ -22,6 +23,8 @@ from pathlib import Path
 
 import pandas as pd
 from shapely.geometry import Point, shape
+
+from build_attractions import build_attractions
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
@@ -238,4 +241,5 @@ if __name__ == "__main__":
     build_ext()
     build_photos()
     build_stations()
+    build_attractions()
     print("完成")

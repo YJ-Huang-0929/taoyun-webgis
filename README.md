@@ -1,6 +1,6 @@
 # 桃運通｜整合即時運輸、歷史圖資與生態觀察的桃園觀光 WebGIS
 
-網際網路地理資訊系統期末專題。以桃園國際機場為原點，用等時圈界定範圍，整合 Flickr 拍照熱度、即時交通、百年歷史地圖、生物目擊與景點資料，做成一個可在瀏覽器操作的 Leaflet 網站。
+網際網路地理資訊系統期末專題。涵蓋桃園 13 個行政區、341 個官方景點；機場周邊另以等時圈做細部分析。整合 Flickr 拍照熱度、即時交通、百年歷史地圖、生物目擊與景點資料，做成一個可在瀏覽器操作的 Leaflet 網站。
 
 - 組長：吳星怡
 - 組員：黃姸儒、邱昱晴、陳美妮
@@ -16,9 +16,10 @@
 | 計畫書功能 | 網站區塊 | 狀態 |
 |---|---|---|
 | 官方景點與私房景點（Flickr 密度分析） | 熱度地圖、熱點排行、每年分布 | 完成：攝影者密度熱度圖、前十熱點、2022–2026 逐年比較 |
+| 全桃園景點 | 全桃園景點 | 完成：341 個景點的拍照熱度、物種數、公車路線；每個景點可查公車、YouBike、停車、餐飲、廁所、旅宿、照片、當季物種與 IG 貼文 |
 | 即時交通查詢 | 熱度地圖「即時交通」、熱點周邊、等時圈內交通站點 | 部分：2026/11/17 15:49 快照；網站上線後需後端定時更新 |
-| 路徑規劃 | － | 資料已備齊（TDX 公車／機捷時刻、OSM 路網），路徑引擎待建置（建議 OpenTripPlanner） |
-| 行程提案 | 行程提案 | 雛形：依主題、時間、範圍自動排一日遊；交通時間以直線距離估算 |
+| 路徑規劃 | 行程提案、全桃園景點 | 部分：等時圈用 openrouteservice 預先計算，開車／機車／單車路線用 Valhalla；大眾運輸轉乘規劃待建置（建議 OpenTripPlanner，班表資料已備齊） |
+| 行程提案 | 行程提案 | 完成：依出發地、時間、交通方式、主題、範圍排行程；可保留、替換、移除、排序、加入景點。開車／機車／單車用 Valhalla 實際路網時間，公車為粗估 |
 | 歷史狀況分析（車位時段熱度） | － | 收集程式已備（`collector/`＋GitHub Actions），需累積數週資料 |
 | 歷史時光機 | 歷史時光機 | 完成：68 個中研院歷史圖層，透明度／左右拉桿比對 |
 | 舊照片定位 | 歷史時光機右側：走讀各站照片、舊街區老照片 | 完成：Commons＋國家文化記憶庫，依年代瀏覽 |
@@ -36,7 +37,10 @@ taoyun-webgis/
 │       ├── heatmap.js         Flickr 照片點、等時圈、旅館、生物目擊
 │       ├── ext.js             即時交通快照、歷史圖層、景點池、走讀路線
 │       ├── photos.js          照片圖冊、走讀各站照片、老照片
-│       └── stations.js        等時圈內的 YouBike／公車／機捷站
+│       ├── stations.js        等時圈內的 YouBike／公車／機捷站
+│       ├── isochrones.js      前 10 名等時圈與已完成清單（openrouteservice）
+│       ├── iso/               其餘景點的等時圈，點到才載入
+│       └── attractions.js     全桃園 341 個景點與周邊資料
 ├── dist/
 │   └── taoyun_standalone.html 資料內嵌的單一檔案版（離線分享用）
 ├── data/
@@ -45,6 +49,7 @@ taoyun-webgis/
 ├── notebooks/                 抓資料的 Colab（依編號執行）
 ├── scripts/
 │   ├── build_data.py          data/raw → docs/data
+│   ├── build_attractions.py  data/raw/attractions → docs/data/attractions.js（build_data.py 會呼叫）
 │   └── build_standalone.py    docs → dist/taoyun_standalone.html（單檔版）
 ├── collector/
 │   └── collect.py             定時抓停車場與 YouBike 車位
@@ -70,6 +75,10 @@ taoyun-webgis/
 | `data/raw/extended/G_walk/` | 走讀路線草稿 | `03` G | 2026/11/17 |
 | `data/raw/extended/H_photos/` | Flickr 圖冊照片、Commons 與國家文化記憶庫照片 | `04_photos.ipynb` | 2026/11/17 |
 
+`data/raw/attractions/` 是 `05_attractions_all.ipynb` 的輸出（2026/12/19，全市 341 個景點）。其中 Flickr 逐張點位、含 All Rights Reserved 的完整圖冊、iNaturalist／TBIA 逐筆點位不進 repo（見 `.gitignore`）；網站只用整理後的結果。
+
+要補官方清單沒有的景點，在 `data/raw/attractions/extra_attractions.csv` 填名稱與經緯度，再重建網站資料。目前「後湖溪逐浪天梯」等待填座標。
+
 ### Notebook 執行順序
 
 | Notebook | 用途 | 金鑰 |
@@ -79,6 +88,8 @@ taoyun-webgis/
 | `02_biodiversity.ipynb` | 生物目擊 | 不用 |
 | `03_transport_history.ipynb` | 運輸整合與地方歷史（A–G） | TDX |
 | `04_photos.ipynb` | 照片圖冊、走讀照片、老照片 | Flickr |
+| `05_attractions_all.ipynb` | 全市 341 個景點的交通、設施、生物、照片、IG | TDX、Flickr |
+| `06_isochrones_ors.ipynb` | 341 個景點的等時圈 | openrouteservice（`ORS_API_KEY`） |
 
 金鑰一律放 Colab 左側「金鑰」（`TDX_CLIENT_ID`、`TDX_CLIENT_SECRET`、`FLICKR_API_KEY`），不要寫進程式或 commit。
 
@@ -118,8 +129,11 @@ taoyun-webgis/
 - **Wikimedia Commons**：雲端主機易被限流（HTTP 429），需在 User-Agent 附聯絡方式並放慢請求。
 - **即時交通**是單次快照；正式上線需後端（如 FastAPI）定時向 TDX 更新。
 - **景點主題**以關鍵字自動判斷，有誤判（例：商圈被標為歷史）；走讀路線第 5 站「福昇商旅」為旅館誤判。
-- **行程提案的交通時間**為直線距離估算（時速 25 km＋每段 10 分鐘），非實際轉乘時間。
+- **等時圈**：用 `notebooks/06_isochrones_ors.ipynb` 向 openrouteservice 預先計算，網頁只讀檔案，所以不需要後端，金鑰也不會公開。還沒算好的景點暫時由 Valhalla 公用伺服器即時計算，頁面會標示來源；兩者演算法不同，範圍會略有差異。
+- **行程路線**：由瀏覽器呼叫 FOSSGIS 的 Valhalla 公用伺服器（合理使用限制，已限制每 1.1 秒一次並快取），連不上時改用直線距離估算。時間不含塞車。
+- **行程沒有營業時間資料**，公車段為粗估。
 - **等時圈內站點**：開車 30 分鐘範圍延伸到新北，但只收錄桃園市的公車與 YouBike；新北段只有機捷站。
+- **全桃園景點**：距離為直線距離，且每個景點只有一個座標，步道、公路等長條形景點只代表那一點附近。桃園機場的 Flickr 照片超過抓取上限，只含 2025 年 4 月以後，人數偏低。TBIA 2024 年 12 月與 2025 年 4 月達筆數上限，物種數可能略低。物種數受觀察者常去地點影響。
 - **照片授權**：圖冊 40 張 Flickr 照片中 26 張為 All Rights Reserved，網站不顯示這些圖片，只列出 Flickr 原頁連結；顯示的 14 張皆為 CC 授權並標註作者與授權。每個熱點只剩 2–4 張可看。
 
 ## 資料來源與授權
