@@ -366,7 +366,7 @@ footer.site p{margin:0 0 6px}
       <span>桃運通</span>
     </a>
     <nav aria-label="主選單">
-      <a href="#news">最新消息</a><a href="#taoyuan">全桃園景點</a><a href="#gallery">照片圖冊</a><a href="#nature">生物目擊</a><a href="#timemachine">歷史時光機</a><a href="#plan">行程提案</a><a href="#yearly">每年分布</a><a href="#report">回報景點</a>
+      <a href="#news">最新消息</a><a href="#taoyuan">全桃園景點</a><a href="#gallery">照片圖冊</a><a href="#nature">生物目擊</a><a href="#timemachine">歷史時光機</a><a href="#plan">行程提案</a><a href="#report">回報景點</a>
     </nav>
     <a class="hbtn" href="#report">回報私房景點</a>
   </div>
@@ -453,11 +453,10 @@ footer.site p{margin:0 0 6px}
       <label class="tmsel">圖層 <select id="tmLayer"></select></label>
       <div class="group"><label><input type="radio" name="tmMode" value="opacity" checked> 透明度</label><label><input type="radio" name="tmMode" value="swipe"> 左右拉桿</label></div>
       <label class="tmsel"><span id="tmOpLabel">舊圖不透明度</span> <input type="range" id="tmOpacity" min="0" max="1" step="0.01" value="0.75"></label>
-      <label class="basegray"><input type="checkbox" id="tmWalk"> 顯示走讀路線</label>
     </div>
     <div class="grid">
       <div class="card mapcard tmmap"><div id="tmMap"></div><div id="tmDivider"></div><div class="tmtitle" id="tmTitle"></div></div>
-      <div class="card side tmside"><section id="walkList"></section><section id="walkPhotos"></section>
+      <div class="card side tmside"><section id="walkPhotos"></section>
         <div class="note">歷史圖資：中央研究院人文社會科學研究中心地理資訊科學研究專題中心（桃園百年歷史地圖、臺灣百年歷史地圖 WMTS）。舊圖的定位精度因原圖而異，近距離比對時可能有數十公尺偏移。</div></div>
     </div>
   </section>
@@ -484,10 +483,6 @@ footer.site p{margin:0 0 6px}
     </div>
   </section>
 
-  <section class="block" id="yearly">
-    <div class="bhead"><h2>每年分布</h2><p id="multSub">五張圖用同一套色階，顏色深淺可以直接跨年比較。點一張圖，上方地圖和排行會切換到該年。</p></div>
-    <div class="card years-strip"><div class="mults" id="mults"></div></div>
-  </section>
 
   <section class="block" id="report">
     <div class="bhead"><h2>回報私房景點</h2><p>照片熱度找不到的地方，請在地人補上。回報內容之後可人工審核，再加進景點圖層。</p></div>
@@ -617,7 +612,6 @@ function makeBases(){
     {k:'大家都去哪裡拍照',h:`<b>${people}</b> 位攝影者、<b>${P.length.toLocaleString()}</b> 張照片`,p:'2022 年以來的 Flickr 公開照片，看出桃園實際最受歡迎的地方。',a:['#taoyuan','看熱度圖']},
     {k:'熱門第 1 名',h:`${esc(H0[0].name)}：<b>${H0[0].u}</b> 位攝影者`,p:`接著是${H0.slice(1,4).map(x=>esc(x.name)).join('、')}。`,a:['#gallery','看照片']},
     {k:'行程提案',h:'自動排好一日遊，再改成你要的',p:'選出發地、時間和交通方式，不喜歡的景點可以換掉、調順序或自行加入。',a:['#plan','排行程']},
-    {k:'年度變化',h:`${yr[0]} 年最熱鬧：<b>${yr[1]}</b> 位攝影者`,p:'比較每一年的拍照熱度分布。',a:['#yearly','看每年分布']},
   ];
   const box=document.getElementById('slides'),dots=document.getElementById('bdots');let cur=0,timer=null;
   box.innerHTML=S.map((s,i)=>`<div class="slide${i?'':' on'}" role="group" aria-roledescription="投影片" aria-label="${i+1} / ${S.length}"><div class="kicker">${s.k}</div><h1>${s.h}</h1><p>${s.p}</p><a href="${s.a[0]}">${s.a[1]} →</a></div>`).join('');
@@ -729,40 +723,17 @@ function BIO(D){
   modeEls.forEach(r=>r.onchange=()=>{mode=document.querySelector('input[name=tmMode]:checked').value;
     document.getElementById('tmOpLabel').textContent=mode==='opacity'?'舊圖不透明度':'拉桿位置（左側為舊圖）';clip();});
   sel.value=EXT.layers.findIndex(l=>l.id==='JM20K_1904');setLayer();
-  // walk route
-  const walk=L.geoJSON(EXT.walk,{style:{color:'#b45309',weight:4,dashArray:'6 6'},
-    pointToLayer:(f,ll)=>L.marker(ll,{icon:L.divIcon({className:'',html:`<div class="lhot small walk">${f.properties.order}</div>`,iconSize:[18,18],iconAnchor:[9,9]})}),
-    onEachFeature:(f,l)=>l.bindTooltip(f.properties.order?`${f.properties.order}. ${esc(f.properties.name)}`:`走讀路線草稿：約 ${(f.properties.walk_m/1000).toFixed(1)} km、步行 ${f.properties.walk_min} 分鐘`)});
-  const wl=EXT.walk.features.find(f=>f.geometry.type==='LineString').properties;
-  document.getElementById('tmWalk').onchange=e=>{if(e.target.checked){walk.addTo(map);map.fitBounds(walk.getBounds(),{padding:[30,30]});}else map.removeLayer(walk);};
 })();
 
-// ===== walk stops: click → fly + photo viewer; old-photo timeline
+// ===== old-photo timeline（走讀路線已移除）
 (function(){
-  const map=window.__tmMap, stops=EXT.walk.features.filter(f=>f.properties.order);
-  const box=document.getElementById('walkList'), view=document.getElementById('walkPhotos');
-  const st={stop:null,i:0,album:'stop'};
+  const view=document.getElementById('walkPhotos');
+  const st={i:0,album:'old'};
   const OLD=PHOTO.old;
   const lic=l=>`<span class="lic ${/^(CC|Public|PDM|OGDL|No known)/i.test(l)?'cc':'arr'}">${esc(l||'授權未標示')}</span>`;
-  function list(){
-    const wl=EXT.walk.features.find(f=>f.geometry.type==='LineString').properties;
-    box.innerHTML=`<h3>走讀路線草稿 <span>約 ${(wl.walk_m/1000).toFixed(1)} km · 步行 ${wl.walk_min} 分鐘</span></h3>
-      <ol class="stops">${stops.map(f=>{const o=f.properties.order,n=(PHOTO.stops[o]||[]).length;
-        return `<li><button data-o="${o}" class="${st.album==='stop'&&st.stop===o?'on':''}"><b>${o}</b> ${esc(f.properties.name)} <small>${n} 張</small></button></li>`;}).join('')}
-        <li><button data-o="old" class="${st.album==='old'?'on':''}"><b>舊</b> 桃園舊街區・老照片 <small>${OLD.length} 張</small></button></li></ol>
-      <p class="src">點一站：地圖飛到該站並顯示照片。站點由景點池的「歷史」點自動串成，第 5 站「福昇商旅」是旅館被誤判，實地走讀前需人工調整。</p>`;
-    box.querySelectorAll('button[data-o]').forEach(b=>b.onclick=()=>{
-      if(b.dataset.o==='old'){st.album='old';st.i=0;}
-      else{st.album='stop';st.stop=+b.dataset.o;st.i=0;const f=stops.find(s=>s.properties.order===st.stop);
-        const cb=document.getElementById('tmWalk');if(!cb.checked){cb.checked=true;cb.onchange({target:cb});}
-        map.flyTo([f.geometry.coordinates[1],f.geometry.coordinates[0]],17,{duration:.8});}
-      list();show();});
-  }
   function show(){
     let L,title;
-    if(st.album==='old'){L=OLD;title='桃園舊街區・老照片（依年代）';}
-    else if(st.stop){L=PHOTO.stops[st.stop]||[];title=`${st.stop}. ${stops.find(s=>s.properties.order===st.stop).properties.name}`;}
-    else{view.innerHTML='<div class="empty">點左邊任一站，或「桃園舊街區・老照片」開始瀏覽。</div>';return;}
+    L=OLD;title='桃園舊街區・老照片（依年代）';
     if(!L.length){view.innerHTML=`<div class="empty">${esc(title)}：沒有找到照片</div>`;return;}
     const i=Math.min(st.i,L.length-1),p=L[i];
     view.innerHTML=`<div class="wph"><h3>${esc(title)} <span>${i+1} / ${L.length}</span></h3>
@@ -777,7 +748,7 @@ function BIO(D){
     view.querySelector('.prev').onclick=()=>go(i-1);view.querySelector('.next').onclick=()=>go(i+1);
     view.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>go(+b.dataset.j));
   }
-  list();show();
+  show();
 })();
 
 // ===== routing client: public Valhalla server (OpenStreetMap data, run by FOSSGIS). One request per 1.1 s, results cached.
@@ -900,7 +871,7 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
   }
   // small multiples: same bins for every year
   function mults(){
-    const box=$('mults');box.innerHTML='';
+    const box=$('mults');if(!box)return;box.innerHTML='';
     YEARS.forEach(y=>{const S_=P.filter(p=>p.y===y),d=document.createElement('div');d.className='mult'+(st.yr===y?' on':'');
       d.innerHTML=`<canvas></canvas><div class="cap"><b>${y}${y===2026?'<span style="font-weight:400">（至 12/19）</span>':''}</b><span>${new Set(S_.map(p=>p.o)).size} 人 · ${S_.length.toLocaleString()} 張</span></div>`;
       d.onclick=()=>{setYear(st.yr===y?0:y);$('taoyuan').scrollIntoView({behavior:'smooth'});};box.appendChild(d);
