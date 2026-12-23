@@ -705,7 +705,11 @@ function BIO(D){
   const QUICK=[['1904 堡圖','JM20K_1904'],['1944 美軍航照','JM25K_1944_aerial'],['1956 機場航照','Taoyuan_aerialphoto_1956'],['1965 機場航照','Taoyuan_aerialphoto_1965'],['1972 機場航照','Taoyuan_aerialphoto_1972'],['1978 機場航照','Taoyuan_aerialphoto_1978']];
   const qEl=document.getElementById('tmQuick');
   qEl.innerHTML='<span>快速切換</span>'+QUICK.map(([t,id])=>{let i=EXT.layers.findIndex(l=>l.id===id);if(i<0&&id.includes('1944'))i=EXT.layers.findIndex(l=>/1944-美軍航照/.test(l.t));return i<0?'':`<button class="chip" data-i="${i}">${t}</button>`;}).join('');
-  qEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{sel.value=b.dataset.i;setLayer();});
+  // 舊圖只涵蓋部分地區：切換時把地圖移到該圖的範圍
+  const OLDTOWN=[[24.9935,121.3110],15];
+  const VIEWS=[[/國際機場/,[25.0777,121.2328],14],[/海岸/,[25.03,121.10],13],[/桃園區/,[24.9935,121.3110],15],[/石門水庫/,[24.80,121.24],12]];
+  function flyFor(l,force){const v=VIEWS.find(([r])=>r.test(l.t));if(v)map.flyTo(v[1],v[2],{duration:.8});else if(force)map.flyTo(OLDTOWN[0],OLDTOWN[1],{duration:.8});}
+  qEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{sel.value=b.dataset.i;setLayer();flyFor(EXT.layers[+sel.value],true);});
   function setLayer(){
     if(ov)map.removeLayer(ov);const l=EXT.layers[+sel.value];
     ov=L.tileLayer(l.u,{maxZoom:20,maxNativeZoom:Math.min(l.z,18),opacity:+op.value,attribution:'歷史圖資 © <a href="https://gis.sinica.edu.tw/" target="_blank">中研院人社中心 GIS 專題中心</a>'}).addTo(map);
@@ -719,7 +723,7 @@ function BIO(D){
     const x=nw.x+(se.x-nw.x)*(+op.value);c.style.clip=`rect(${nw.y}px, ${x}px, ${se.y}px, ${nw.x}px)`;
     div.style.display='block';div.style.left=(map.getSize().x*(+op.value))+'px';
   }
-  sel.onchange=setLayer;op.oninput=clip;map.on('move zoom',clip);
+  sel.onchange=()=>{setLayer();flyFor(EXT.layers[+sel.value],false);};op.oninput=clip;map.on('move zoom',clip);
   modeEls.forEach(r=>r.onchange=()=>{mode=document.querySelector('input[name=tmMode]:checked').value;
     document.getElementById('tmOpLabel').textContent=mode==='opacity'?'舊圖不透明度':'拉桿位置（左側為舊圖）';clip();});
   sel.value=EXT.layers.findIndex(l=>l.id==='JM20K_1904');setLayer();
