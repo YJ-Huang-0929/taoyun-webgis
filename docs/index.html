@@ -399,7 +399,7 @@ footer.site p{margin:0 0 6px}
     </div>
     <div class="controls">
       <div class="group" id="tyTheme"></div>
-      <div class="group" id="tyNeed"><span>附近有</span><label><input type="checkbox" value="bus"> 公車站</label><label><input type="checkbox" value="park"> 停車場</label><label><input type="checkbox" value="wc"> 廁所</label><label><input type="checkbox" value="food"> 餐飲</label></div>
+      <div class="group" id="tyNeed"><span>地圖顯示</span><label><input type="checkbox" value="bus"> 公車站</label><label><input type="checkbox" value="bike"> YouBike</label><label><input type="checkbox" value="park"> 停車場</label><label><input type="checkbox" value="wc"> 廁所</label><label><input type="checkbox" value="food"> 餐飲</label></div>
     </div>
     <div class="controls">
       <label class="tmsel">等時圈中心 <select id="isoC"></select></label>
@@ -799,11 +799,11 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
     const src=heat(st.yr),up=document.createElement('canvas');up.width=GX*3;up.height=GY*3;const c=up.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(src,0,0,up.width,up.height);
     heatLay=L.imageOverlay(up.toDataURL(),HEAT_BOUNDS,{opacity:.75,interactive:false}).addTo(map);}
   const fac=L.layerGroup().addTo(map), near=L.layerGroup().addTo(map), dots=L.layerGroup().addTo(map), rend=L.canvas({padding:.3});
-  const FC={bus:['#0f766e','公車站'],park:['#6d28d9','停車場'],wc:['#55534e','廁所'],food:['#b91c1c','餐飲']};let ring=null;
+  const FC={bus:['#0f766e','公車站','公'],bike:['#a16207','YouBike','Y'],park:['#6d28d9','停車場','P'],wc:['#55534e','廁所','廁'],food:['#b91c1c','餐飲','食']};let ring=null;
   $('tyMap').classList.add('lgray');
 
   $('tyDist').innerHTML=`<option value="">全部（${A.length}）</option>`+[...new Set(A.map(a=>a.d))].sort().map(d=>`<option value="${esc(d)}">${esc(d)}（${A.filter(a=>a.d===d).length}）</option>`).join('');
-  const pass=a=>(!st.d||a.d===st.d)&&a.th.some(t=>st.th.has(t))&&[...st.need].every(k=>a.has[k])&&(!iso.only||!iso.rings||inRing(a))&&(!st.q||(a.n+a.addr).toLowerCase().includes(st.q)||a.rs.has(st.q));
+  const pass=a=>(!st.d||a.d===st.d)&&a.th.some(t=>st.th.has(t))&&(!iso.only||!iso.rings||inRing(a))&&(!st.q||(a.n+a.addr).toLowerCase().includes(st.q)||a.rs.has(st.q));
   function chips(){
     $('tyMetric').innerHTML='<span>顯示</span>'+Object.entries(M).map(([k,m])=>`<button class="chip" data-k="${k}" aria-pressed="${st.m===k}">${m.t}</button>`).join('');
     $('tyMetric').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.m=b.dataset.k;if(st.m!=='heat')st.yr=0;drawHeat();render();mults();});
@@ -824,9 +824,15 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
         .bindTooltip(k==='wc'?'廁所':esc(p[0]),{direction:'top'}).addTo(fac));
       facN.push(`<span style="color:${FC[k][0]}">●</span> ${FC[k][1]} ${seen.size}`);}
     const hm=st.m==='heat';
-    V.slice().reverse().forEach(a=>{const k=hm?-1:bin(a[st.m]);
-      L.circleMarker([a.y,a.x],{renderer:rend,radius:k<0?(hm?2.8:4):RAD[k],color:k<0?(hm?'#55534e':'#8a877f'):'#fff',weight:1.2,fillColor:k<0?'#fff':COL[k],fillOpacity:.92})
-        .bindTooltip(`<b>${esc(a.n)}</b><br>${esc(a.d)} · ${val(a)}`,{direction:'top'}).on('click',()=>select(a.id,false)).addTo(dots);});
+    // 熱度圖模式：景點點不畫出來（仍可滑過、點選）；有等時圈時，圈內景點用該圈顏色標出
+    const ringOf=a=>{if(!iso.rings)return -1;for(let i=0;i<iso.rings.length;i++)if(inPoly(iso.rings[i].g,a.x,a.y))return i;return -1;};
+    V.slice().reverse().forEach(a=>{
+      let opt,tip=`<b>${esc(a.n)}</b><br>${esc(a.d)} · ${val(a)}`;
+      if(hm){const r=ringOf(a);
+        opt=r<0?{radius:5,stroke:false,fillOpacity:0}:{radius:5.5,color:'#fff',weight:1.5,fillColor:IC[r],fillOpacity:1};
+        if(r>=0)tip+=`<br>${IM[iso.m][0]} ${iso.rings[r].t} 分鐘內`;}
+      else{const k=bin(a[st.m]);opt={radius:k<0?4:RAD[k],color:k<0?'#8a877f':'#fff',weight:1.2,fillColor:k<0?'#fff':COL[k],fillOpacity:.92};}
+      L.circleMarker([a.y,a.x],{renderer:rend,...opt}).bindTooltip(tip,{direction:'top'}).on('click',()=>select(a.id,false)).addTo(dots);});
     if(hm)$('tyLeg').innerHTML=`<b>攝影者密度${st.yr?`（${st.yr}）`:''}</b>`+HEAT_E.map((e,i)=>`<span><i style="width:14px;height:14px;border-radius:3px;background:${HEAT_C[i]}"></i>${HEAT_E[i+1]?`${e}–${HEAT_E[i+1]}`:`${e} 以上`}</span>`).join('')+'<span class="lt3">人／km²，同一人在同一格只算一次。照片取自各景點約 480 m 內與機場開車 15 分鐘範圍，其他地方沒有顏色是沒有抓資料，不代表沒人拍</span>';
     else $('tyLeg').innerHTML=`<b>${m.t}</b><span><i style="width:8px;height:8px;background:#fff;border-color:#8a877f"></i>未滿 ${m.e[0]}</span>`+m.e.map((e,i)=>`<span><i style="width:${RAD[i]*2}px;height:${RAD[i]*2}px;background:${COL[i]}"></i>${m.e[i+1]?`${e}–${m.e[i+1]-1}`:`${e} 以上`}</span>`).join('')+`<span class="lt3">${m.note}</span>`;
     $('tySum').innerHTML=`符合 <b>${V.length}</b> 個景點，依${hm?'拍照人數':m.t}排序`+(facN.length?`<br><small>地圖上標出：${facN.join('　')}</small>`:'');
@@ -837,6 +843,7 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
   }
   // --- isochrones around any centre (precomputed file first, then live Valhalla)
   const IM={auto:['開車',[10,15,30]],bicycle:['單車',[10,20,30]],pedestrian:['步行',[10,20,30]]}, IC=['#c2410c','#e07b39','#d9a441'];
+  map.createPane('isoPane').style.zIndex=350;
   const isoLay=L.layerGroup().addTo(map);let isoSeq=0;
   const inPoly=(g,x,y)=>(g.type==='Polygon'?[g.coordinates]:g.coordinates).some(p=>inside(p[0],x,y)&&!p.slice(1).some(r=>inside(r,x,y)));
   const inRing=a=>inPoly(iso.rings[iso.rings.length-1].g,a.x,a.y);
@@ -863,7 +870,7 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
       const R=pre||(await VH('isochrone',{locations:[{lat:c.y,lon:c.x}],costing:iso.m,contours:IM[iso.m][1].map(t=>({time:t})),polygons:true,denoise:1,generalize:60})).features.map(f=>({t:f.properties.contour,g:f.geometry}));
       if(seq!==isoSeq)return;
       iso.rings=R.slice().sort((a,b)=>a.t-b.t);
-      iso.rings.slice().reverse().forEach((r,k)=>{const i=iso.rings.length-1-k;L.geoJSON(r.g,{interactive:false,style:{color:IC[i],weight:2.4,fillColor:IC[i],fillOpacity:.02}}).addTo(isoLay);});
+      iso.rings.slice().reverse().forEach((r,k)=>{const i=iso.rings.length-1-k;L.geoJSON(r.g,{interactive:false,pane:'isoPane',style:{color:IC[i],weight:2.4,fillColor:IC[i],fillOpacity:.02}}).addTo(isoLay);});
       L.marker([c.y,c.x],{icon:L.divIcon({className:'',html:'<div class="lorigin"></div>',iconSize:[12,12]}),title:'等時圈中心：'+c.n}).addTo(isoLay);
       bar.innerHTML=`<span>從 <b>${esc(c.n)}</b> ${IM[iso.m][0]}出發可到的景點</span>`+iso.rings.map((r,i)=>`<span><i style="border-color:${IC[i]}"></i>${r.t} 分鐘內 <b>${A.filter(a=>inPoly(r.g,a.x,a.y)).length}</b> 個</span>`).join('')+'<span class="lt3">'+(pre?`© openrouteservice.org by HeiGIT（${ORS.date}）`:'Valhalla／FOSSGIS 即時計算')+'，OpenStreetMap 路網；不含塞車與停車時間</span>';
       if(fit)map.flyToBounds(isoLay.getLayers()[0].getBounds(),{padding:[16,16],duration:.8});
@@ -893,12 +900,15 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
   }
   function setYear(y){st.yr=y;st.m='heat';drawHeat();render();mults();}
   let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(mults,200);});
+  // 選取景點時的周邊設施：只畫有勾選的類別
+  function drawNear(a){near.clearLayers();if(!a)return;
+    const ic=(c,t)=>L.divIcon({className:'',html:`<div class="lty" style="background:${c}">${t}</div>`,iconSize:[15,15],iconAnchor:[7,7]});
+    [...st.need].forEach(k=>{const o=k==='wc'?0:1,[c,,t]=FC[k];
+      around(a,k).slice(0,15).forEach(([p,m])=>L.marker([p[o+1],p[o]],{icon:ic(c,t)}).bindTooltip(`${k==='wc'?'廁所':esc(p[0])} · ${m} m`).addTo(near));});}
   function select(id,fly,keep){
     st.sel=id;st.ph=0;const a=byId.get(id);near.clearLayers();if(ring)map.removeLayer(ring);
     ring=L.circleMarker([a.y,a.x],{radius:14,color:'#c2410c',weight:3,fill:false,interactive:false}).addTo(map);
-    const ic=(c,t)=>L.divIcon({className:'',html:`<div class="lty" style="background:${c}">${t}</div>`,iconSize:[15,15],iconAnchor:[7,7]});
-    [['bus','#0f766e','公'],['bike','#a16207','Y'],['park','#6d28d9','P'],['wc','#55534e','廁']].forEach(([k,c,t])=>{const o=k==='wc'?0:1;
-      around(a,k).slice(0,15).forEach(([p,m])=>L.marker([p[o+1],p[o]],{icon:ic(c,t)}).bindTooltip(`${k==='wc'?'廁所':esc(p[0])} · ${m} m`).addTo(near));});
+    drawNear(a);
     if(!keep&&(fly||map.getZoom()<14))map.flyTo([a.y,a.x],Math.max(map.getZoom(),15),{duration:.8});
     detail();$('tySide').scrollTop=0;
     if(fly||innerWidth<=960)(innerWidth<=960&&!fly?$('tySide'):$('taoyuan')).scrollIntoView({behavior:'smooth'});
@@ -940,7 +950,7 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
   }
   $('tyDist').onchange=e=>{st.d=e.target.value;st.limit=40;render();const V=A.filter(a=>!st.d||a.d===st.d);map.flyToBounds(L.latLngBounds(V.map(a=>[a.y,a.x])),{padding:[20,20],duration:.8});};
   $('tyQ').oninput=e=>{st.q=e.target.value.trim().toLowerCase();st.limit=40;render();};
-  $('tyNeed').querySelectorAll('input').forEach(c=>c.onchange=()=>{c.checked?st.need.add(c.value):st.need.delete(c.value);st.limit=40;render();});
+  $('tyNeed').querySelectorAll('input').forEach(c=>c.onchange=()=>{c.checked?st.need.add(c.value):st.need.delete(c.value);render();if(st.sel)drawNear(byId.get(st.sel));});
   $('tyMore').onclick=()=>{st.limit+=60;render();};
   isoOptions();drawHeat();render();mults();$('isoBar').textContent='捲動到這裡時會自動載入等時圈…';
   new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting)){io.disconnect();loadIso(false);}},{rootMargin:'200px'}).observe($('tyMap'));
