@@ -798,7 +798,8 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
   function drawHeat(){if(heatLay){map.removeLayer(heatLay);heatLay=null;}if(st.m!=='heat')return;
     const src=heat(st.yr),up=document.createElement('canvas');up.width=GX*3;up.height=GY*3;const c=up.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(src,0,0,up.width,up.height);
     heatLay=L.imageOverlay(up.toDataURL(),HEAT_BOUNDS,{opacity:.75,interactive:false}).addTo(map);}
-  const near=L.layerGroup().addTo(map), dots=L.layerGroup().addTo(map), rend=L.canvas({padding:.3});let ring=null;
+  const fac=L.layerGroup().addTo(map), near=L.layerGroup().addTo(map), dots=L.layerGroup().addTo(map), rend=L.canvas({padding:.3});
+  const FC={bus:['#0f766e','公車站'],park:['#6d28d9','停車場'],wc:['#55534e','廁所'],food:['#b91c1c','餐飲']};let ring=null;
   $('tyMap').classList.add('lgray');
 
   $('tyDist').innerHTML=`<option value="">全部（${A.length}）</option>`+[...new Set(A.map(a=>a.d))].sort().map(d=>`<option value="${esc(d)}">${esc(d)}（${A.filter(a=>a.d===d).length}）</option>`).join('');
@@ -814,14 +815,21 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
   }
   function render(){
     chips();const m=M[st.m], V=A.filter(pass).sort((a,b)=>(b[st.m]??-1)-(a[st.m]??-1));
-    dots.clearLayers();
+    dots.clearLayers();fac.clearLayers();
+    // 勾選「附近有」時，把篩選後景點周邊的設施畫在地圖上
+    const facN=[];
+    for(const k of st.need){const o=k==='wc'?0:1,seen=new Set();
+      V.forEach(a=>{a._nb=a._nb||{};if(!a._nb[k])a._nb[k]=around(a,k);a._nb[k].forEach(([p])=>seen.add(p));});
+      seen.forEach(p=>L.circleMarker([p[o+1],p[o]],{renderer:rend,radius:4,color:'#fff',weight:1,fillColor:FC[k][0],fillOpacity:.95})
+        .bindTooltip(k==='wc'?'廁所':esc(p[0]),{direction:'top'}).addTo(fac));
+      facN.push(`<span style="color:${FC[k][0]}">●</span> ${FC[k][1]} ${seen.size}`);}
     const hm=st.m==='heat';
     V.slice().reverse().forEach(a=>{const k=hm?-1:bin(a[st.m]);
       L.circleMarker([a.y,a.x],{renderer:rend,radius:k<0?(hm?2.8:4):RAD[k],color:k<0?(hm?'#55534e':'#8a877f'):'#fff',weight:1.2,fillColor:k<0?'#fff':COL[k],fillOpacity:.92})
         .bindTooltip(`<b>${esc(a.n)}</b><br>${esc(a.d)} · ${val(a)}`,{direction:'top'}).on('click',()=>select(a.id,false)).addTo(dots);});
     if(hm)$('tyLeg').innerHTML=`<b>攝影者密度${st.yr?`（${st.yr}）`:''}</b>`+HEAT_E.map((e,i)=>`<span><i style="width:14px;height:14px;border-radius:3px;background:${HEAT_C[i]}"></i>${HEAT_E[i+1]?`${e}–${HEAT_E[i+1]}`:`${e} 以上`}</span>`).join('')+'<span class="lt3">人／km²，同一人在同一格只算一次。照片取自各景點約 480 m 內與機場開車 15 分鐘範圍，其他地方沒有顏色是沒有抓資料，不代表沒人拍</span>';
     else $('tyLeg').innerHTML=`<b>${m.t}</b><span><i style="width:8px;height:8px;background:#fff;border-color:#8a877f"></i>未滿 ${m.e[0]}</span>`+m.e.map((e,i)=>`<span><i style="width:${RAD[i]*2}px;height:${RAD[i]*2}px;background:${COL[i]}"></i>${m.e[i+1]?`${e}–${m.e[i+1]-1}`:`${e} 以上`}</span>`).join('')+`<span class="lt3">${m.note}</span>`;
-    $('tySum').innerHTML=`符合 <b>${V.length}</b> 個景點，依${hm?'拍照人數':m.t}排序`;
+    $('tySum').innerHTML=`符合 <b>${V.length}</b> 個景點，依${hm?'拍照人數':m.t}排序`+(facN.length?`<br><small>地圖上標出：${facN.join('　')}</small>`:'');
     $('tyList').innerHTML=V.slice(0,st.limit).map(a=>`<li data-id="${esc(a.id)}" tabindex="0" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto"><span class="nm">${esc(a.n)}</span><span class="dt">${esc(a.d)} · ${a.th.join('、')}</span><span class="km">${val(a)}</span></li>`).join('')||'<li class="emptyli">沒有符合的景點，試著放寬條件。</li>';
     $('tyList').querySelectorAll('li[data-id]').forEach(li=>{li.onclick=()=>select(li.dataset.id,true);li.onkeydown=e=>{if(e.key==='Enter')li.onclick();};});
     $('tyMore').style.display=V.length>st.limit?'inline-block':'none';$('tyMore').textContent=`再顯示 ${Math.min(60,V.length-st.limit)} 個`;
