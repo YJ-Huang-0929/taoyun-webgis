@@ -259,6 +259,7 @@ footer.site p{margin:0 0 6px}
 .lpoi{width:16px;height:16px;border-radius:4px;background:#7c3aed;color:#fff;font:700 10px/16px -apple-system,sans-serif;text-align:center;border:1.5px solid #fff}
 .lreset{font-size:15px;text-align:center;line-height:30px!important;width:30px;height:30px;background:#fff;color:#1b1b19!important;text-decoration:none}
 .lt3{color:#8a877f}
+.planleg{background:rgba(255,255,255,.93);border-radius:8px;padding:6px 9px;font-size:11.5px;color:#1b1b19;box-shadow:0 1px 4px rgba(0,0,0,.2);line-height:1.7}.planleg svg{vertical-align:middle;margin-right:5px}
 .basegray{display:flex;gap:5px;align-items:center;font-size:12.5px;color:var(--ink-2);cursor:pointer}
 .basegray input{accent-color:var(--accent)}
 
@@ -791,6 +792,7 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
     routes:{t:'公車路線',unit:'條',e:[1,5,10,20,40],note:'500 m 內停靠的市區公車與公路客運路線'}};
   const COL=['#9ec5f4','#6da7ec','#3987e5','#1f5cab','#0d366b'], RAD=[5,6,7,8.5,10];
   const THEMES=['歷史','生態','網紅','其他'], SE=['春','夏','秋','冬'];
+  const TCOL={'歷史':'#b45309','生態':'#15803d','網紅':'#db2777','其他':'#64748b'};
   const mo=new Date().getMonth()+1, nowS=mo>=3&&mo<=5?0:mo>=6&&mo<=8?1:mo>=9&&mo<=11?2:3;
   const st={m:'heat',yr:0,d:'',q:'',th:new Set(THEMES),need:new Set(),sel:null,limit:40,s:nowS,ph:0};
   const iso={c:'h0',m:'auto',rings:null,only:false};
@@ -818,7 +820,7 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
     $('tyYear').style.display=st.m==='heat'?'':'none';
     $('tyYear').innerHTML='<span>年份</span>'+[0,...YEARS].map(y=>`<button class="chip" data-y="${y}" aria-pressed="${st.yr===y}">${y||'全部'}</button>`).join('');
     $('tyYear').querySelectorAll('button').forEach(b=>b.onclick=()=>setYear(+b.dataset.y));
-    $('tyTheme').innerHTML='<span>主題</span>'+THEMES.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${st.th.has(t)}">${t} <small>${A.filter(a=>a.th.includes(t)).length}</small></button>`).join('');
+    $('tyTheme').innerHTML='<span>主題</span>'+THEMES.map(t=>`<button class="chip gchip" data-t="${t}" aria-pressed="${st.th.has(t)}"><i style="background:${TCOL[t]}"></i>${t} <small>${A.filter(a=>a.th.includes(t)).length}</small></button>`).join('');
     $('tyTheme').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;st.th.has(t)?st.th.delete(t):st.th.add(t);st.limit=40;render();});
   }
   function render(){
@@ -833,18 +835,16 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
       facN.push(`<span style="color:${FC[k][0]}">●</span> ${FC[k][1]} ${seen.size}`);}
     const hm=st.m==='heat';
     // 熱度圖模式：景點點不畫出來（仍可滑過、點選）；有等時圈時，圈內景點用該圈顏色標出
-    const filtered=!!(st.d||st.q||iso.only||st.th.size<THEMES.length);
-    const ringOf=a=>{if(!iso.rings)return -1;for(let i=0;i<iso.rings.length;i++)if(inPoly(iso.rings[i].g,a.x,a.y))return i;return -1;};
+        const ringOf=a=>{if(!iso.rings)return -1;for(let i=0;i<iso.rings.length;i++)if(inPoly(iso.rings[i].g,a.x,a.y))return i;return -1;};
     V.slice().reverse().forEach(a=>{
       let opt,tip=`<b>${esc(a.n)}</b><br>${esc(a.d)} · ${val(a)}`;
-      if(hm){const r=ringOf(a);
-        opt=r>=0?{radius:5.5,color:'#fff',weight:1.5,fillColor:IC[r],fillOpacity:1}
-          :filtered?{radius:5,color:'#fff',weight:1.5,fillColor:'#334155',fillOpacity:.95}
-          :{radius:5,stroke:false,fillOpacity:0};
-        if(r>=0)tip+=`<br>${IM[iso.m][0]} ${iso.rings[r].t} 分鐘內`;}
+      if(hm){const r=ringOf(a),out=iso.rings&&r<0,t0=a.th.find(t=>st.th.has(t))||a.th[0];
+        // 顏色＝主題；有等時圈時，圈外的景點變淡
+        opt={radius:out?4:5.5,color:'#fff',weight:out?.8:1.5,fillColor:TCOL[t0]||TCOL['其他'],fillOpacity:out?.35:.95,opacity:out?.4:1};
+        tip+=`<br>${a.th.join('、')}`+(r>=0?`<br>${IM[iso.m][0]} ${iso.rings[r].t} 分鐘內`:out?'<br>不在等時圈內':'');}
       else{const k=bin(a[st.m]);opt={radius:k<0?4:RAD[k],color:k<0?'#8a877f':'#fff',weight:1.2,fillColor:k<0?'#fff':COL[k],fillOpacity:.92};}
       L.circleMarker([a.y,a.x],{renderer:rend,...opt}).bindTooltip(tip,{direction:'top'}).on('click',()=>select(a.id,false)).addTo(dots);});
-    if(hm)$('tyLeg').innerHTML=`<b>攝影者密度${st.yr?`（${st.yr}）`:''}</b>`+HEAT_E.map((e,i)=>`<span><i style="width:14px;height:14px;border-radius:3px;background:${HEAT_C[i]}"></i>${HEAT_E[i+1]?`${e}–${HEAT_E[i+1]}`:`${e} 以上`}</span>`).join('')+'<span class="lt3">人／km²，同一人在同一格只算一次。照片取自各景點約 480 m 內與機場開車 15 分鐘範圍，其他地方沒有顏色是沒有抓資料，不代表沒人拍</span>';
+    if(hm)$('tyLeg').innerHTML=`<b>景點主題</b>`+THEMES.map(t=>`<span><i style="width:11px;height:11px;background:${TCOL[t]}"></i>${t}</span>`).join('')+(iso.rings?'<span class="lt3">顏色淡的不在等時圈內</span>':'')+'<span style="flex-basis:100%;height:0"></span>'+`<b>攝影者密度${st.yr?`（${st.yr}）`:''}</b>`+HEAT_E.map((e,i)=>`<span><i style="width:14px;height:14px;border-radius:3px;background:${HEAT_C[i]}"></i>${HEAT_E[i+1]?`${e}–${HEAT_E[i+1]}`:`${e} 以上`}</span>`).join('')+'<span class="lt3">人／km²，同一人在同一格只算一次。照片取自各景點約 480 m 內與機場開車 15 分鐘範圍，其他地方沒有顏色是沒有抓資料，不代表沒人拍</span>';
     else $('tyLeg').innerHTML=`<b>${m.t}</b><span><i style="width:8px;height:8px;background:#fff;border-color:#8a877f"></i>未滿 ${m.e[0]}</span>`+m.e.map((e,i)=>`<span><i style="width:${RAD[i]*2}px;height:${RAD[i]*2}px;background:${COL[i]}"></i>${m.e[i+1]?`${e}–${m.e[i+1]-1}`:`${e} 以上`}</span>`).join('')+`<span class="lt3">${m.note}</span>`;
     $('tySum').innerHTML=`符合 <b>${V.length}</b> 個景點，依${hm?'拍照人數':m.t}排序`+(facN.length?`<br><small>地圖上標出：${facN.join('　')}</small>`:'');
     $('tyList').innerHTML=V.slice(0,st.limit).map(a=>`<li data-id="${esc(a.id)}" tabindex="0" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto"><span class="nm">${esc(a.n)}</span><span class="dt">${esc(a.d)} · ${a.th.join('、')}</span><span class="km">${val(a)}</span></li>`).join('')||'<li class="emptyli">沒有符合的景點，試著放寬條件。</li>';
@@ -973,9 +973,13 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
   const T=window.__TAOYUN_ATTR,{A,byId,around}=window.__TY,$=id=>document.getElementById(id);
   const map=L.map('planMap',{zoomSnap:.5}).fitBounds(CITY);const B=makeBases();B['臺灣通用電子地圖'].addTo(map);L.control.scale({imperial:false,position:'bottomright'}).addTo(map);
   const layer=L.layerGroup().addTo(map), STAY=new Map(T.rows.map(r=>[r[0],r[8]]));
+  const legCtl=L.control({position:'bottomleft'});legCtl.onAdd=()=>{const d=L.DomUtil.create('div','planleg');
+    d.innerHTML='<div><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="#0f766e" stroke-width="4"/></svg>步行</div>'+
+      '<div><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="#256abf" stroke-width="4"/></svg><span id="planLegMode">開車</span></div>'+
+      '<div><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="#55534e" stroke-width="3" stroke-dasharray="4 5"/></svg>虛線＝直線估算，實線＝實際道路</div>';return d;};legCtl.addTo(map);
   // v: km/h on the road, buf: minutes per leg for parking / waiting, g: Google Maps travel mode
   const MODES={auto:{t:'開車',v:32,buf:8,g:'driving'},motor_scooter:{t:'機車',v:28,buf:4,g:'driving'},bicycle:{t:'單車',v:13,buf:3,g:'bicycling'},transit:{t:'公車',v:16,buf:15,g:'transit'}};
-  const S={start:'h0',mode:'auto',stops:[],ban:new Set(),real:null,seq:0,note:''};
+  const S={start:'h0',mode:'auto',stops:[],ban:new Set(),real:null,walk:null,seq:0,note:''};
   const byD={};A.forEach(a=>(byD[a.d]=byD[a.d]||[]).push(a));
   $('planStart').innerHTML='<optgroup label="全桃園熱門前 10 名">'+T.hot.slice(0,10).map((h,i)=>`<option value="h${i}">${i+1}. ${esc(h.name)}</option>`).join('')+'</optgroup>'+Object.keys(byD).sort().map(d=>`<optgroup label="${esc(d)}">${byD[d].map(a=>`<option value="a${esc(a.id)}">${esc(a.n)}</option>`).join('')}</optgroup>`).join('');
   $('planNames').innerHTML=A.map(a=>`<option value="${esc(a.n)}">${esc(a.d)}</option>`).join('');
@@ -1022,17 +1026,20 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
   function decode(str){let i=0,la=0,lo=0;const out=[],rd=()=>{let b,s=0,r=0;do{b=str.charCodeAt(i++)-63;r|=(b&31)<<s;s+=5;}while(b>=32);return r&1?~(r>>1):r>>1;};while(i<str.length){la+=rd();lo+=rd();out.push([la/1e6,lo/1e6]);}return out;}
   let timer=null;
   function changed(fit){
-    S.real=null;const seq=++S.seq;render(fit);clearTimeout(timer);
-    if(S.mode==='transit'||!S.stops.length)return;
-    timer=setTimeout(async()=>{const n=nodes(opt());
-      try{const j=await VH('route',{locations:n.map(p=>({lat:p.y,lon:p.x})),costing:S.mode,directions_type:'none'});
-        if(seq!==S.seq)return;S.real=j.trip.legs.map(l=>({min:l.summary.time/60,km:l.summary.length,line:decode(l.shape)}));
-      }catch(e){if(seq!==S.seq)return;S.real='fail';}
-      render(false);},500);
+    S.real=null;S.walk=null;const seq=++S.seq;render(fit);clearTimeout(timer);
+    if(!S.stops.length)return;
+    timer=setTimeout(async()=>{const n=nodes(opt()),loc=n.map(p=>({lat:p.y,lon:p.x})),legs=j=>j.trip.legs.map(l=>({min:l.summary.time/60,km:l.summary.length,line:decode(l.shape)}));
+      if(S.mode!=='transit'){try{const j=await VH('route',{locations:loc,costing:S.mode,directions_type:'none'});if(seq!==S.seq)return;S.real=legs(j);}
+        catch(e){if(seq!==S.seq)return;S.real='fail';}render(false);}
+      // 有步行路段時，另外查一次步行路線，讓步行段也沿著道路畫
+      if(n.some((p,i)=>i&&est(n[i-1],p).walk)){try{const j=await VH('route',{locations:loc,costing:'pedestrian',directions_type:'none'});if(seq!==S.seq)return;S.walk=legs(j);}catch(e){}render(false);}
+    },500);
   }
   function schedule(){
     const o=opt(),n=nodes(o),M=MODES[S.mode],legs=[];
-    for(let i=1;i<n.length;i++){const e=est(n[i-1],n[i]),r=Array.isArray(S.real)?S.real[i-1]:null;legs.push(e.walk||!r?{...e,a:n[i-1],b:n[i]}:{km:r.km,min:r.min+M.buf,walk:false,line:r.line,a:n[i-1],b:n[i]});}
+    for(let i=1;i<n.length;i++){const e=est(n[i-1],n[i]),r=Array.isArray(S.real)?S.real[i-1]:null,w=Array.isArray(S.walk)?S.walk[i-1]:null;
+      legs.push(e.walk?(w?{km:w.km,min:w.min,walk:true,line:w.line,a:n[i-1],b:n[i]}:{...e,a:n[i-1],b:n[i]})
+        :!r?{...e,a:n[i-1],b:n[i]}:{km:r.km,min:r.min+M.buf,walk:false,line:r.line,a:n[i-1],b:n[i]});}
     let t=o.t0,ate=!lunchMin(o);const rows=[];
     const eat=(at,force)=>{if(!ate&&(t>=11.5*60||force)&&t<14.5*60){ate=true;rows.push({k:'lunch',t,at});t+=60;}};
     S.stops.forEach((x,i)=>{const L_=legs[i];rows.push({k:'leg',L:L_});t+=L_.min;const a=byId.get(x.id);
@@ -1046,7 +1053,7 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
     const c=schedule(),M=MODES[S.mode],s=origin(),el=$('planList'),{o}=c;
     $('planMode').innerHTML='<span>交通方式</span>'+Object.entries(MODES).map(([k,m])=>`<button class="chip" data-k="${k}" aria-pressed="${S.mode===k}">${m.t}</button>`).join('');
     $('planMode').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.k;generate(0);});
-    layer.clearLayers();
+    layer.clearLayers();if($('planLegMode'))$('planLegMode').textContent=M.t;
     const pin=(a,t,cls)=>L.marker([a.y,a.x],{icon:L.divIcon({className:'',html:`<div class="lhot ${cls}">${t}</div>`,iconSize:[22,22],iconAnchor:[11,11]})}).bindTooltip(esc(a.n)).addTo(layer);
     c.legs.forEach(l=>L.polyline(l.line||[[l.a.y,l.a.x],[l.b.y,l.b.x]],{color:l.walk?'#0f766e':'#256abf',weight:l.line?4:3,opacity:.85,dashArray:l.line?null:'4 7'}).addTo(layer));
     pin(s,'起','');S.stops.forEach((x,i)=>pin(byId.get(x.id),i+1,'plan'));
