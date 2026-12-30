@@ -833,11 +833,14 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
       facN.push(`<span style="color:${FC[k][0]}">●</span> ${FC[k][1]} ${seen.size}`);}
     const hm=st.m==='heat';
     // 熱度圖模式：景點點不畫出來（仍可滑過、點選）；有等時圈時，圈內景點用該圈顏色標出
+    const filtered=!!(st.d||st.q||iso.only||st.th.size<THEMES.length);
     const ringOf=a=>{if(!iso.rings)return -1;for(let i=0;i<iso.rings.length;i++)if(inPoly(iso.rings[i].g,a.x,a.y))return i;return -1;};
     V.slice().reverse().forEach(a=>{
       let opt,tip=`<b>${esc(a.n)}</b><br>${esc(a.d)} · ${val(a)}`;
       if(hm){const r=ringOf(a);
-        opt=r<0?{radius:5,stroke:false,fillOpacity:0}:{radius:5.5,color:'#fff',weight:1.5,fillColor:IC[r],fillOpacity:1};
+        opt=r>=0?{radius:5.5,color:'#fff',weight:1.5,fillColor:IC[r],fillOpacity:1}
+          :filtered?{radius:5,color:'#fff',weight:1.5,fillColor:'#334155',fillOpacity:.95}
+          :{radius:5,stroke:false,fillOpacity:0};
         if(r>=0)tip+=`<br>${IM[iso.m][0]} ${iso.rings[r].t} 分鐘內`;}
       else{const k=bin(a[st.m]);opt={radius:k<0?4:RAD[k],color:k<0?'#8a877f':'#fff',weight:1.2,fillColor:k<0?'#fff':COL[k],fillOpacity:.92};}
       L.circleMarker([a.y,a.x],{renderer:rend,...opt}).bindTooltip(tip,{direction:'top'}).on('click',()=>select(a.id,false)).addTo(dots);});
@@ -1009,9 +1012,12 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
     if(o.themes.length)while(S.stops.length<9){const c=choose(o,S.stops,rnd,new Set());if(!c)break;S.stops.splice(c.pos,0,{id:c.a.id,stay:c.stay,lock:false});}
     tidy(o);changed(true);
   }
-  function tidy(o){ // 依離出發地的距離，由近到遠排序
-    const s0=origin(),d=x=>{const a=byId.get(x.id);return distKm(s0.x,s0.y,a.x,a.y);};
-    S.stops.sort((p,q)=>d(p)-d(q));
+  function tidy(o){ // 從出發地開始，每一站都去離目前位置最近的下一站
+    let cur=origin();const left=S.stops.slice(),out=[];
+    while(left.length){let bi=0,bd=Infinity;
+      left.forEach((x,i)=>{const a=byId.get(x.id),d=distKm(cur.x,cur.y,a.x,a.y);if(d<bd){bd=d;bi=i;}});
+      const x=left.splice(bi,1)[0];out.push(x);cur=byId.get(x.id);}
+    S.stops=out;
   }
   function decode(str){let i=0,la=0,lo=0;const out=[],rd=()=>{let b,s=0,r=0;do{b=str.charCodeAt(i++)-63;r|=(b&31)<<s;s+=5;}while(b>=32);return r&1?~(r>>1):r>>1;};while(i<str.length){la+=rd();lo+=rd();out.push([la/1e6,lo/1e6]);}return out;}
   let timer=null;
@@ -1050,7 +1056,7 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
     const mid=S.stops.map(x=>ll(byId.get(x.id))),dest=o.back?ll(s):mid[mid.length-1],way=o.back?mid:mid.slice(0,-1);
     const stayOpt=v=>[...new Set([20,30,45,60,90,120,180,v])].sort((a,b)=>a-b).map(m=>`<option value="${m}"${m===v?' selected':''}>${dur(m)}</option>`).join('');
     el.innerHTML=`<h2>行程 <small>${S.stops.length} 個景點</small></h2>
-      <p class="plsum" style="background:var(--chip);border-radius:8px;padding:6px 10px">✏️ 可以自己改：<b>↑↓</b> 調整順序、<b>換一個</b> 替換景點、<b>保留</b> 固定景點、<b>移除</b>，也能在最下方自行加入景點。預設依離出發地<b>由近到遠</b>排序。</p>
+      <p class="plsum" style="background:var(--chip);border-radius:8px;padding:6px 10px">✏️ 可以自己改：<b>↑↓</b> 調整順序、<b>換一個</b> 替換景點、<b>保留</b> 固定景點、<b>移除</b>，也能在最下方自行加入景點。預設從出發地開始，每一站都去<b>最近的下一站</b>。</p>
       <p class="plsum"><b>${hm(o.t0)}–${hm(c.end)}</b>，共 ${dur(c.used)}；交通 ${dur(c.legs.reduce((p,l)=>p+l.min,0))}、${c.legs.reduce((p,l)=>p+l.km,0).toFixed(1)} km<br>${src}${over>5?`<br><span class="isoerr">比設定的時間多 ${dur(over)}，可移除景點或縮短停留</span>`:''}${S.note?`<br>${esc(S.note)}`:''}</p>
       <ul class="plst"><li><div class="ttl"><b>${hm(o.t0)}</b><span>從 ${esc(s.n)} 出發</span></div></li>${c.rows.map(r=>r.k==='leg'?`<li class="leg">${r.L.walk?'步行':M.t}約 ${dur(Math.max(1,r.L.min))} · ${r.L.km.toFixed(1)} km · <a href="https://www.google.com/maps/dir/?api=1&origin=${ll(r.L.a)}&destination=${ll(r.L.b)}&travelmode=${r.L.walk?'walking':M.g}" target="_blank" rel="noopener">${S.mode==='transit'&&!r.L.walk?'查班次':'導航'} ↗</a></li>`:
         r.k==='lunch'?`<li><div class="ttl"><b>${hm(r.t)}</b><span>午餐 <small class="lt3">1 小時</small></span></div><div class="lt3" style="font-size:12px">${(f=>f.length?`${esc(r.at.n)}附近：${f.map(([p,m])=>`${esc(p[0])}（${m} m）`).join('、')}`:`${esc(r.at.n)} 500 m 內沒有登錄的餐廳，建議先準備`)(around(r.at,'food').filter(([p])=>!p[3]).slice(0,3))}</div></li>`:
