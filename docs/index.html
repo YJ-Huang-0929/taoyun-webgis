@@ -146,7 +146,15 @@ header.site nav a{color:var(--ink-2);text-decoration:none;font-size:13.5px;paddi
 header.site nav a:hover,header.site nav a.on{background:var(--chip);color:var(--ink-1)}
 .hbtn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
 @media (prefers-color-scheme: dark){.hbtn{color:#0d1b2e}}
-@media (max-width:760px){header.site nav{display:none}}
+@media (max-width:760px){.hwrap{flex-wrap:wrap;gap:8px 12px}header.site nav{order:3;flex-basis:100%;padding-bottom:2px}.mapcard{height:78vh;min-height:420px}}
+body.tabmode main section.block:not(.cur){display:none}
+body.tabmode main section.block.cur{padding-top:28px}
+.hbtn.ghost{background:var(--chip);color:var(--ink-1);margin-right:6px}
+.tour-hl{position:absolute;z-index:3000;border-radius:12px;box-shadow:0 0 0 9999px rgba(20,18,15,.55);pointer-events:none;transition:all .25s}
+.tour-card{position:absolute;z-index:3001;background:var(--surface-1);color:var(--ink-1);border-radius:12px;padding:14px 16px;width:min(330px,calc(100vw - 24px));box-shadow:0 8px 30px rgba(0,0,0,.28);font-size:14px;line-height:1.6}
+.tour-card h3{margin:0 0 4px;font-size:16px}.tour-card .tbtns{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:12px}
+.tour-card button{font:inherit;font-size:13px;padding:5px 12px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--ink-1);cursor:pointer}
+.tour-card button.pri{background:var(--accent);border-color:transparent;color:#fff}.tour-card .tn{margin-right:auto;color:var(--ink-3);font-size:12px}
 .banner{position:relative;overflow:hidden;color:#fff;
   background:radial-gradient(circle at 78% 30%,rgba(158,197,244,.55),transparent 22%),radial-gradient(circle at 70% 70%,rgba(109,167,236,.5),transparent 18%),radial-gradient(circle at 88% 62%,rgba(205,226,251,.45),transparent 12%),linear-gradient(120deg,#0d366b,#256abf)}
 .bwrap{max-width:1280px;margin:0 auto;padding:44px 20px 20px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between}
@@ -366,9 +374,9 @@ footer.site p{margin:0 0 6px}
       <span>桃運通</span>
     </a>
     <nav aria-label="主選單">
-      <a href="#news">最新消息</a><a href="#taoyuan">全桃園景點</a><a href="#gallery">照片圖冊</a><a href="#nature">生物目擊</a><a href="#timemachine">歷史時光機</a><a href="#plan">行程提案</a><a href="#report">回報景點</a>
+      <a href="#news">首頁</a><a href="#taoyuan">全桃園景點</a><a href="#gallery">照片圖冊</a><a href="#nature">生物目擊</a><a href="#timemachine">歷史時光機</a><a href="#plan">行程提案</a><a href="#report">回報景點</a>
     </nav>
-    <a class="hbtn" href="#report">回報私房景點</a>
+    <button class="hbtn ghost" type="button" id="tourBtn">使用教學</button><a class="hbtn" href="#report">回報私房景點</a>
   </div>
 </header>
 
@@ -430,7 +438,7 @@ footer.site p{margin:0 0 6px}
   </section>
 
   <section class="block" id="nature">
-    <div class="bhead"><h2>生物目擊</h2><p>全桃園景點 1 km 內的鳥類、昆蟲、植物等觀察紀錄。依類別與季節篩選，點物種只看該物種。</p></div>
+    <div class="bhead"><h2>生物目擊</h2><p>全桃園景點 1 km 內的鳥類、昆蟲、植物等觀察紀錄。依類別與季節篩選，點物種只看該物種。<br><b>提醒：</b>紀錄多代表去觀察、上傳的人多，不一定代表生物比較多；熱門景點的紀錄自然會比較集中。</p></div>
     <div class="controls biofilters"><div class="group" id="bioGroups"></div><div class="group" id="bioSeasons"></div></div>
     <div class="grid">
       <div class="card mapcard biomap"><div id="bioMap" aria-label="生物目擊點位地圖"></div>
@@ -942,7 +950,7 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
     $('tyBack').onclick=()=>{st.sel=null;near.clearLayers();if(ring)map.removeLayer(ring);ring=null;map.flyToBounds(all,{padding:[14,14],duration:.8});ranking();};
     $('tyPlan').onclick=()=>window.__planFrom(a.id);
     $('tyIso').onclick=()=>{iso.c='a'+a.id;isoOptions();loadIso(true);};
-    $('tyOld').onclick=()=>{const b=[...document.querySelectorAll('#tmQuick button')].find(b=>/1904/.test(b.textContent));if(b)b.click();window.__tmMap.setView([a.y,a.x],15);$('timemachine').scrollIntoView({behavior:'smooth'});};
+    $('tyOld').onclick=()=>{const b=[...document.querySelectorAll('#tmQuick button')].find(b=>/1904/.test(b.textContent));if(b)b.click();window.__tmMap.setView([a.y,a.x],15);window.__go('timemachine');};
     const keep=fn=>{const y=$('tySide').scrollTop;fn();detail();$('tySide').scrollTop=y;};
     $('tySeason').querySelectorAll('button').forEach(b=>b.onclick=()=>keep(()=>st.s=+b.dataset.s));
     const pv=$('tySide').querySelector('.prev'),nx=$('tySide').querySelector('.next');
@@ -1001,9 +1009,9 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
     if(o.themes.length)while(S.stops.length<9){const c=choose(o,S.stops,rnd,new Set());if(!c)break;S.stops.splice(c.pos,0,{id:c.a.id,stay:c.stay,lock:false});}
     tidy(o);changed(true);
   }
-  function tidy(o){ // 2-opt on the visiting order
-    let best=total(o,S.stops),go=true;while(go){go=false;
-      for(let i=0;i<S.stops.length-1;i++)for(let j=i+1;j<S.stops.length;j++){const l=[...S.stops.slice(0,i),...S.stops.slice(i,j+1).reverse(),...S.stops.slice(j+1)],t=total(o,l);if(t<best-.5){best=t;S.stops=l;go=true;}}}
+  function tidy(o){ // 依離出發地的距離，由近到遠排序
+    const s0=origin(),d=x=>{const a=byId.get(x.id);return distKm(s0.x,s0.y,a.x,a.y);};
+    S.stops.sort((p,q)=>d(p)-d(q));
   }
   function decode(str){let i=0,la=0,lo=0;const out=[],rd=()=>{let b,s=0,r=0;do{b=str.charCodeAt(i++)-63;r|=(b&31)<<s;s+=5;}while(b>=32);return r&1?~(r>>1):r>>1;};while(i<str.length){la+=rd();lo+=rd();out.push([la/1e6,lo/1e6]);}return out;}
   let timer=null;
@@ -1042,6 +1050,7 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
     const mid=S.stops.map(x=>ll(byId.get(x.id))),dest=o.back?ll(s):mid[mid.length-1],way=o.back?mid:mid.slice(0,-1);
     const stayOpt=v=>[...new Set([20,30,45,60,90,120,180,v])].sort((a,b)=>a-b).map(m=>`<option value="${m}"${m===v?' selected':''}>${dur(m)}</option>`).join('');
     el.innerHTML=`<h2>行程 <small>${S.stops.length} 個景點</small></h2>
+      <p class="plsum" style="background:var(--chip);border-radius:8px;padding:6px 10px">✏️ 可以自己改：<b>↑↓</b> 調整順序、<b>換一個</b> 替換景點、<b>保留</b> 固定景點、<b>移除</b>，也能在最下方自行加入景點。預設依離出發地<b>由近到遠</b>排序。</p>
       <p class="plsum"><b>${hm(o.t0)}–${hm(c.end)}</b>，共 ${dur(c.used)}；交通 ${dur(c.legs.reduce((p,l)=>p+l.min,0))}、${c.legs.reduce((p,l)=>p+l.km,0).toFixed(1)} km<br>${src}${over>5?`<br><span class="isoerr">比設定的時間多 ${dur(over)}，可移除景點或縮短停留</span>`:''}${S.note?`<br>${esc(S.note)}`:''}</p>
       <ul class="plst"><li><div class="ttl"><b>${hm(o.t0)}</b><span>從 ${esc(s.n)} 出發</span></div></li>${c.rows.map(r=>r.k==='leg'?`<li class="leg">${r.L.walk?'步行':M.t}約 ${dur(Math.max(1,r.L.min))} · ${r.L.km.toFixed(1)} km · <a href="https://www.google.com/maps/dir/?api=1&origin=${ll(r.L.a)}&destination=${ll(r.L.b)}&travelmode=${r.L.walk?'walking':M.g}" target="_blank" rel="noopener">${S.mode==='transit'&&!r.L.walk?'查班次':'導航'} ↗</a></li>`:
         r.k==='lunch'?`<li><div class="ttl"><b>${hm(r.t)}</b><span>午餐 <small class="lt3">1 小時</small></span></div><div class="lt3" style="font-size:12px">${(f=>f.length?`${esc(r.at.n)}附近：${f.map(([p,m])=>`${esc(p[0])}（${m} m）`).join('、')}`:`${esc(r.at.n)} 500 m 內沒有登錄的餐廳，建議先準備`)(around(r.at,'food').filter(([p])=>!p[3]).slice(0,3))}</div></li>`:
@@ -1073,14 +1082,62 @@ const VH=(()=>{const URL_='https://valhalla1.openstreetmap.de/',mem=new Map();le
     if(!a){S.note=`找不到「${q}」`;render(false);return;}
     if(S.stops.some(x=>x.id===a.id)){S.note=`「${a.n}」已經在行程裡`;render(false);return;}
     $('planAddQ').value='';S.ban.delete(a.id);const o=opt();let best=null;
-    for(let i=0;i<=S.stops.length;i++){const l=[...S.stops.slice(0,i),{id:a.id,stay:STAY.get(a.id),lock:true},...S.stops.slice(i)],t=total(o,l);if(!best||t<best.t)best={t,l};}
-    S.stops=best.l;S.note=`已加入「${a.n}」並設為保留`;changed(true);};
-  window.__planFrom=id=>{S.start='a'+id;$('planStart').value=S.start;S.stops=[];S.ban.clear();generate(0);$('plan').scrollIntoView({behavior:'smooth'});};
+    S.stops.push({id:a.id,stay:STAY.get(a.id),lock:true});tidy(o);S.note=`已加入「${a.n}」並設為保留`;changed(true);};
+  window.__planFrom=id=>{S.start='a'+id;$('planStart').value=S.start;S.stops=[];S.ban.clear();generate(0);window.__go('plan');};
   // first plan is drawn at once with estimates; the routing service is only called when the section is near
   {const o=opt();while(S.stops.length<9){const c=choose(o,S.stops,0,new Set());if(!c)break;S.stops.splice(c.pos,0,{id:c.a.id,stay:c.stay,lock:false});}tidy(o);render(true);}
   new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting)){io.disconnect();map.invalidateSize();changed(true);}},{rootMargin:'200px'}).observe($('planMap'));
 })();
 
+})();
+// ---------- 分頁：一次只顯示一個功能（首頁＝頭條＋最新消息）
+(function(){
+  const secs=[...document.querySelectorAll('main section.block')],ids=secs.map(s=>s.id),banner=document.getElementById('top');
+  const links=[...document.querySelectorAll('header.site nav a')];
+  function show(id,keepScroll){if(!ids.includes(id))id='news';
+    document.body.classList.add('tabmode');
+    secs.forEach(s=>s.classList.toggle('cur',s.id===id));banner.style.display=id==='news'?'':'none';
+    links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+    if(!keepScroll)window.scrollTo(0,0);
+    window.__tab=id;requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
+  window.__go=id=>{if(location.hash!=='#'+id)history.pushState(null,'','#'+id);show(id);};
+  addEventListener('popstate',()=>show(location.hash.slice(1)));
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;
+    const id=a.getAttribute('href').slice(1);if(id==='top'||ids.includes(id)){e.preventDefault();window.__go(id==='top'?'news':id);}});
+  addEventListener('load',()=>setTimeout(()=>show(location.hash.slice(1)||'news',true),30));
+})();
+// ---------- 首次進站導覽（看過一次就不再自動出現，右上角「使用教學」可再開）
+(function(){
+  const STEPS=[
+    ['news','header.site nav','上方選單切換功能','每次只顯示一個功能頁，點左上角「桃運通」回到首頁。'],
+    ['taoyuan','#tyMap','全桃園景點地圖','藍色越深代表來拍照的人越多。點下方清單或右側排行，看景點的交通、照片和物種。'],
+    ['taoyuan','#tyNeed','地圖顯示','勾選後，地圖上會出現公車站、YouBike、停車場、廁所、餐飲。'],
+    ['taoyuan','#isoC','等時圈','選一個中心，看開車、單車、步行多久能到哪些景點，圈內景點會用顏色標出。'],
+    ['plan','#plan .plside','行程提案','自動排好一日遊，可以用 ↑↓ 調順序、「換一個」替換景點，也能自行加入。'],
+    ['report','#rform','回報私房景點','知道照片熱度找不到的好地方嗎？在這裡告訴我們。']];
+  let i=0,hl=null,card=null;
+  function end(home){if(hl){hl.remove();card.remove();hl=card=null;}removeEventListener('resize',place);
+    try{localStorage.setItem('tyt_tour','1');}catch(e){}if(home)window.__go('news');}
+  function place(){if(!hl)return;const el=document.querySelector(STEPS[i][1]);if(!el)return;
+    const r=el.getBoundingClientRect(),X=scrollX,Y=scrollY,p=6;
+    Object.assign(hl.style,{left:r.left+X-p+'px',top:r.top+Y-p+'px',width:r.width+2*p+'px',height:r.height+2*p+'px'});
+    const cw=card.offsetWidth,ch=card.offsetHeight;let top=r.bottom+Y+14;
+    if(r.bottom+14+ch>innerHeight)top=r.top-14-ch>0?r.top+Y-ch-14:r.top+Y+20;
+    const left=Math.min(Math.max(X+12,r.left+X),X+innerWidth-cw-12);
+    Object.assign(card.style,{left:left+'px',top:top+'px'});}
+  function step(k){i=k;const s=STEPS[i];if(window.__tab!==s[0])window.__go(s[0]);
+    setTimeout(()=>{const el=document.querySelector(s[1]);if(!el)return k<STEPS.length-1?step(k+1):end(true);
+      el.scrollIntoView({block:el.getBoundingClientRect().height>innerHeight*.6?'start':'center'});
+      card.innerHTML=`<h3>${s[2]}</h3><div>${s[3]}</div><div class="tbtns"><span class="tn">${i+1} / ${STEPS.length}</span><button data-t="skip">略過</button>${i?'<button data-t="prev">上一步</button>':''}<button class="pri" data-t="next">${i<STEPS.length-1?'下一步':'開始使用'}</button></div>`;
+      card.querySelector('[data-t=skip]').onclick=()=>end(true);
+      const pv=card.querySelector('[data-t=prev]');if(pv)pv.onclick=()=>step(i-1);
+      card.querySelector('[data-t=next]').onclick=()=>i<STEPS.length-1?step(i+1):end(true);
+      setTimeout(place,320);},260);}
+  window.__tour=()=>{if(hl)return;hl=document.createElement('div');hl.className='tour-hl';card=document.createElement('div');card.className='tour-card';
+    card.setAttribute('role','dialog');card.setAttribute('aria-label','使用教學');document.body.append(hl,card);addEventListener('resize',place);step(0);};
+  document.getElementById('tourBtn').onclick=()=>window.__tour();
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&hl)end(true);});
+  addEventListener('load',()=>{let seen=null;try{seen=localStorage.getItem('tyt_tour');}catch(e){}if(!seen)setTimeout(window.__tour,900);});
 })();
 </script>
 </body>
